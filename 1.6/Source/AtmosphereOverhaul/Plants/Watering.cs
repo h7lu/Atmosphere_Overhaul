@@ -39,14 +39,12 @@ namespace AtmosphereOverhaul.Plants
         }
     }
 
-        public class WorkGiver_WaterPlants : WorkGiver_Scanner
+        public class WorkGiver_WaterPlants : WorkGiver
     {
         public const float MmPerUnit = 10f;
         private const int MaxBatchCells = 20;
         private const float BatchRadius = 12f;
         private static readonly List<IntVec3> batch = new List<IntVec3>();
-
-        public override PathEndMode PathEndMode => PathEndMode.Touch;
 
         public static int UnitsFor(SoilWaterMapComponent soil, int index)
         {
@@ -56,6 +54,7 @@ namespace AtmosphereOverhaul.Plants
 
         public override bool ShouldSkip(Pawn pawn, bool forced = false)
         {
+            if (PlantGasExchange.ThirstScale <= 0f) return true;
             SoilWaterMapComponent soil = SoilWaterMapComponent.For(pawn.Map);
             return soil == null || !soil.Active || soil.DryPlantCells().Count == 0;
         }
