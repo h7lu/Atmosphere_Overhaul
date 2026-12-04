@@ -357,7 +357,7 @@ namespace AtmosphereOverhaul.RimWorld.Global
 
         private void EnsureInitialized()
         {
-            if (Find.TickManager != null) GlobalSolarUtility.GameStartAbsTick = Find.TickManager.gameStartAbsTick;
+            if (Find.TickManager != null) GlobalSolarUtility.SetGameStartAbsTick(Find.TickManager.gameStartAbsTick);
             if (forecast == null)
             {
                 forecast = new GlobalForecastRingBuffer(GlobalClimateConstants.ForecastLeadFrames);

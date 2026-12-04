@@ -228,6 +228,7 @@ namespace AtmosphereOverhaul.Simulation.Global
                 if (clockNote != null) Verse.Log.Message("[AtmosphereOverhaul] " + clockNote);
             }
             var session = owned.Session;
+            EnsureCalendarAligned(session);
             if (!owned.TracksSeeded)
             {
                 owned.TracksSeeded = true;
@@ -424,6 +425,27 @@ namespace AtmosphereOverhaul.Simulation.Global
             return "GPU weather clock migrated to the vanilla calendar at frame tick " + stateFrameTick + " (origin " + origin
                 + "): elapsed " + (before / 86400).ToString("F2") + " -> " + (session.SimulationSeconds / 86400).ToString("F2")
                 + " model days; calendar offset " + session.CalendarOffsetSeconds.ToString("F0") + " s; atmosphere state kept unchanged.";
+        }
+
+        private const double CalendarYearSeconds = 60.0 * 86400.0;
+        private const double CalendarToleranceSeconds = 60.0;
+
+        private static void EnsureCalendarAligned(AutodriveSession session)
+        {
+            if (session == null || !session.AtCompletedHour) return;
+            double expected = GlobalSolarUtility.ClimateSecondsForGameTick(session.OriginGameTick);
+            double diff = (expected - session.CalendarOffsetSeconds) % CalendarYearSeconds;
+            if (diff > CalendarYearSeconds * 0.5) diff -= CalendarYearSeconds;
+            else if (diff < -CalendarYearSeconds * 0.5) diff += CalendarYearSeconds;
+            if (Math.Abs(diff) <= CalendarToleranceSeconds) return;
+            long elapsedHours = Math.Max(0L, (long)Math.Ceiling((session.SimulationSeconds - 1e-6) / 3600.0));
+            int currentFrameTick = checked(session.OriginGameTick + (int)elapsedHours * GlobalClimateConstants.TicksPerHour);
+            double before = session.CalendarOffsetSeconds;
+            session.AlignClock(currentFrameTick, session.OriginGameTick, GlobalClimateConstants.TicksPerHour, expected);
+            Verse.Log.Message("[AtmosphereOverhaul] Re-aligned GPU weather calendar offset from " + before.ToString("F0")
+                + " s to " + session.CalendarOffsetSeconds.ToString("F0")
+                + " s (origin tick " + session.OriginGameTick
+                + ", start abs tick " + GlobalSolarUtility.GetGameStartAbsTick() + ").");
         }
 
         private static void BuildPublicationStencils(Workspace owned, GlobalClimateTileCache cache)
