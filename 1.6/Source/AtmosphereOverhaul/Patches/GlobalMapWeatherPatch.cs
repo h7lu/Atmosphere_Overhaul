@@ -139,6 +139,7 @@ namespace AtmosphereOverhaul.Patches
                     WeatherCommonalityRecord rec = biome.baseWeatherCommonalities[i];
                     if (rec == null || rec.commonality <= 0f || rec.weather == null) continue;
                     WeatherDef w = rec.weather;
+                    if (w.isBad || string.IsNullOrEmpty(w.defName) || w.defName.IndexOf("Fog", System.StringComparison.OrdinalIgnoreCase) < 0) continue;
                     if (w.rainRate > 0f || w.snowRate > 0f || w.accuracyMultiplier >= 0.99f || !w.temperatureRange.Includes(celsius)) continue;
                     if (bestFog == null || rec.commonality > bestCommonality) { bestFog = w; bestCommonality = rec.commonality; }
                 }
