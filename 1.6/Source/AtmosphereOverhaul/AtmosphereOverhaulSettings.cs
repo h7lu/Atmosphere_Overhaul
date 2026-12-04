@@ -29,6 +29,8 @@ namespace AtmosphereOverhaul
         public float furnitureWindScale = 1f, windThrowsScale = 1f, windCarriesScale = 1f;
         public float dampAirScale = 1f;
         public float explosionWaveScale = 1f;
+        public float heatIndexScale = 0.5f;
+        public float animalHeatIndexScale = 0f;
         public bool compactReadout = false;
         public bool naturalTornadoes = false;
 
@@ -45,6 +47,8 @@ namespace AtmosphereOverhaul
         public const float BaseBlastPressureFactor = 0.5f;
         public static float ExplosionWaveScale => AtmosphereOverhaulMod.Settings == null ? 1f : AtmosphereOverhaulMod.Settings.explosionWaveScale;
         public static float DampAirScale => AtmosphereOverhaulMod.Settings == null ? 1f : AtmosphereOverhaulMod.Settings.dampAirScale;
+        public static float HeatIndexScale => AtmosphereOverhaulMod.Settings == null ? 0.5f : AtmosphereOverhaulMod.Settings.heatIndexScale;
+        public static float AnimalHeatIndexScale => AtmosphereOverhaulMod.Settings == null ? 0f : AtmosphereOverhaulMod.Settings.animalHeatIndexScale;
         public static bool RoofWindDamage => RoofWindScale > 0f;
         public static bool RoofPressureDamage => RoofPressureScale > 0f;
         public static bool WallWindDamage => WallWindScale > 0f;
@@ -88,7 +92,11 @@ namespace AtmosphereOverhaul
             Scribe_Values.Look(ref windCarriesScale, "windCarriesScaleV1", 1f);
             Scribe_Values.Look(ref dampAirScale, "dampAirScaleV1", 1f);
             Scribe_Values.Look(ref explosionWaveScale, "explosionWaveScaleV1", 1f);
+            Scribe_Values.Look(ref heatIndexScale, "heatIndexScaleV1", 0.5f);
+            Scribe_Values.Look(ref animalHeatIndexScale, "animalHeatIndexScaleV1", 0f);
             explosionWaveScale = UnityEngine.Mathf.Clamp(explosionWaveScale, 0f, MaxScale);
+            heatIndexScale = UnityEngine.Mathf.Clamp(heatIndexScale, 0f, MaxScale);
+            animalHeatIndexScale = UnityEngine.Mathf.Clamp(animalHeatIndexScale, 0f, MaxScale);
             thirstScale = UnityEngine.Mathf.Clamp(thirstScale, 0f, MaxScale);
             roofWindScale = UnityEngine.Mathf.Clamp(roofWindScale, 0f, MaxScale);
             roofPressureScale = UnityEngine.Mathf.Clamp(roofPressureScale, 0f, MaxScale);

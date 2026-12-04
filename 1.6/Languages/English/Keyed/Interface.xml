@@ -22,6 +22,8 @@
   <AO_Settings_WindThrowsPawns>Wind blowing pawns away ×{0}</AO_Settings_WindThrowsPawns>
   <AO_Settings_WindCarriesItems>Wind carrying items away ×{0}</AO_Settings_WindCarriesItems>
   <AO_Settings_ExplosionWave>Explosion wave strength ×{0}</AO_Settings_ExplosionWave>
+  <AO_Settings_HeatIndex>Heat index effect on humans ×{0}</AO_Settings_HeatIndex>
+  <AO_Settings_AnimalHeatIndex>Heat index effect on animals ×{0}</AO_Settings_AnimalHeatIndex>
   <AO_Settings_WeatherEngine>Weather engine. Applies after restarting the game</AO_Settings_WeatherEngine>
   <AO_Settings_WeatherEngineSimulator>Simulator 1.6-WebGPU-SSPRK3-8xf81-v2.12</AO_Settings_WeatherEngineSimulator>
   <AO_Settings_WeatherEngineSimulatorTip>Simulates the global atmosphere on the GPU. Gives forecast, weather overlays and storms.</AO_Settings_WeatherEngineSimulatorTip>

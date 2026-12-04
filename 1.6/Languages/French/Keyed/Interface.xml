@@ -21,6 +21,8 @@
   <AO_Settings_WindThrowsPawns>Personnes projetées par le vent ×{0}</AO_Settings_WindThrowsPawns>
   <AO_Settings_WindCarriesItems>Objets emportés par le vent ×{0}</AO_Settings_WindCarriesItems>
   <AO_Settings_ExplosionWave>Force de l'onde d'explosion ×{0}</AO_Settings_ExplosionWave>
+  <AO_Settings_HeatIndex>Effet de l'indice de chaleur sur les humains ×{0}</AO_Settings_HeatIndex>
+  <AO_Settings_AnimalHeatIndex>Effet de l'indice de chaleur sur les animaux ×{0}</AO_Settings_AnimalHeatIndex>
   <AO_Settings_WeatherEngine>Moteur météo. S'applique après le redémarrage du jeu</AO_Settings_WeatherEngine>
   <AO_Settings_WeatherEngineSimulator>Simulateur 1.6-WebGPU-SSPRK3-8xf81-v2.12</AO_Settings_WeatherEngineSimulator>
   <AO_Settings_WeatherEngineSimulatorTip>Simule l'atmosphère globale sur le GPU. Donne prévisions, couches météo et tempêtes.</AO_Settings_WeatherEngineSimulatorTip>
