@@ -277,6 +277,7 @@ namespace AtmosphereOverhaul.Simulation
         public float GroundAnchorReferenceAlbedo = LocalAtmosphereSettings.Default.GroundAnchorReferenceAlbedo;
         public float GroundAirConductionRate = LocalAtmosphereSettings.Default.GroundAirConductionRate;
         public float RoofedFloorExchangePerTick = LocalAtmosphereSettings.Default.RoofedFloorExchangePerTick;
+        public float RoofedFloorSoilAnchorPerTick = LocalAtmosphereSettings.Default.RoofedFloorSoilAnchorPerTick;
         public float FloorHeatCapacityRatio = LocalAtmosphereSettings.Default.FloorHeatCapacityRatio;
         public float RoofAirHeatingRate = LocalAtmosphereSettings.Default.RoofAirHeatingRate;
         public float RoofAirCouplingRate = LocalAtmosphereSettings.Default.RoofAirCouplingRate;

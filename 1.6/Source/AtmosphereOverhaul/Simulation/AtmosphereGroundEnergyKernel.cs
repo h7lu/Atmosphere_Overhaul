@@ -58,6 +58,12 @@ namespace AtmosphereOverhaul.Simulation
                 float flux = (ground - airTemperature) * exchange;
                 temperatureDelta = flux;
                 ground = Mathf.Clamp(ground - flux / Mathf.Max(1f, settings.FloorHeatCapacityRatio), groundMinimum, groundMaximum);
+
+                if (roofThermalRate > 0f && settings.SubsurfaceSoilAnchorValid > 0.5f && settings.RoofedFloorSoilAnchorPerTick > 0f)
+                {
+                    float soilPull = Mathf.Min(0.5f, settings.RoofedFloorSoilAnchorPerTick * TicksPerTimeStep * dt);
+                    ground = Mathf.Clamp(ground + (settings.SubsurfaceSoilTemperatureCelsius - ground) * soilPull, groundMinimum, groundMaximum);
+                }
             }
             else
                 temperatureDelta = (ground - airTemperature) * settings.GroundAirConductionRate * dt;

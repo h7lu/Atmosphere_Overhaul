@@ -368,6 +368,24 @@ namespace AtmosphereOverhaul.Simulation
             }
         }
 
+                public void SeedGroundTemperature(float unroofedCelsius, float roofedCelsius, Func<int, bool> isRoofed)
+        {
+            if (GroundTemperature == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < GroundTemperature.Length; i++)
+            {
+                float v = (isRoofed != null && isRoofed(i)) ? roofedCelsius : unroofedCelsius;
+                float gMin = GroundMinTemp != null ? GroundMinTemp[i] : GroundMaterialTable.NoLowerBound;
+                float gMax = GroundMaxTemp != null ? GroundMaxTemp[i] : GroundMaterialTable.NoUpperBound;
+                if (v < gMin) v = gMin;
+                else if (v > gMax) v = gMax;
+                GroundTemperature[i] = v;
+            }
+        }
+
         public void ApplyMoistureDeltas(float[] deltas)
         {
             ApplyMoistureDeltas(deltas, 1f);
