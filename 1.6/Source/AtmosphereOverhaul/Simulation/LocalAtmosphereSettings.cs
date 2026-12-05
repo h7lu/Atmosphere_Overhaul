@@ -264,7 +264,8 @@ namespace AtmosphereOverhaul.Simulation
         public const float DefaultGroundSkinAnchorRate = 0.06f;
         public const float DefaultGroundAnchorReferenceAlbedo = 0.25f;
         public const float DefaultGroundAirConductionRate = 0.15f;
-                public const float DefaultRoofedFloorExchangePerTick = 1.7e-4f;
+                public const float DefaultRoofedFloorExchangePerTick = 6.8e-4f;
+                public const float DefaultRoofedFloorSoilAnchorPerTick = 1.0e-4f;
                 public const float DefaultFloorHeatCapacityRatio = 30f;
         public const float DefaultRoofAirHeatingRate = 1.0f;
         public const float DefaultRoofAirCouplingRate = 0.10f;
@@ -559,6 +560,9 @@ namespace AtmosphereOverhaul.Simulation
             GroundAnchorReferenceAlbedo = DefaultGroundAnchorReferenceAlbedo,
             GroundAirConductionRate = DefaultGroundAirConductionRate,
             RoofedFloorExchangePerTick = DefaultRoofedFloorExchangePerTick,
+            RoofedFloorSoilAnchorPerTick = DefaultRoofedFloorSoilAnchorPerTick,
+            SubsurfaceSoilTemperatureCelsius = 20f,
+            SubsurfaceSoilAnchorValid = 0f,
             FloorHeatCapacityRatio = DefaultFloorHeatCapacityRatio,
             RoofAirHeatingRate = DefaultRoofAirHeatingRate,
             RoofAirCouplingRate = DefaultRoofAirCouplingRate,
@@ -913,6 +917,9 @@ namespace AtmosphereOverhaul.Simulation
 
                 public float GroundAirConductionRate { get; set; }
                 public float RoofedFloorExchangePerTick { get; set; }
+                public float RoofedFloorSoilAnchorPerTick { get; set; }
+                public float SubsurfaceSoilTemperatureCelsius { get; set; }
+                public float SubsurfaceSoilAnchorValid { get; set; }
                 public float FloorHeatCapacityRatio { get; set; }
 
                 public float RoofAirHeatingRate { get; set; }
@@ -1227,6 +1234,9 @@ namespace AtmosphereOverhaul.Simulation
             GroundSkinExcessValid = source.GroundSkinExcessValid;
             GroundAirConductionRate = source.GroundAirConductionRate;
             RoofedFloorExchangePerTick = source.RoofedFloorExchangePerTick;
+            RoofedFloorSoilAnchorPerTick = source.RoofedFloorSoilAnchorPerTick;
+            SubsurfaceSoilTemperatureCelsius = source.SubsurfaceSoilTemperatureCelsius;
+            SubsurfaceSoilAnchorValid = source.SubsurfaceSoilAnchorValid;
             FloorHeatCapacityRatio = source.FloorHeatCapacityRatio;
             RoofAirHeatingRate = source.RoofAirHeatingRate;
             RoofAirCouplingRate = source.RoofAirCouplingRate;

@@ -6,6 +6,7 @@
     <label>water plants</label>
     <giverClass>AtmosphereOverhaul.Plants.WorkGiver_WaterPlants</giverClass>
     <workType>Growing</workType>
+    <scanThings>false</scanThings>
     <verb>water</verb>
     <gerund>watering</gerund>
     <priorityInType>75</priorityInType>
@@ -19,6 +20,7 @@
     <label>water plants</label>
     <giverClass>AtmosphereOverhaul.Plants.WorkGiver_WaterPlantsMech</giverClass>
     <workType>Hauling</workType>
+    <scanThings>false</scanThings>
     <verb>water</verb>
     <gerund>watering</gerund>
     <priorityInType>8</priorityInType>

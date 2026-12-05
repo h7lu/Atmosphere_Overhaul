@@ -8,6 +8,11 @@ namespace AtmosphereOverhaul.RimWorld
     {
         public static float Celsius(float airCelsius, float relativeHumidity01, float windMetersPerSecond, float pressureRatio)
         {
+            return Celsius(airCelsius, relativeHumidity01, windMetersPerSecond, pressureRatio, AtmosphereOverhaulSettings.HeatIndexScale);
+        }
+
+        public static float Celsius(float airCelsius, float relativeHumidity01, float windMetersPerSecond, float pressureRatio, float heatIndexScale)
+        {
             float result = airCelsius;
             float density = Mathf.Clamp(pressureRatio * 288.15f / Mathf.Max(150f, airCelsius + 273.15f), 0f, 3f);
 
@@ -24,9 +29,20 @@ namespace AtmosphereOverhaul.RimWorld
                 }
             }
 
-            float warmWeight = Mathf.Clamp01((airCelsius - 20f) / 7f);
-            if (warmWeight > 0f) result += warmWeight * HeatIndexDelta(airCelsius, Mathf.Clamp01(relativeHumidity01) * 100f);
+            if (heatIndexScale > 0f)
+            {
+                float warmWeight = Mathf.Clamp01((airCelsius - 20f) / 7f);
+                if (warmWeight > 0f) result += warmWeight * heatIndexScale * HeatIndexDelta(airCelsius, Mathf.Clamp01(relativeHumidity01) * 100f);
+            }
             return result;
+        }
+
+        public static float HeatIndexScaleFor(Pawn pawn)
+        {
+            if (pawn == null || pawn.RaceProps == null) return AtmosphereOverhaulSettings.HeatIndexScale;
+            if (pawn.RaceProps.Humanlike) return AtmosphereOverhaulSettings.HeatIndexScale;
+            if (!pawn.RaceProps.IsFlesh) return 0f;
+            return AtmosphereOverhaulSettings.AnimalHeatIndexScale;
         }
 
                 private static float HeatIndexDelta(float celsius, float rh)
@@ -62,11 +78,16 @@ namespace AtmosphereOverhaul.RimWorld
 
                 public static bool TryGetFromAir(AtmosphereMapComponent component, int index, float airCelsius, out float celsius)
         {
+            return TryGetFromAir(component, index, airCelsius, AtmosphereOverhaulSettings.HeatIndexScale, out celsius);
+        }
+
+                public static bool TryGetFromAir(AtmosphereMapComponent component, int index, float airCelsius, float heatIndexScale, out float celsius)
+        {
             celsius = airCelsius;
             if (component == null || component.Engine == null) return false;
             if (!component.TryGetSample(index, out LocalAtmosphereSample sample) || sample.ObstacleMask <= 0.5f) return false;
             float wind = Mathf.Sqrt(sample.VelocityX * sample.VelocityX + sample.VelocityZ * sample.VelocityZ);
-            celsius = Celsius(airCelsius, sample.Moisture, wind, VacuumEnvironment.LocalPressureRatio(component.Engine, index));
+            celsius = Celsius(airCelsius, sample.Moisture, wind, VacuumEnvironment.LocalPressureRatio(component.Engine, index), heatIndexScale);
             return true;
         }
 

@@ -21,6 +21,8 @@
   <AO_Settings_WindThrowsPawns>強風吹飛人物 ×{0}</AO_Settings_WindThrowsPawns>
   <AO_Settings_WindCarriesItems>強風捲走物品 ×{0}</AO_Settings_WindCarriesItems>
   <AO_Settings_ExplosionWave>爆炸衝擊波強度 ×{0}</AO_Settings_ExplosionWave>
+  <AO_Settings_HeatIndex>酷熱指數對人類的影響 ×{0}</AO_Settings_HeatIndex>
+  <AO_Settings_AnimalHeatIndex>酷熱指數對動物的影響 ×{0}</AO_Settings_AnimalHeatIndex>
   <AO_Settings_WeatherEngine>天氣引擎，重啟遊戲後生效</AO_Settings_WeatherEngine>
   <AO_Settings_WeatherEngineSimulator>模擬器 1.6-WebGPU-SSPRK3-8xf81-v2.12</AO_Settings_WeatherEngineSimulator>
   <AO_Settings_WeatherEngineSimulatorTip>在顯示卡上模擬全球大氣，提供天氣預報、天氣圖層和風暴。</AO_Settings_WeatherEngineSimulatorTip>

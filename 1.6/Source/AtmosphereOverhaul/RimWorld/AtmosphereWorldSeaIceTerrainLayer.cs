@@ -38,7 +38,7 @@ namespace AtmosphereOverhaul.RimWorld
                 if (tile == null || !tile.WaterCovered || tile.PrimaryBiome != global::RimWorld.BiomeDefOf.SeaIce) continue;
                 planetLayer.GetTileVertices(planetLayer.PlanetTileForID(tileId), TileVerts);
                 if (TileVerts.Count < 3) continue;
-                if (subMesh.verts.Count > 60000) { subMesh.FinalizeMesh(MeshParts.All); subMesh = GetSubMesh(material); }
+                if (subMesh.verts.Count >= 40000) subMesh = GetSubMesh(material);
                 int start = subMesh.verts.Count;
                 for (int i = 0; i < TileVerts.Count; i++)
                 {

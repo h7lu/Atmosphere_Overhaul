@@ -47,7 +47,7 @@ namespace AtmosphereOverhaul
         public override void DoSettingsWindowContents(Rect inRect)
         {
             Listing_Standard listing = new Listing_Standard();
-            Rect view = new Rect(0f, 0f, inRect.width - 20f, 760f);
+            Rect view = new Rect(0f, 0f, inRect.width - 20f, 880f);
             Widgets.BeginScrollView(inRect, ref settingsScroll, view);
             listing.Begin(view);
             listing.ColumnWidth = (view.width - 34f) / 2f;
@@ -91,6 +91,8 @@ namespace AtmosphereOverhaul
             listing.Label("AO_Settings_CropWater".Translate(Settings.plantThirstScale.ToString("0.00")));
             Settings.plantThirstScale = Mathf.Round(listing.Slider(Settings.plantThirstScale, 0f, 8f) * 4f) / 4f;
             ScaleSlider(listing, "AO_Settings_DampAir", ref Settings.dampAirScale);
+            ScaleSlider(listing, "AO_Settings_HeatIndex", ref Settings.heatIndexScale);
+            ScaleSlider(listing, "AO_Settings_AnimalHeatIndex", ref Settings.animalHeatIndexScale);
             ScaleSlider(listing, "AO_Settings_WallWind", ref Settings.wallWindScale);
             ScaleSlider(listing, "AO_Settings_WallPressure", ref Settings.wallPressureScale);
             ScaleSlider(listing, "AO_Settings_RoofWind", ref Settings.roofWindScale);

@@ -12,12 +12,17 @@ namespace AtmosphereOverhaul.Simulation
 {
 	public static class AtmosphereTuningManager
 	{
+#if RW17
+		private const string TuningRelativePath = "1.7/Defs/AtmosphereTuning.xml";
+#else
 		private const string TuningRelativePath = "1.6/Defs/AtmosphereTuning.xml";
+#endif
 		private const int HotReloadCheckIntervalTicks = 60;
 
 		private static readonly object SyncRoot = new object();
 		private static ModContentPack contentPack;
 		private static string tuningPath;
+		private static bool defLoaded;
 		private static DateTime lastWriteTimeUtc = DateTime.MinValue;
 		private static int baseIntervalTicks = LocalAtmosphereSettings.DefaultSimulationIntervalTicks;
 		private static LocalAtmosphereSettings baseSettings = LocalAtmosphereSettings.Default.Clone();
@@ -32,8 +37,58 @@ namespace AtmosphereOverhaul.Simulation
 			{
 				contentPack = content;
 				tuningPath = contentPack != null ? Path.Combine(contentPack.RootDir, TuningRelativePath.Replace('/', Path.DirectorySeparatorChar)) : null;
+				defLoaded = false;
 				LoadIfChanged(force: true);
 			}
+		}
+
+		public static void LoadFromDefDatabase()
+		{
+			lock (SyncRoot)
+			{
+				TryLoadFromDefDatabaseUnsafe();
+			}
+		}
+
+		private static bool TryLoadFromDefDatabaseUnsafe()
+		{
+			AtmosphereTuningDef def = DefDatabase<AtmosphereTuningDef>.GetNamedSilentFail("AtmosphereTuning");
+			if (def == null)
+			{
+				return false;
+			}
+
+			LocalAtmosphereSettings loaded = LocalAtmosphereSettings.Default.Clone();
+			int loadedBaseIntervalTicks = Mathf.Max(1, def.baseIntervalTicks);
+			Type settingsType = typeof(LocalAtmosphereSettings);
+			FieldInfo[] fields = typeof(AtmosphereTuningDef).GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly);
+			for (int i = 0; i < fields.Length; i++)
+			{
+				FieldInfo field = fields[i];
+				if (field.Name == "baseIntervalTicks")
+				{
+					continue;
+				}
+
+				PropertyInfo property = settingsType.GetProperty(field.Name, BindingFlags.Instance | BindingFlags.Public);
+				if (property == null || !property.CanWrite || !property.PropertyType.IsAssignableFrom(field.FieldType))
+				{
+					continue;
+				}
+
+				property.SetValue(loaded, field.GetValue(def), null);
+			}
+
+			ValidatePatchSettings(loaded);
+			baseIntervalTicks = loadedBaseIntervalTicks;
+			baseSettings = loaded;
+			lastWriteTimeUtc = !string.IsNullOrEmpty(tuningPath) && File.Exists(tuningPath)
+				? File.GetLastWriteTimeUtc(tuningPath)
+				: DateTime.MinValue;
+			scaledSettings = null;
+			scaledSettingsByInterval.Clear();
+			defLoaded = true;
+			return true;
 		}
 
 		public static void ApplyScaledSettings(LocalAtmosphereSettings target, int intervalTicks)
@@ -114,6 +169,11 @@ namespace AtmosphereOverhaul.Simulation
 
 		private static void LoadIfChanged(bool force)
 		{
+			if (!force && !defLoaded && TryLoadFromDefDatabaseUnsafe())
+			{
+				return;
+			}
+
 			if (string.IsNullOrEmpty(tuningPath))
 			{
 				return;
@@ -376,6 +436,15 @@ namespace AtmosphereOverhaul.Simulation
 			}
 
 			return ScaleProbability(baseRate, ratio) / ratio;
+		}
+	}
+
+	[StaticConstructorOnStartup]
+	internal static class AtmosphereTuningStartup
+	{
+		static AtmosphereTuningStartup()
+		{
+			AtmosphereTuningManager.LoadFromDefDatabase();
 		}
 	}
 }

@@ -173,7 +173,8 @@
     <GroundSkinAnchorRate>0.06</GroundSkinAnchorRate>
     <GroundAnchorReferenceAlbedo>0.25</GroundAnchorReferenceAlbedo>
     <GroundAirConductionRate>0.15</GroundAirConductionRate>
-    <RoofedFloorExchangePerTick>0.00017</RoofedFloorExchangePerTick>
+    <RoofedFloorExchangePerTick>0.00068</RoofedFloorExchangePerTick>
+    <RoofedFloorSoilAnchorPerTick>0.0001</RoofedFloorSoilAnchorPerTick>
     <FloorHeatCapacityRatio>30</FloorHeatCapacityRatio>
     <RoofAirHeatingRate>1.0</RoofAirHeatingRate>
     <RoofAirCouplingRate>0.10</RoofAirCouplingRate>

@@ -1,3 +1,4 @@
+using System.Threading;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
@@ -38,9 +39,19 @@ namespace AtmosphereOverhaul.Simulation.Global
 
         public static long GameStartAbsTick;
 
+        public static void SetGameStartAbsTick(long value)
+        {
+            Volatile.Write(ref GameStartAbsTick, value);
+        }
+
+        public static long GetGameStartAbsTick()
+        {
+            return Volatile.Read(ref GameStartAbsTick);
+        }
+
         public static long ClimateSecondsForGameTick(long ticksGame)
         {
-            return ClimateTickFromVanillaAbsTick(ticksGame + GameStartAbsTick);
+            return ClimateTickFromVanillaAbsTick(ticksGame + Volatile.Read(ref GameStartAbsTick));
         }
 
         private const float TwoPi = Mathf.PI * 2f;

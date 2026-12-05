@@ -913,9 +913,25 @@ namespace AtmosphereOverhaul.RimWorld
                 settings.AmbientWindSpeed = currentAmbientWind.x;
                 settings.AmbientWindNorthSpeed = currentAmbientWind.y;
                 settings.AmbientTemperatureCelsius = GetOutdoorTemperatureSafe(settings.AmbientTemperatureCelsius);
+                if (!VacuumEnvironment.IsVacuumMap(map))
+                {
+                    settings.SubsurfaceSoilTemperatureCelsius = GetSeasonalSoilTemperature(settings.AmbientTemperatureCelsius);
+                    settings.SubsurfaceSoilAnchorValid = 1f;
+                }
+                else
+                {
+                    settings.SubsurfaceSoilAnchorValid = 0f;
+                }
                 RefreshGroundSkinExcess();
                 ApplyMapAmbientOverrides();
             }
+        }
+
+        private float GetSeasonalSoilTemperature(float fallback)
+        {
+            if (map == null || !map.Tile.Valid || map.TileInfo == null) return fallback;
+            int absTick = Find.TickManager != null ? Find.TickManager.TicksAbs : 0;
+            return map.TileInfo.temperature + GenTemperature.OffsetFromSeasonCycle(absTick, map.Tile);
         }
 
                 private void RefreshGroundSkinExcess()
@@ -952,7 +968,16 @@ namespace AtmosphereOverhaul.RimWorld
 
             if (!groundTemperatureSeeded)
             {
-                engine.SeedGroundTemperatureUniform(temperature);
+                if (VacuumEnvironment.IsVacuumMap(map))
+                {
+                    engine.SeedGroundTemperatureUniform(temperature);
+                }
+                else
+                {
+                    float seasonalSoil = GetSeasonalSoilTemperature(temperature);
+                    RoofGrid roofs = map.roofGrid;
+                    engine.SeedGroundTemperature(temperature, seasonalSoil, roofs != null ? (Func<int, bool>)(i => roofs.Roofed(i)) : null);
+                }
                 groundTemperatureSeeded = true;
             }
         }
