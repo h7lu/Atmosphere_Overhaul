@@ -193,11 +193,17 @@
         <windFieldOffset>(0,0)</windFieldOffset>
         <allowEasyRotation>true</allowEasyRotation>
         <reverseOnly>true</reverseOnly>
+        <lightRadius>2.5</lightRadius>
+        <lightIntensity>0.15</lightIntensity>
+        <lightColor>(200,244,210,0)</lightColor>
       </li>
       <li Class="AtmosphereOverhaul.Buildings.CompProperties_AirVent">
         <openWhileFanRuns>true</openWhileFanRuns>
         <maxSpeedLimit>20</maxSpeedLimit>
         <defaultSpeedLimit>20</defaultSpeedLimit>
+      </li>
+      <li Class="CompProperties_Glower">
+        <compClass>AtmosphereOverhaul.Buildings.CompFanIndicator</compClass>
       </li>
     </comps>
   </ThingDef>
