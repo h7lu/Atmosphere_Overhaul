@@ -234,6 +234,8 @@ namespace AtmosphereOverhaul.Simulation
 
                 private float DeflateEnclosures()
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.DeflateEnclosures))
+            {
             EnsureEnclosures();
             float[] p = Pressure.Read, alpha = compAlpha, beta = compBeta, pn = compPn, rhs = compRhs;
             int count = aggregateStart.Count, enclosures = enclosureStart.Count;
@@ -329,6 +331,7 @@ namespace AtmosphereOverhaul.Simulation
             else for (int a = 1; a < count; a++) CoarseApplyAggregate(a);
             DuctsCoarseEnd(p);
             return maxShift;
+            }
         }
     }
 }

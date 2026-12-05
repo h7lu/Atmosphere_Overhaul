@@ -1,5 +1,6 @@
 using AtmosphereOverhaul.RimWorld;
 using AtmosphereOverhaul.RimWorld.Global;
+using AtmosphereOverhaul.Simulation;
 using LudeonTK;
 using RimWorld;
 using System.Collections.Generic;
@@ -27,6 +28,111 @@ namespace AtmosphereOverhaul.Debugging
             if (component == null || component.Engine == null) return;
             component.Engine.ResetStoredPressure();
             Log.Message("[AtmosphereOverhaul] Compressible stored pressure cleared (all cells back to ambient).");
+        }
+
+        [DebugAction(Category, "Local: experimental duct RHS only (no coarse correction)", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void ExperimentalDuctRhsOn()
+        {
+            LocalAtmosphereEngine.ExperimentalDuctMode = ExperimentalDuctSolverMode.RhsOnly;
+            Log.Message("[AtmosphereOverhaul] Experimental duct RHS-only path requested for prepared active duct engines. Applied at the next pressure solve; fixed sweeps, no native deflation or iterative choke updates. Use a disposable save.");
+        }
+
+        [DebugAction(Category, "Local: experimental duct RHS + coupled coarse (v4)", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void ExperimentalDuctCoarseOn()
+        {
+            LocalAtmosphereEngine.ExperimentalDuctMode = ExperimentalDuctSolverMode.CoupledCoarse;
+            Log.Message("[AtmosphereOverhaul] Experimental v4-equivalent duct path requested for prepared active duct engines. Applied at the next pressure solve; fixed sweeps, coupled coarse every eight sweeps and at the end, no native deflation or iterative choke updates. Use a disposable save.");
+        }
+
+        [DebugAction(Category, "Local: legacy duct pressure solver", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void ExperimentalDuctRhsOff()
+        {
+            LocalAtmosphereEngine.ExperimentalDuctMode = ExperimentalDuctSolverMode.Legacy;
+            Log.Message("[AtmosphereOverhaul] Legacy duct pressure path requested for the next pressure solve.");
+        }
+
+        [DebugAction(Category, "Local: coupled diagnostics start/reset", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void CoupledDiagnosticsStart()
+        {
+            AtmosphereMapComponent c = CurrentComponent();
+            if (c == null || c.Engine == null) return;
+            c.Engine.StartCoupledDiagnostics(Find.TickManager != null ? Find.TickManager.TicksGame : -1);
+            Log.Message("[AtmosphereOverhaul] Coupled diagnostics started/reset for this map's main engine. Use a disposable save; disable diagnostics for performance benchmarks.");
+        }
+
+        [DebugAction(Category, "Local: coupled diagnostics stop", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void CoupledDiagnosticsStop()
+        {
+            AtmosphereMapComponent c = CurrentComponent();
+            if (c == null || c.Engine == null) return;
+            c.Engine.StopCoupledDiagnostics();
+            Log.Message("[AtmosphereOverhaul] Coupled diagnostics stopped; completed samples remain available for export.");
+        }
+
+        [DebugAction(Category, "Local: coupled diagnostics export JSON file", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void CoupledDiagnosticsExport()
+        {
+            AtmosphereMapComponent c = CurrentComponent();
+            if (c == null || c.Engine == null) return;
+            int tick = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
+            int mapId = Find.CurrentMap.uniqueID;
+            string json = c.Engine.ExportCoupledDiagnostics(mapId, tick);
+            if (json == null) { Log.Message("[AtmosphereOverhaul] No coupled diagnostics session for this map."); return; }
+            try
+            {
+                string dir = System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData),
+                    "AO-DuctDiagnostics", "native");
+                System.IO.Directory.CreateDirectory(dir);
+                string file = System.IO.Path.Combine(dir, "coupled_" + mapId + "_" + tick + "_"
+                    + System.DateTime.UtcNow.ToString("yyyyMMdd_HHmmss_fff", System.Globalization.CultureInfo.InvariantCulture) + ".json");
+                System.IO.File.WriteAllText(file, json, System.Text.Encoding.UTF8);
+                Log.Message("[AtmosphereOverhaul] Coupled diagnostics exported: " + file);
+            }
+            catch (System.Exception ex) { Log.Warning("[AtmosphereOverhaul] Coupled diagnostics export failed: " + ex.Message); }
+        }
+
+        [DebugAction(Category, "Local: profiler off", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void ProfilerOff()
+        {
+            SetProfilerMode(LocalAtmosphereProfileMode.Off);
+        }
+
+        [DebugAction(Category, "Local: profiler summary", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void ProfilerSummary()
+        {
+            SetProfilerMode(LocalAtmosphereProfileMode.Summary);
+        }
+
+        [DebugAction(Category, "Local: profiler detailed", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void ProfilerDetailed()
+        {
+            SetProfilerMode(LocalAtmosphereProfileMode.Detailed);
+        }
+
+        [DebugAction(Category, "Local: profiler reset counters after warm-up", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void ProfilerReset()
+        {
+            AtmosphereMapComponent component = CurrentComponent();
+            LocalAtmosphereProfileContext context = component != null
+                ? component.CaptureProfileContext() : default(LocalAtmosphereProfileContext);
+            LocalAtmosphereProfiler.Reset(context);
+            Log.Message("[AtmosphereOverhaul] Profiler counters reset in " + LocalAtmosphereProfiler.Mode + " mode.");
+        }
+
+        [DebugAction(Category, "Local: profiler export JSON to Player.log", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void ProfilerExport()
+        {
+            int gameTick = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
+            Log.Message("[AtmosphereOverhaul PROFILE] " + LocalAtmosphereProfiler.ExportJson(gameTick));
+        }
+
+        private static void SetProfilerMode(LocalAtmosphereProfileMode mode)
+        {
+            AtmosphereMapComponent component = CurrentComponent();
+            LocalAtmosphereProfileContext context = component != null
+                ? component.CaptureProfileContext() : default(LocalAtmosphereProfileContext);
+            LocalAtmosphereProfiler.SetMode(mode, context);
+            Log.Message("[AtmosphereOverhaul] Native profiler mode set to " + mode + ".");
         }
 
         [DebugAction(Category, "Local: seed sealed rooms from vanilla vacuum", allowedGameStates = AllowedGameStates.PlayingOnMap)]

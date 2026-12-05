@@ -219,6 +219,8 @@ namespace AtmosphereOverhaul.Simulation.Patches
         public void AdvanceTo(LocalAtmosphereEngine global, LocalAtmosphereSettings coarseSettings,
             int targetTick, float sunPower, float meanOutdoorTemperature, Action<int> afterFineStep = null)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.TemporalPatchAdvance))
+            {
             if (domain == null || targetTick <= domain.SimulationTick) return;
             int elapsed = targetTick - domain.SimulationTick;
             int[] schedule = TemporalPatchSubstepSchedule.Build(elapsed, configuredSubstepTicks);
@@ -243,6 +245,7 @@ namespace AtmosphereOverhaul.Simulation.Patches
                 { queuedExpansionHasAny = true; queuedExpansionChangesTopology = true; }
             }
             Publish();
+            }
         }
 
         public void RecordImpulse(int tick, int mapIndex, float temperature = 0f, float moisture = 0f,

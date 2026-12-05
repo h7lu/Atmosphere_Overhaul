@@ -91,6 +91,8 @@ namespace AtmosphereOverhaul.Simulation
 
                 private float UpdateChoke(float[] p, float[] rhs, float[] beta, float h, float dt, float toPascals, float k)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.ChokeUpdate))
+            {
             if (!chokeActive || enclosureOf == null) return 0f;
             float changed = 0f;
             EnsureChokeCandidates();
@@ -162,6 +164,7 @@ namespace AtmosphereOverhaul.Simulation
             }
             chokeAny = any;
             return changed;
+            }
         }
 
         private const int JetRadius = 4;

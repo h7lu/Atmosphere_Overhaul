@@ -134,6 +134,8 @@ namespace AtmosphereOverhaul.RimWorld
         private bool masksDirty = true;
         private int lastSimulationLaunchTick = -1;
         private int lastSynchronizedSimulationTick = -1;
+        private int pendingSimulationElapsedGameTicks;
+        private int lastCompletedSimulationElapsedGameTicks;
 
         private const int LockFreePathIntervalThreshold = 15;
         private static bool UseLockFreePath
@@ -2316,6 +2318,7 @@ namespace AtmosphereOverhaul.RimWorld
             int elapsedTicksForCycle = lastSynchronizedSimulationTick >= 0
                 ? Math.Max(1, synchronizationTick - lastSynchronizedSimulationTick)
                 : AtmosphereOverhaulSettings.SimulationIntervalTicks;
+            pendingSimulationElapsedGameTicks = elapsedTicksForCycle;
 
             EnsureLatitudeCached();
             settings.CoriolisParameter = settings.CoriolisStrength * cachedLatitudeSin;
@@ -2325,6 +2328,8 @@ namespace AtmosphereOverhaul.RimWorld
             {
                 try
                 {
+                    using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.LocalSimulationStep))
+                    {
                     lock (engineLock)
                     {
 
@@ -2378,6 +2383,7 @@ namespace AtmosphereOverhaul.RimWorld
                         temporalPatchManager.RebaseAfterGlobalProjection(engine, synchronizationTick);
                         engine.PublishSnapshot();
                         temporalPatchManager.AfterGlobalSnapshotPublished();
+                    }
                     }
                 }
                 catch (Exception ex)
@@ -2481,6 +2487,8 @@ namespace AtmosphereOverhaul.RimWorld
             }
 
             completedSteps++;
+            if (simulationException == null && !simulationTask.IsFaulted && !simulationTask.IsCanceled)
+                lastCompletedSimulationElapsedGameTicks = pendingSimulationElapsedGameTicks;
             int previousSynchronizedTick = lastSynchronizedSimulationTick;
             lastSynchronizedSimulationTick = lastSimulationLaunchTick;
             simulationTask = null;

@@ -21,12 +21,17 @@ namespace AtmosphereOverhaul.Simulation
 
         private void PackedBegin(float[] alpha, float[] beta, float[] pn, float[] rhs, float[] omegaMap)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.PackedSorPreparation))
+            {
             if (packRecords == null || packRecords.Length != Size * PackStride) packRecords = new float[Size * PackStride];
             PackedPack(alpha, beta, pn, rhs, omegaMap);
+            }
         }
 
         private void PackedPack(float[] alpha, float[] beta, float[] pn, float[] rhs, float[] omegaMap)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.PackedSorRepacking))
+            {
             float[] target = packRecords;
             Parallel.For(1, Height - 1, z =>
             {
@@ -48,10 +53,13 @@ namespace AtmosphereOverhaul.Simulation
                     target[at] = l; target[at + 1] = r; target[at + 2] = d; target[at + 3] = u; target[at + 4] = c; target[at + 5] = keep;
                 }
             });
+            }
         }
 
                 private unsafe void PackedSweep(float[] p)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.PackedSorExecution))
+            {
             if (BurstEnabled && BurstBackend_IsActive())
             {
                 CompressiblePackedSorPass(p, packRecords, 0);
@@ -76,6 +84,7 @@ namespace AtmosphereOverhaul.Simulation
                         }
                     });
                 }
+            }
             }
         }
     }

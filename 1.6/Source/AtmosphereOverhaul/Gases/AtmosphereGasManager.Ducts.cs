@@ -52,6 +52,8 @@ namespace AtmosphereOverhaul.Gases
 
         private void ApplyPendingDuctGas()
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.DuctGasTransport))
+            {
             DuctNetwork net = Ducts;
             if (net == null) return;
             ductStepsScratch.Clear();
@@ -70,10 +72,13 @@ namespace AtmosphereOverhaul.Gases
                 for (int i = 0; i < gases.Count; i++) MoveDuctGas(net, gases[i], step);
             }
             ductStepsScratch.Clear();
+            }
         }
 
         private void MoveDuctGas(DuctNetwork net, AtmosphereGasState state, DuctGasStep step)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.DuctGasTransfer))
+            {
             AtmosphereGasDef def = state.Def;
             if (def == null) return;
             bool bridge = def.storageMode == AtmosphereGasStorageMode.VanillaGasGridBridge;
@@ -125,6 +130,7 @@ namespace AtmosphereOverhaul.Gases
                 if (give > 0) WriteGasDensity(state, c, (float)(receiver + give));
             }
             for (int n = 0; n < conc.Length; n++) if (conc[n] < 0) conc[n] = 0;
+            }
         }
 
         private static double[] Carry(Dictionary<string, double[]> store, string key, int length)

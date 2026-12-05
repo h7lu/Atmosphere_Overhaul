@@ -191,17 +191,22 @@ namespace AtmosphereOverhaul.Simulation
 
         public void Tick(LocalAtmosphereSettings settings)
         {
-            if (settings == null)
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.EngineStep))
             {
-                throw new ArgumentNullException("settings");
-            }
+                if (settings == null)
+                {
+                    throw new ArgumentNullException("settings");
+                }
 
-            AdvanceProvisional(settings);
-            ProjectAndFinalize(settings);
+                AdvanceProvisional(settings);
+                ProjectAndFinalize(settings);
+            }
         }
 
                 public void AdvanceProvisional(LocalAtmosphereSettings settings)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.AdvanceProvisional))
+            {
             if (settings == null) throw new ArgumentNullException("settings");
             UpdatePressureMode(settings);
             DiffuseVelocity(settings.VelocityDiffusion);
@@ -232,18 +237,24 @@ namespace AtmosphereOverhaul.Simulation
             UpdateHumidityAndThermodynamics(settings);
             ClampThermodynamicFields(settings);
             EndPhaseChangeCapture();
+            }
         }
 
         public void ProjectAndFinalize(LocalAtmosphereSettings settings)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.ProjectAndFinalize))
+            {
             if (settings == null) throw new ArgumentNullException("settings");
-            long projectionStart = Stopwatch.GetTimestamp();
-            RefreshSealedRoomsIfNeeded();
-            AddPressureOdditySources(settings);
-            if (compressibleActive) AddThermalExpansionSources(settings);
-            if (compressibleActive) AddWallLeakSources(settings);
-            Project(settings.PressureIterations, settings.PressureAccelerationScale, settings);
-            Interlocked.Add(ref projectionStopwatchTicks, Stopwatch.GetTimestamp() - projectionStart);
+            using (LocalAtmosphereProfiler.Scope projectionProfile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.Projection))
+            {
+                long projectionStart = Stopwatch.GetTimestamp();
+                RefreshSealedRoomsIfNeeded();
+                AddPressureOdditySources(settings);
+                if (compressibleActive) AddThermalExpansionSources(settings);
+                if (compressibleActive) AddWallLeakSources(settings);
+                Project(settings.PressureIterations, settings.PressureAccelerationScale, settings);
+                Interlocked.Add(ref projectionStopwatchTicks, Stopwatch.GetTimestamp() - projectionStart);
+            }
             DampVelocity(settings.VelocityDamping);
             ApplyOpenBoundarySponge(settings);
             EnforceBoundaries(settings);
@@ -254,6 +265,7 @@ namespace AtmosphereOverhaul.Simulation
             ClampVentVelocities();
             if (compressibleActive) ImprintChokedJets(settings.MaxWindSpeed);
             ApplyPressureOddityRealized(settings);
+            }
         }
 
         private long projectionStopwatchTicks;
@@ -796,6 +808,8 @@ namespace AtmosphereOverhaul.Simulation
         private void AdvectVelocity(float dt, float ambientWindEast, float ambientWindNorth,
             float ambientNudgeFraction)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.VelocityAdvection))
+            {
             float[] sourceX = VelocityX.Read;
             float[] sourceZ = VelocityZ.Read;
             float[] targetX = VelocityX.Write;
@@ -826,10 +840,13 @@ namespace AtmosphereOverhaul.Simulation
 
             VelocityX.SwapReadWrite();
             VelocityZ.SwapReadWrite();
+            }
         }
 
         private void AdvectScalar(AtmosphereField field, float dt)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.ScalarAdvection))
+            {
             float[] velocityX = VelocityX.Read;
             float[] velocityZ = VelocityZ.Read;
             float[] source = field.Read;
@@ -853,10 +870,13 @@ namespace AtmosphereOverhaul.Simulation
             });
 
             field.SwapReadWrite();
+            }
         }
 
         private void AdvectOxygen(float dt, int ambientPercent, float outdoorRelaxation)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.OxygenAdvection))
+            {
             byte ambient = ClampOxygenPercent(ambientPercent);
             float relaxation = Mathf.Clamp01(outdoorRelaxation);
             byte[] source = Oxygen.Read;
@@ -895,6 +915,7 @@ namespace AtmosphereOverhaul.Simulation
             Oxygen.SwapReadWrite();
             SetOxygenBorder(ambient);
             DropMovedOxygenResidual();
+            }
         }
 
         private float[] oxygenResidual, oxygenResidualWrite;
@@ -1917,6 +1938,8 @@ namespace AtmosphereOverhaul.Simulation
                 private void CompressibleSetupPass(float[] vx, float[] vz, float[] alpha, float[] beta, float[] pn,
             float[] rhs, float[] stored, float alphaBase, float sky, float toSolver, float h)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.CompressiblePressureSetup))
+            {
             if (!TryBurstCompressibleSetup(vx, vz, alpha, beta, pn, rhs, stored, alphaBase, sky, toSolver, h, 0, Height))
             Parallel.For(0, Height, z =>
             {
@@ -1937,10 +1960,13 @@ namespace AtmosphereOverhaul.Simulation
                     rhs[i] = (externalDivergence[i] * ObstacleMask[i] - outflow) / h;
                 }
             });
+            }
         }
 
                 private void CompressibleSweepPass(float[] read, float[] write, float[] alpha, float[] beta, float[] pn, float[] rhs)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.JacobiExecution))
+            {
             if (!TryBurstCompressibleSweep(read, write, alpha, beta, pn, rhs, 1, Height - 1))
             Parallel.For(1, Height - 1, z =>
             {
@@ -1955,10 +1981,13 @@ namespace AtmosphereOverhaul.Simulation
                         + read[i - Width] * fd + read[i + Width] * fu) / diag;
                 }
             });
+            }
         }
 
                 private void CompressibleSorPass(float[] p, float[] alpha, float[] beta, float[] pn, float[] rhs, float[] omegaMap, float[] rowDelta, int color)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.SorPass))
+            {
             if (!TryBurstCompressibleSor(p, alpha, beta, pn, rhs, omegaMap, rowDelta, color, 1, Height - 1))
             Parallel.For(1, Height - 1, z =>
             {
@@ -1979,6 +2008,7 @@ namespace AtmosphereOverhaul.Simulation
                 }
                 rowDelta[z] = rowMax;
             });
+            }
         }
 
                 private void CompressiblePackedSorPass(float[] p, float[] rec, int color)

@@ -47,6 +47,8 @@ namespace AtmosphereOverhaul.Simulation
 
                 private void SolveNozzlePressureEdges(float[] pressure, float[] omegaMap)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.NozzlePressureEdges))
+            {
 
             foreach (var p in nozzlePumps)
             {
@@ -92,6 +94,7 @@ namespace AtmosphereOverhaul.Simulation
                         pressure[p.InletCells[k]] += (old - p.Rate) * p.InletWeights[k] / NozzleDiagonal(p.InletCells[k]);
                 }
                 if (!p.PinOutlet) pressure[p.Outlet] = b + p.Rate * rb;
+            }
             }
         }
 

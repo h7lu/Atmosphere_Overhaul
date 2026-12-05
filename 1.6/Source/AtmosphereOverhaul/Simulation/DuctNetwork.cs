@@ -840,6 +840,8 @@ namespace AtmosphereOverhaul.Simulation
             double[] chainQ, double[] grilleQ, double[] amount, double dt, int substeps, ref double[] scratch,
             double[] skyQ = null, double[] skySource = null)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.DuctNetworkAdvection))
+            {
             int S = KeyCount;
             if (S == 0) return;
             int need = S * S + S * (fieldCount + 1);
@@ -922,6 +924,7 @@ namespace AtmosphereOverhaul.Simulation
                     key = chainQ[c] >= 0 ? ChainStart[c] : ChainEnd[c];
                 }
                 for (int k = 0; k < fieldCount; k++) fields[k][n] = scratch[rhs0 + k * S + key];
+            }
             }
         }
 

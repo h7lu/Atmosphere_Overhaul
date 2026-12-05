@@ -57,15 +57,20 @@ namespace AtmosphereOverhaul.Simulation
 
                 private void DuctsBeginSolve(float[] p)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.DuctsBeginSolve))
+            {
             DuctNetwork net = Ducts;
             if (net == null) return;
             EnsureDuctScratch(net.Grilles.Length);
             net.EvaluateFlows(p, net.Fs, null);
             ductLastWasCoarse = false;
+            }
         }
 
                 private void DuctsAfterSweep(float[] p, float[] omegaMap)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.DuctsAfterSweep))
+            {
             DuctNetwork net = Ducts;
             if (net == null) return;
             ductLastWasCoarse = false;
@@ -109,15 +114,19 @@ namespace AtmosphereOverhaul.Simulation
                     f[g] = next;
                 }
             }
+            }
         }
 
                 private void DuctsEndSolve(float[] p)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.DuctsEndSolve))
+            {
             DuctNetwork net = Ducts;
             if (net == null || ductLastWasCoarse) return;
             EnsureDuctScratch(net.Grilles.Length);
             for (int g = 0; g < net.Grilles.Length; g++) ductPort[g] = p[net.Grilles[g].Port];
             net.Record(net.Fs, ductPort);
+            }
         }
 
         private readonly double[][] ductFields = new double[4][];
@@ -130,6 +139,8 @@ namespace AtmosphereOverhaul.Simulation
 
                 internal int FinishDucts(DuctNetwork net, LocalAtmosphereSettings settings, System.Collections.Generic.List<int> touched)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.FinishDucts))
+            {
             if (net == null) return 0;
             net.FinishStep(AmbientSurfacePressurePa);
             if (!net.Recorded) return 0;
@@ -242,6 +253,7 @@ namespace AtmosphereOverhaul.Simulation
             }
             net.Publish();
             return substeps;
+            }
         }
 
         private int[] ductMeanEnclosure = new int[0];
@@ -360,6 +372,8 @@ namespace AtmosphereOverhaul.Simulation
 
                 private bool DuctsCoarseBegin(float[] p, int aggregates)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.DuctCoarseBegin))
+            {
             DuctNetwork net = Ducts;
             ductBlockSize = 0;
             if (net == null) return false;
@@ -417,10 +431,13 @@ namespace AtmosphereOverhaul.Simulation
             }
             ductBlockFactored = n <= DuctBlockDirectMax && FactorDense(ductBlock, ductBlockPivot, n);
             return true;
+            }
         }
 
                 private void DuctsCoarseBlock()
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.DuctCoarseBlock))
+            {
             int n = ductBlockSize;
             if (n == 0) return;
             for (int i = 0; i < n; i++)
@@ -456,10 +473,13 @@ namespace AtmosphereOverhaul.Simulation
                 double s = ductBlockRhs[i];
                 aggregateShift[ductBlockAgg[i]] = double.IsNaN(s) || double.IsInfinity(s) ? 0d : s;
             }
+            }
         }
 
                 private void DuctsCoarseEnclosures(float[] p)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.DuctCoarseEnclosures))
+            {
             DuctNetwork net = Ducts;
             if (net == null) return;
             var grilles = net.Grilles;
@@ -479,15 +499,19 @@ namespace AtmosphereOverhaul.Simulation
             }
             net.Record(ductEval, ductPort);
             ductLastWasCoarse = true;
+            }
         }
 
                 private void DuctsCoarseEnd(float[] p)
         {
+            using (LocalAtmosphereProfiler.Scope profile = LocalAtmosphereProfiler.Begin(LocalAtmosphereProfileEvent.DuctCoarseEnd))
+            {
             DuctNetwork net = Ducts;
             if (net == null) return;
             for (int i = 0; i < ductBlockSize; i++) ductAggIndex[ductBlockAgg[i]] = -1;
             ductBlockSize = 0;
             net.EvaluateFlows(p, net.Fs, null);
+            }
         }
 
         private static bool FactorDense(double[] a, int[] pivot, int n)
