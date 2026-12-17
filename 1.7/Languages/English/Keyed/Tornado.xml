@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<LanguageData>
-  <AO_TornadoLetterLabel>Tornado</AO_TornadoLetterLabel>
-  <AO_TornadoLetterText>A supercell storm has spawned a tornado nearby. Winds near its core reach 80 m/s, strong enough to tear down any wall and roof and throw people and objects into the air.\n\nGet everyone into strong shelter, or form a caravan and leave the map! Ideally under thick rock, away from its path.</AO_TornadoLetterText>
-  <AO_TornadoWarningLabel>Tornado warning</AO_TornadoWarningLabel>
-  <AO_TornadoWarningText>Conditions around {0} favor a tornado. One is expected to touch down in about {1} hours.\n\nIt will tear apart roofs and walls and throw people and objects into the air. Get everyone into strong shelter, ideally under thick rock.</AO_TornadoWarningText>
-</LanguageData>

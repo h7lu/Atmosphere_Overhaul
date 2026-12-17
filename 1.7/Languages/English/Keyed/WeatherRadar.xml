@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<LanguageData>
-  <AO_WeatherRadarNeeded>Weather overlays need a working Doppler weather radar: build one (research: weather radar) under open sky on any of your maps and keep it powered. Then winds, pressure, humidity, temperature, clouds, precipitation, ocean currents and the height selector appear here.</AO_WeatherRadarNeeded>
-  <AO_RadarInactive>Does nothing under vanilla weather derivation: there is no simulated weather to scan. Uses no power.</AO_RadarInactive>
-</LanguageData>

@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<Defs>
-  <JobDef>
-    <defName>AO_DrinkAtFixture</defName>
-    <driverClass>AtmosphereOverhaul.DBH.JobDriver_DrinkAtFixture</driverClass>
-    <reportString>drinking at TargetA.</reportString>
-    <suspendable>false</suspendable>
-  </JobDef>
-</Defs>

@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AO_CycloneEye.label>风暴之眼</AO_CycloneEye.label>
-  <AO_CycloneEye.description>一个热带气旋的风眼正经过{0}。风已经减弱，天空晴朗。\n\n这片短暂平静会让在外面看到的人心情愉悦。风眼移走后，大风会再次袭来。</AO_CycloneEye.description>
-  <AO_CycloneEye.endMessage>风眼移走了。</AO_CycloneEye.endMessage>
-</LanguageData>

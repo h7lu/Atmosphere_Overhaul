@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AO_CycloneApproachLabel>Cyclone en approche</AO_CycloneApproachLabel>
-  <AO_CycloneApproachText>Un cyclone tropical de catégorie {1} approche de {0}. Ses vents devraient atteindre la colonie dans environ {2} heures.\n\nIls endommageront toits et murs et projetteront personnes et objets dans les airs. Renforcez la colonie et gardez tout le monde à l'intérieur.</AO_CycloneApproachText>
-  <AO_CycloneWindsLabel>Vents violents</AO_CycloneWindsLabel>
-  <AO_CycloneWindsText>Les vents d'un cyclone tropical de catégorie {1} ont atteint {0}.\n\nToits et murs subissent une forte charge, et quiconque est dehors peut être projeté dans les airs. Gardez tout le monde à l'intérieur.</AO_CycloneWindsText>
-  <AO_CycloneEyeLabel>Œil de la tempête</AO_CycloneEyeLabel>
-  <AO_CycloneEyeText>Toute la création est encore sous le choc, et pourtant la lumière du soleil tombe comme un miracle.\n\nEn cet instant, vos colons sentent le vent faiblir. Ceux qui sont dehors lèvent les yeux : au-dessus du mur de nuages denses, immense et impressionnant, un coin de ciel pur se dévoile, comme par pitié.\nProfitez de l'instant ! Bien des gens ne verront jamais un tel spectacle de toute leur vie.\n\nL'œil ne restera pas, et bientôt les vents destructeurs reviendront.</AO_CycloneEyeText>
-</LanguageData>

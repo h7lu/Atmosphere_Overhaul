@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AO_VentSpeedTitle>空气流量限制</AO_VentSpeedTitle>
-  <AO_VentSpeedTip>空气通过此通风口的最高速度，从 0（关闭）到 {0} m/s。气压差小的时候可自由通过；气压差过大时气流会被限制在此速度，使房间气压缓慢平衡。</AO_VentSpeedTip>
-  <AO_VentSpeedBar>最高 {0} m/s</AO_VentSpeedBar>
-  <AO_VentSpeedClosed>已关闭</AO_VentSpeedClosed>
-  <AO_VentAirOpen>空气流量：{0} m/s（限制 {1} m/s）</AO_VentAirOpen>
-  <AO_VentAirClosed>空气流量：已关闭</AO_VentAirClosed>
-</LanguageData>

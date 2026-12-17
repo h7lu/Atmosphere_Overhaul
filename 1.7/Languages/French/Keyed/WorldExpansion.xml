@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AO_WorldExpandedLabel>Monde étendu</AO_WorldExpandedLabel>
-  <AO_WorldExpandedText>Ce monde a été sauvegardé avec une couverture planétaire de {0} %. Il couvre maintenant tout le globe, la météo peut donc fonctionner partout.
-
-Les terres, colonies et cartes d'origine sont inchangées. Les nouvelles régions sont un océan ouvert.</AO_WorldExpandedText>
-</LanguageData>

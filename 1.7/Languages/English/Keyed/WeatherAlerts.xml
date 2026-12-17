@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AO_CycloneApproachLabel>Cyclone approaching</AO_CycloneApproachLabel>
-  <AO_CycloneApproachText>A category {1} tropical cyclone is approaching {0}. Its winds are expected to reach the colony in about {2} hours.\n\nIts winds will damage roofs and walls and throw people and objects into the air. Reinforce the colony and keep everyone indoors.</AO_CycloneApproachText>
-  <AO_CycloneWindsLabel>Raging winds</AO_CycloneWindsLabel>
-  <AO_CycloneWindsText>The winds of a category {1} tropical cyclone have reached {0}.\n\nRoofs and walls are under heavy load, and anyone outside can be thrown into the air. Keep everyone indoors.</AO_CycloneWindsText>
-  <AO_CycloneEyeLabel>Eye of the storm</AO_CycloneEyeLabel>
-  <AO_CycloneEyeText>All creation is still shaken, yet sunlight pours down like a miracle.\n\nRight now your colonists feel the wind die down. Those outside look up: above the towering, awe-inspiring wall of dense cloud, a corner of clean sky shows itself, as if in mercy.\nEnjoy the moment! Many people never see such a sight in a lifetime.\n\nThe eye will not stay, and soon the destructive winds will return.</AO_CycloneEyeText>
-</LanguageData>

@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AO_TornadoLetterLabel>龍捲風</AO_TornadoLetterLabel>
-  <AO_TornadoLetterText>一場超級單體風暴在附近生成了龍捲風。其核心附近的風速可達 80 m/s，足以拆毀一切牆壁和屋頂，並把人和物體拋向空中。\n\n讓所有人進入堅固的避難所，或者組建旅隊離開本地圖！最好在厚岩頂之下，並遠離它的路徑。</AO_TornadoLetterText>
-  <AO_TornadoWarningLabel>龍捲風警報</AO_TornadoWarningLabel>
-  <AO_TornadoWarningText>{0}周圍的環境有利於龍捲風形成，預計約 {1} 小時後會有一個觸地。\n\n它會撕碎屋頂和牆壁，並把人和物體拋向空中。讓所有人進入堅固的避難所，最好在厚岩頂之下。</AO_TornadoWarningText>
-</LanguageData>

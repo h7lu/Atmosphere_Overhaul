@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AO_WeatherRadarNeeded>全球大气图层需要一部正常工作的多普勒气象雷达：在你任一地图的开阔天空下建造一部（研究：气象雷达）并保持通电。之后风、气压、湿度、温度、云、降水、洋流和图层高度滑条就会出现在这里。</AO_WeatherRadarNeeded>
-  <AO_RadarInactive>原版天气推演下无作用：没有可扫描的模拟天气。不耗电。</AO_RadarInactive>
-</LanguageData>

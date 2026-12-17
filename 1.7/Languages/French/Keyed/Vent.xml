@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AO_VentSpeedTitle>Limite de débit d'air</AO_VentSpeedTitle>
-  <AO_VentSpeedTip>La vitesse maximale de l'air traversant cette bouche d'aération, de 0 (fermée) à {0} m/s. Les petites différences de pression passent librement ; les grandes sont limitées à cette vitesse, ce qui équilibre les pièces en douceur.</AO_VentSpeedTip>
-  <AO_VentSpeedBar>jusqu'à {0} m/s</AO_VentSpeedBar>
-  <AO_VentSpeedClosed>fermée</AO_VentSpeedClosed>
-  <AO_VentAirOpen>Débit d'air : {0} m/s (limite {1} m/s)</AO_VentAirOpen>
-  <AO_VentAirClosed>Débit d'air : fermé</AO_VentAirClosed>
-</LanguageData>

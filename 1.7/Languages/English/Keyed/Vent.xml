@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<LanguageData>
-  <AO_VentSpeedTitle>Air flow limit</AO_VentSpeedTitle>
-  <AO_VentSpeedTip>The fastest air may pass through this vent, from 0 (closed) to {0} m/s. Small pressure differences pass freely; large ones are held to this speed, so rooms balance gently.</AO_VentSpeedTip>
-  <AO_VentSpeedBar>up to {0} m/s</AO_VentSpeedBar>
-  <AO_VentSpeedClosed>closed</AO_VentSpeedClosed>
-  <AO_VentAirOpen>Air flow: {0} m/s (limit {1} m/s)</AO_VentAirOpen>
-  <AO_VentAirClosed>Air flow: closed</AO_VentAirClosed>
-</LanguageData>

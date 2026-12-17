@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AO_WeatherRadarNeeded>Les calques météo nécessitent un radar météo Doppler en état de marche : construisez-en un (recherche : radar météo) à ciel ouvert sur l'une de vos cartes et gardez-le alimenté. Les vents, la pression, l'humidité, la température, les nuages, les précipitations, les courants océaniques et le sélecteur d'altitude apparaîtront alors ici.</AO_WeatherRadarNeeded>
-  <AO_RadarInactive>Sans effet avec la dérivation météo vanilla : aucune météo simulée à scanner. Ne consomme pas d'électricité.</AO_RadarInactive>
-</LanguageData>

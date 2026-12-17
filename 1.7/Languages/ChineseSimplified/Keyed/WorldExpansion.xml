@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AO_WorldExpandedLabel>世界已扩展</AO_WorldExpandedLabel>
-  <AO_WorldExpandedText>这个世界保存时的星球覆盖率为 {0}%。现在它已覆盖整个球体，天气可以在各处运行。
-
-原有的陆地、定居点和地图保持不变，新增的区域是一片汪洋。</AO_WorldExpandedText>
-</LanguageData>

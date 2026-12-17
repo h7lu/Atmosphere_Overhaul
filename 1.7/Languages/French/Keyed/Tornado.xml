@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AO_TornadoLetterLabel>Tornade</AO_TornadoLetterLabel>
-  <AO_TornadoLetterText>Un orage supercellulaire a engendré une tornade à proximité. Près de son cœur, les vents atteignent 80 m/s, assez pour arracher n'importe quel mur ou toit et projeter personnes et objets dans les airs.\n\nMettez tout le monde à l'abri dans un refuge solide, ou formez une caravane et quittez la carte ! Idéalement sous une épaisse couche de roche, loin de sa trajectoire.</AO_TornadoLetterText>
-  <AO_TornadoWarningLabel>Alerte à la tornade</AO_TornadoWarningLabel>
-  <AO_TornadoWarningText>Les conditions autour de {0} favorisent une tornade. Elle devrait toucher le sol dans environ {1} heures.\n\nElle arrachera toits et murs et projettera personnes et objets dans les airs. Mettez tout le monde à l'abri dans un refuge solide, idéalement sous une épaisse couche de roche.</AO_TornadoWarningText>
-</LanguageData>

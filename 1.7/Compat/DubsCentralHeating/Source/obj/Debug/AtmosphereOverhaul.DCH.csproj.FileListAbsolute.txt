@@ -1,9 +1,0 @@
-C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AO_release\1.7\Compat\DubsCentralHeating\Assemblies\AtmosphereOverhaul.DCH.dll
-C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AO_release\1.7\Compat\DubsCentralHeating\Assemblies\AtmosphereOverhaul.DCH.pdb
-C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AO_release\1.7\Compat\DubsCentralHeating\Source\obj\Debug\AtmosphereOverhaul.DCH.csproj.AssemblyReference.cache
-C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AO_release\1.7\Compat\DubsCentralHeating\Source\obj\Debug\AtmosphereOverhaul.DCH.GeneratedMSBuildEditorConfig.editorconfig
-C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AO_release\1.7\Compat\DubsCentralHeating\Source\obj\Debug\AtmosphereOverhaul.DCH.csproj.CoreCompileInputs.cache
-C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AO_release\1.7\Compat\DubsCentralHeating\Source\obj\Debug\AtmosphereOverhaul.DCH.dll
-C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AO_release\1.7\Compat\DubsCentralHeating\Source\obj\Debug\refint\AtmosphereOverhaul.DCH.dll
-C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AO_release\1.7\Compat\DubsCentralHeating\Source\obj\Debug\AtmosphereOverhaul.DCH.pdb
-C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AO_release\1.7\Compat\DubsCentralHeating\Source\obj\Debug\ref\AtmosphereOverhaul.DCH.dll

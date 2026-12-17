@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AO_WorldExpandedLabel>World expanded</AO_WorldExpandedLabel>
-  <AO_WorldExpandedText>This world was saved with {0}% planet coverage. It now covers the whole globe, so weather can run everywhere.
-
-The original land, settlements and maps are unchanged. The new regions are open ocean.</AO_WorldExpandedText>
-</LanguageData>

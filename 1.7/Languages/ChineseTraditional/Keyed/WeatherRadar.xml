@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AO_WeatherRadarNeeded>全球大氣圖層需要一座正常運作的都卜勒氣象雷達：在你任一張地圖的開闊天空下建造一座（研究：氣象雷達）並保持通電。之後風、氣壓、濕度、溫度、雲、降水、洋流和圖層高度滑桿就會出現在這裡。</AO_WeatherRadarNeeded>
-  <AO_RadarInactive>原版天氣推演下無作用：沒有可掃描的模擬天氣。不耗電。</AO_RadarInactive>
-</LanguageData>

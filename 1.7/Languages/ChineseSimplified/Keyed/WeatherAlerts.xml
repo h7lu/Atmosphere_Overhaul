@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AO_CycloneApproachLabel>热带气旋逼近</AO_CycloneApproachLabel>
-  <AO_CycloneApproachText>一个 {1} 级热带气旋正在逼近{0}。预计其风圈将在约 {2} 小时后抵达殖民地。\n\n强风会损坏屋顶和墙壁，并把人和物体抛向空中。加固你的殖民地，让所有人待在室内。</AO_CycloneApproachText>
-  <AO_CycloneWindsLabel>狂风</AO_CycloneWindsLabel>
-  <AO_CycloneWindsText>一个 {1} 级热带气旋的大风已经抵达{0}。\n\n屋顶和墙壁承受着巨大压力，室外的人可能被抛向空中。让所有人待在室内。</AO_CycloneWindsText>
-  <AO_CycloneEyeLabel>风暴眼</AO_CycloneEyeLabel>
-  <AO_CycloneEyeText>大地的万物仍惊惶未定，但阳光却如奇迹般洒下。\n\n此时此刻，你的殖民者感到风力减弱了，在外面的人抬头向上看：高耸的，令人敬畏的致密云墙之上，干净的天空露出它的一角，仿佛在悲悯。\n享受这一刻吧！这是多少人究其一生无法面见的绝景。\n\n风眼不会停留，很快这里又将面对毁灭性的狂风。</AO_CycloneEyeText>
-</LanguageData>

@@ -1,20 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <loadFolders>
-  <v1.6>
-    <li>/</li>
-    <li>1.6</li>
-    <li IfModActive="Dubwise.DubsBadHygiene, Dubwise.DubsBadHygiene.Lite">1.6/Compat/DubsBadHygiene</li>
-    <li IfModActive="CETeam.CombatExtended">1.6/Compat/CombatExtended</li>
-    <li IfModActive="Dubwise.DubsCentralHeating">1.6/Compat/DubsCentralHeating</li>
-    <li IfModNotActive="vanillaexpanded.gravship">1.6/Compat/OxygenPumpOwn</li>
-    <li IfModActive="vanillaexpanded.gravship">1.6/Compat/VanillaGravshipExpanded</li>
-  </v1.6>
   <v1.7>
     <li>/</li>
-    <li>1.7</li>
-    <li IfModActive="Dubwise.DubsBadHygiene, Dubwise.DubsBadHygiene.Lite">1.7/Compat/DubsBadHygiene</li>
-    <li IfModActive="Dubwise.DubsCentralHeating">1.7/Compat/DubsCentralHeating</li>
-    <li IfModNotActive="vanillaexpanded.gravship">1.7/Compat/OxygenPumpOwn</li>
-    <li IfModActive="vanillaexpanded.gravship">1.7/Compat/VanillaGravshipExpanded</li>
+    <li IfModActive="Dubwise.DubsBadHygiene, Dubwise.DubsBadHygiene.Lite">Compat/DubsBadHygiene</li>
+    <li IfModActive="Dubwise.DubsCentralHeating">Compat/DubsCentralHeating</li>
+    <li IfModNotActive="vanillaexpanded.gravship">Compat/OxygenPumpOwn</li>
+    <li IfModActive="vanillaexpanded.gravship">Compat/VanillaGravshipExpanded</li>
   </v1.7>
 </loadFolders>

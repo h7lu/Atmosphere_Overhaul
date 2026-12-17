@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AO_Hydration.label>水分</AO_Hydration.label>
-  <AO_Hydration.description>水分表示生物最近喝了多少水。它会通过呼吸和出汗流失，炎热时流失速度加快，空气干燥时也会变快；新鲜食物能补充一定水分。生物可以从河流、湖泊和池塘或水单位中喝水。降到零时，生物会逐渐脱水，数小时内死亡。</AO_Hydration.description>
-</LanguageData>

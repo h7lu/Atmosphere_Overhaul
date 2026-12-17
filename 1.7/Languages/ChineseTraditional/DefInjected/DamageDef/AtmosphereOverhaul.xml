@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AO_BlastOverpressure.label>爆炸超壓</AO_BlastOverpressure.label>
-  <AO_BlastOverpressure.deathMessage>{0} 被衝擊波殺死了。</AO_BlastOverpressure.deathMessage>
-  <AO_WindLoad.label>風荷載</AO_WindLoad.label>
-  <AO_GasBurst.label>氣瓶爆裂</AO_GasBurst.label>
-  <AO_GasBurst.deathMessage>{0} 被爆裂的氣瓶殺死了。</AO_GasBurst.deathMessage>
-</LanguageData>

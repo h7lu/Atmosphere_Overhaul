@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AO_Hydration.label>eau</AO_Hydration.label>
-  <AO_Hydration.description>L'eau indique ce qu'une créature a bu récemment. Elle se perd par la respiration et la sueur, bien plus vite par la chaleur et un peu plus vite dans un air sec ; la nourriture fraîche en couvre un peu. Les créatures boivent aux rivières, lacs et étangs ou à partir d'unités d'eau. À zéro, la créature se déshydrate de plus en plus et meurt en quelques heures.</AO_Hydration.description>
-</LanguageData>

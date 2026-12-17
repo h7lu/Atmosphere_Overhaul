@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <AO_BlastOverpressure.label>surpression d'explosion</AO_BlastOverpressure.label>
-  <AO_BlastOverpressure.deathMessage>{0} a été tué par une onde de choc.</AO_BlastOverpressure.deathMessage>
-  <AO_WindLoad.label>charge du vent</AO_WindLoad.label>
-  <AO_GasBurst.label>éclatement de gaz</AO_GasBurst.label>
-  <AO_GasBurst.deathMessage>{0} a été tué par l'éclatement de bouteilles de gaz.</AO_GasBurst.deathMessage>
-</LanguageData>

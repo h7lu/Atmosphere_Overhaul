@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<Patch>
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/ThingDef[defName="Tornado"]/comps</xpath>
-    <value>
-      <li Class="AtmosphereOverhaul.RimWorld.CompProperties_AtmosphereTornado" />
-    </value>
-  </Operation>
-</Patch>

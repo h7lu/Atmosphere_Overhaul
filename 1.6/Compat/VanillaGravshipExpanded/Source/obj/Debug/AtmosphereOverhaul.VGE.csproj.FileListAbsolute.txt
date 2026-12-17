@@ -1,9 +1,0 @@
-C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AO_release\1.6\Compat\VanillaGravshipExpanded\Assemblies\AtmosphereOverhaul.VGE.dll
-C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AO_release\1.6\Compat\VanillaGravshipExpanded\Assemblies\AtmosphereOverhaul.VGE.pdb
-C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AO_release\1.6\Compat\VanillaGravshipExpanded\Source\obj\Debug\AtmosphereOverhaul.VGE.csproj.AssemblyReference.cache
-C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AO_release\1.6\Compat\VanillaGravshipExpanded\Source\obj\Debug\AtmosphereOverhaul.VGE.GeneratedMSBuildEditorConfig.editorconfig
-C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AO_release\1.6\Compat\VanillaGravshipExpanded\Source\obj\Debug\AtmosphereOverhaul.VGE.AssemblyInfoInputs.cache
-C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AO_release\1.6\Compat\VanillaGravshipExpanded\Source\obj\Debug\AtmosphereOverhaul.VGE.AssemblyInfo.cs
-C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AO_release\1.6\Compat\VanillaGravshipExpanded\Source\obj\Debug\AtmosphereOverhaul.VGE.csproj.CoreCompileInputs.cache
-C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AO_release\1.6\Compat\VanillaGravshipExpanded\Source\obj\Debug\AtmosphereOverhaul.VGE.dll
-C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AO_release\1.6\Compat\VanillaGravshipExpanded\Source\obj\Debug\AtmosphereOverhaul.VGE.pdb
