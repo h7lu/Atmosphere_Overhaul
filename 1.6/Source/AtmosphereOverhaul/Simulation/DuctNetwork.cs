@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace AtmosphereOverhaul.Simulation
 {
-        public sealed class DuctNetwork
+        public sealed partial class DuctNetwork
     {
 
         internal const double Area = 0.5;
@@ -82,6 +82,21 @@ namespace AtmosphereOverhaul.Simulation
         internal readonly int[] SkyGrille;
         internal bool SkyActive(int k) { return skyOpenNow[k]; }
         internal bool GrilleIsOpen(int g) { return grilleOpen[g]; }
+
+        // Prepared command validation is independent of fan count. The map
+        // owner still decides which graph/domain may enter the solver.
+        internal bool PreparedFanCommandsValid(bool allowFan, bool allowDisconnected = false)
+        {
+            if (!Prepared || (allowFan ? Fans.Length == 0 || Skies.Length != 0 : Fans.Length != 0)) return false;
+            for (int f = 0; f < Fans.Length; f++)
+            {
+                int chain = FanChain[f];
+                float speed = FanSpeed[f];
+                if ((chain != -1 || !allowDisconnected) && (uint)chain >= (uint)ChainCount ||
+                    (FanSign[f] != 1 && FanSign[f] != -1) || !(speed >= 0f && speed <= 1f)) return false;
+            }
+            return true;
+        }
 
         internal readonly int ComponentCount;
         internal readonly int[] KeyComponent;
@@ -732,7 +747,21 @@ namespace AtmosphereOverhaul.Simulation
             }
         }
 
-                internal void EvaluateFlows(float[] p, double[] outFlows, double[] portShift)
+#if RW17
+        internal void EvaluateFlows(float[] p, double[] outFlows, double[] portShift)
+            => EvaluateFlowsCore(p, outFlows, portShift, pressureByGrille: false);
+
+        internal void EvaluateFlowsAtPortUnits(float[] portUnits, double[] outFlows)
+        {
+            if (portUnits == null || portUnits.Length != Grilles.Length)
+                throw new ArgumentException("Expected one pressure value per grille.", nameof(portUnits));
+            EvaluateFlowsCore(portUnits, outFlows, null, pressureByGrille: true);
+        }
+
+        private void EvaluateFlowsCore(float[] pressure, double[] outFlows, double[] portShift, bool pressureByGrille)
+#else
+        internal void EvaluateFlows(float[] p, double[] outFlows, double[] portShift)
+#endif
         {
             for (int comp = 0; comp < ComponentCount; comp++)
             {
@@ -747,7 +776,11 @@ namespace AtmosphereOverhaul.Simulation
                         double y = Ys[row + b];
                         if (y == 0) continue;
                         int h = ComponentGrilles[first + b];
+#if RW17
+                        double pv = pressure[pressureByGrille ? h : Grilles[h].Port];
+#else
                         double pv = p[Grilles[h].Port];
+#endif
                         if (portShift != null) pv += portShift[h];
                         sum += y * pv;
                     }
@@ -765,6 +798,71 @@ namespace AtmosphereOverhaul.Simulation
         }
 
         private readonly double[] fanDp, fanQv, fanWatts, fanSigma;
+        // Keep the physical component IDs and zero-width response blocks.
+        // Only a stopped owner may disregard components made of plain pipes.
+        internal int StoppedComponentCount
+        {
+            get
+            {
+                if (ComponentCount == 1) return 1;
+                if (Grilles.Length != 4 || Fans.Length != 1 || Skies.Length != 0 ||
+                    Fans[0].Hidden || Fans[0].Id <= 0 || FanChain[0] < 0 || FanSpeed[0] != 0 || HasFanMomentum)
+                    return 0;
+                int fan = KeyComponent[ChainStart[FanChain[0]]];
+                int active = 0;
+                for (int c = 0; c < ComponentCount; c++)
+                {
+                    int ports = ComponentGrilleCount[c];
+                    if (ports == 0) continue;
+                    if (ports != 2 && ports != 4) return 0;
+                    active++;
+                }
+                if (ComponentGrilleCount[fan] == 0) return 0;
+                for (int g = 0; g < Grilles.Length; g++)
+                {
+                    var port = Grilles[g];
+                    if (port.Id <= 0 || port.Id == Fans[0].Id || !port.Floor || port.Hidden ||
+                        GrilleOpening[g] != 1f || GrilleKey[g] < 0 || GrilleComponent[g] < 0)
+                        return 0;
+                    for (int i = 0; i < g; i++)
+                        if (Grilles[i].Id == port.Id || Grilles[i].Port == port.Port) return 0;
+                }
+                if (active < ComponentCount)
+                    for (int n = 0; n < NodeCount; n++)
+                        if (NodeKey[n] >= 0 && ComponentGrilleCount[KeyComponent[NodeKey[n]]] == 0 &&
+                            NodeLayer[n] != LayerCommon) return 0;
+                return active;
+            }
+        }
+
+        internal bool IsStoppedSplit => StoppedComponentCount == 2;
+
+#if RW17
+        private bool[] retainedPipeComponents;
+        internal void RetainDetachedPipes(bool general = false)
+        {
+            if (!general && StoppedComponentCount == 0)
+                throw new InvalidOperationException("Unsupported stopped duct layout.");
+            var retained = new bool[ComponentCount];
+            for (int c = 0; c < ComponentCount; c++) retained[c] = ComponentGrilleCount[c] == 0;
+            // A portless powered loop is not a plain-pipe island. Preserve
+            // only components with no devices, including device-layer nodes.
+            for (int c = 0; c < ChainCount; c++) retained[KeyComponent[ChainStart[c]]] = false;
+            for (int n = 0; n < NodeCount; n++)
+                if (NodeKey[n] >= 0 && NodeLayer[n] != LayerCommon)
+                    retained[KeyComponent[NodeKey[n]]] = false;
+            retainedPipeComponents = retained;
+        }
+
+        private bool DetachedPipeKey(int key) =>
+            retainedPipeComponents != null && retainedPipeComponents[KeyComponent[key]];
+#endif
+
+        internal bool HasFanMomentum
+        {
+            get { foreach(double spin in fanSigma) if(spin!=0d)return true; return false; }
+        }
+        internal double FanSpin(int index) { return fanSigma[index]; }
 
                 internal void FinishStep(float ambient)
         {
@@ -800,7 +898,16 @@ namespace AtmosphereOverhaul.Simulation
                 chainThrottle[c] = NextThrottle(chainThrottle[c], a == b ? chainGLin[c] * chainE[c] : free, chainCap[c]);
             }
 
-            for (int n = 0; n < NodeCount; n++) if (NodeKey[n] >= 0) NodePressureAbs[n] = Math.Max(0, ambient + solveB[NodeKey[n]]);
+            for (int n = 0; n < NodeCount; n++)
+            {
+                int key = NodeKey[n];
+                if (key < 0) continue;
+#if RW17
+                // The numerical anchor has no physical reservoir behind it.
+                if (DetachedPipeKey(key)) continue;
+#endif
+                NodePressureAbs[n] = Math.Max(0, ambient + solveB[key]);
+            }
             for (int c = 0; c < ChainCount; c++)
             {
                 int count = ChainCellCount[c];
@@ -842,6 +949,13 @@ namespace AtmosphereOverhaul.Simulation
         {
             int S = KeyCount;
             if (S == 0) return;
+#if RW17
+            // Every retained key is device-free and the existing writeback
+            // deliberately preserves it. Do not allocate or clear a dense
+            // matrix when there is no active component to advect.
+            if (retainedPipeComponents != null && Array.TrueForAll(retainedPipeComponents, retained => retained))
+                return;
+#endif
             int need = S * S + S * (fieldCount + 1);
             if (scratch == null || scratch.Length < need) scratch = new double[need];
             Array.Clear(scratch, 0, need);
@@ -921,6 +1035,11 @@ namespace AtmosphereOverhaul.Simulation
                     if (c < 0) continue;
                     key = chainQ[c] >= 0 ? ChainStart[c] : ChainEnd[c];
                 }
+#if RW17
+                // A zero-flow key's hold term samples only its first node.
+                // Keep every disconnected node's own thermal and gas state.
+                if (DetachedPipeKey(key)) continue;
+#endif
                 for (int k = 0; k < fieldCount; k++) fields[k][n] = scratch[rhs0 + k * S + key];
             }
         }

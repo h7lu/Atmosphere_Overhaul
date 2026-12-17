@@ -32,7 +32,7 @@ namespace AtmosphereOverhaul.Simulation.Global
             root = modRoot;
             try
             {
-                string library = AutodriveGpuBackend.UseWebGpu(Path.Combine(modRoot, "1.6", "Native", "WebGpu"));
+                string library = AutodriveGpuBackend.UseWebGpu(Path.Combine(modRoot, "Native", "WebGpu"));
                 Verse.Log.Message("[AtmosphereOverhaul] GPU climate engine: WebGPU/FP32 (" + library + "; " + Platform + ")");
             }
             catch (Exception ex)
@@ -203,7 +203,7 @@ namespace AtmosphereOverhaul.Simulation.Global
                     if (frameCacheReport != null) Verse.Log.Message("[AtmosphereOverhaul] New world atmosphere: " + frameCacheReport);
                 }
                 startSession = wall.Elapsed.TotalMilliseconds;
-                owned.Session = new AutodriveSession(81, Path.Combine(root, "1.6", "Native", "WebGpu"),
+                owned.Session = new AutodriveSession(81, Path.Combine(root, "Native", "WebGpu"),
                     AutodriveMode.BoundedThermal, frame.FrameTick, checkpoint, true,
                     latentHeatingFactor, surfaceDragFactor, hyperviscosityHours);
                 initializeSurfaceDynamic = checkpoint == null;

@@ -14,7 +14,9 @@ namespace AtmosphereOverhaul.RimWorld
             if (size <= 0) return;
             lock (incomingDeltasLock)
             {
+#if !RW17
                 EnsureBufferLocked(ref incomingOxygenDeltas, size);
+#endif
                 EnsureBufferLocked(ref incomingMoistureDeltas, size);
                 EnsureIncomingTemperatureDeltaBufferLocked(size);
                 for (int k = 0; k < touched.Count; k++)
@@ -22,7 +24,11 @@ namespace AtmosphereOverhaul.RimWorld
                     int i = touched[k];
                     if ((uint)i < (uint)size)
                     {
+#if RW17
+                        QueueOxygenDeltaLocked(i, oxygen[i], size);
+#else
                         incomingOxygenDeltas[i] += oxygen[i];
+#endif
                         incomingMoistureDeltas[i] += vapor[i];
                         incomingTemperatureDeltas[i] += temperature[i];
                     }

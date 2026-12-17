@@ -10,6 +10,8 @@
   <AO_Settings_PlantSway>Plant sway animation in the wind</AO_Settings_PlantSway>
   <AO_Settings_DampAir>Damp air blisters and rheumatism ×{0}</AO_Settings_DampAir>
   <AO_Settings_CompactReadout>Compact hover readout with two lines</AO_Settings_CompactReadout>
+  <AO_Settings_DuctRecovery>Duct Recovery solver (experimental)</AO_Settings_DuctRecovery>
+  <AO_Settings_DuctRecoveryTip>Solves floor ducts, grilles and duct fans together with the room air on the player's home map, which stops the airflow reversals and cooling that ducts can cause between complex rooms. Requested when a home map loads. Supports 1x game speed only: at faster speeds, during explosions, tornadoes or other unsupported events, or with unsupported AO devices, the map hands back to the Legacy solver and returns after an hour of calm at 1x. Turning this off hands every map back to Legacy. Recovery saves need this mod version.</AO_Settings_DuctRecoveryTip>
   <AO_Settings_ScaleHint>For these sliders higher is harder and 0 is off</AO_Settings_ScaleHint>
   <AO_WeatherBanner>Game paused while the weather forecast catches up, {0} of {1} future frames ready</AO_WeatherBanner>
   <AO_StructureLoad_Inspect>Structural load {0} of its limit</AO_StructureLoad_Inspect>

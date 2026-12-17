@@ -9,6 +9,18 @@ namespace AtmosphereOverhaul.RimWorld
 {
     public sealed class MapObstacleMaskBuilder
     {
+#if RW17
+        // Scoped to a preflighted rebuild. Never change the player's command
+        // to service an older interval.
+        internal Dictionary<int, float> ServedVents;
+
+        private static bool Passable(Building edifice, Dictionary<int, float> limits)
+        {
+            if (limits != null && edifice != null && edifice.def.Fillage == FillCategory.Full &&
+                limits.TryGetValue(edifice.thingIDNumber, out var limit)) return limit > 0f;
+            return AirCanMoveThrough(edifice);
+        }
+#endif
         public void Rebuild(Map map, LocalAtmosphereEngine engine)
         {
             Building[] edifices = map.edificeGrid.InnerArray;
@@ -37,7 +49,11 @@ namespace AtmosphereOverhaul.RimWorld
                     IntVec3 cell = new IntVec3(x, 0, z);
                     Building edifice = edifices[index];
                     TerrainDef terrain = map.terrainGrid.TerrainAt(cell);
+#if RW17
+                    mask[index] = Passable(edifice, ServedVents) ? 1f : 0f;
+#else
                     mask[index] = AirCanMoveThrough(edifices[index]) ? 1f : 0f;
+#endif
                     bool voidTerrain = terrain != null && terrain.exposesToVacuum;
                     RoofDef roof = map.roofGrid.RoofAt(cell);
                     roofMask[index] = roof != null ? 1f : 0f;
@@ -93,7 +109,15 @@ namespace AtmosphereOverhaul.RimWorld
             foreach (Building b in AllVentCandidates(map))
             {
                 CompAirVent comp = b.GetComp<CompAirVent>();
-                if (comp == null || !comp.IsOpen) continue;
+                if (comp == null) continue;
+#if RW17
+                float limit = ServedVents != null && ServedVents.TryGetValue(b.thingIDNumber, out var served)
+                    ? served : comp.IsOpen ? comp.SpeedLimit : 0f;
+                if (limit <= 0) continue;
+#else
+                if (!comp.IsOpen) continue;
+                float limit = comp.SpeedLimit;
+#endif
                 int index = map.cellIndices.CellToIndex(b.Position);
                 if ((uint)index >= (uint)mask.Length) continue;
                 bool alongX = b.Rotation.FacingCell.x != 0;
@@ -116,7 +140,7 @@ namespace AtmosphereOverhaul.RimWorld
                 else if (edifices[index] != b || mask[index] <= 0f) continue;
                 cells.Add(index);
                 axisX.Add(alongX);
-                limits.Add(comp.SpeedLimit);
+                limits.Add(limit);
                 roofMask[index] = 1f;
                 dampingMask[index] = 0.001f;
 
@@ -160,7 +184,7 @@ namespace AtmosphereOverhaul.RimWorld
             return edifice.def.Fillage == FillCategory.Full && !(edifice is Building_Door);
         }
 
-        private static IEnumerable<Building> AllVentCandidates(Map map)
+        internal static IEnumerable<Building> AllVentCandidates(Map map)
         {
             List<Building> all = map.listerBuildings.allBuildingsColonist;
             for (int i = 0; i < all.Count; i++) if (all[i].def.HasComp(typeof(CompAirVent))) yield return all[i];
@@ -168,6 +192,26 @@ namespace AtmosphereOverhaul.RimWorld
             for (int i = 0; i < other.Count; i++) if (other[i].def.HasComp(typeof(CompAirVent))) yield return other[i];
         }
 
+#if RW17
+        // Project only the receiver mask, without changing the engine. API
+        // overrides must be ruled out by the caller. Assert the full rebuild
+        // agrees before paying the queued original cells.
+        internal static float[] PreviewRecoveryMask(Map map, Dictionary<int, float> limits = null)
+        {
+            Building[] edifices = map.edificeGrid.InnerArray;
+            var result = new float[edifices.Length];
+            for (int i = 0; i < edifices.Length; i++)
+                result[i] = Passable(edifices[i], limits) ? 1f : 0f;
+            foreach (Building vent in AllVentCandidates(map))
+            {
+                if (limits != null && limits.TryGetValue(vent.thingIDNumber, out var limit)
+                    ? limit <= 0f : vent.GetComp<CompAirVent>()?.IsOpen != true) continue;
+                int cell = map.cellIndices.CellToIndex(vent.Position);
+                if (edifices[cell] != vent && IsWallMount(vent, edifices[cell])) result[cell] = 1f;
+            }
+            return result;
+        }
+#endif
         internal static bool AirCanMoveThrough(Building edifice)
         {
             if (edifice == null || edifice.def.Fillage != FillCategory.Full)

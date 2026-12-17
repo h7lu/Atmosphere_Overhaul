@@ -78,6 +78,10 @@ namespace AtmosphereOverhaul.RimWorld
                 preparedShafts[preparedShaftCount++] = shaft.Forcing;
             }
 
+#if RW17
+            // A Recovery cut never applies held tornado or beam forcing.
+            if (recovery != null) { preparedVortexCount = 0; preparedBeamCount = 0; return; }
+#endif
             if (preparedBeams.Length < beamSources.Count) preparedBeams = new BeamForcing[beamSources.Count];
             preparedBeamCount = 0;
             foreach (KeyValuePair<Thing, BeamSource> pair in beamSources)

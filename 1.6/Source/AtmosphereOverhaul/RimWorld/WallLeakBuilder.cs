@@ -16,11 +16,11 @@ namespace AtmosphereOverhaul.RimWorld
         private static readonly List<int> A = new List<int>(), B = new List<int>();
         private static readonly List<float> Air = new List<float>(), Heat = new List<float>();
 
-        public static LocalAtmosphereEngine.WallLeakPairs Build(Map map, LocalAtmosphereEngine engine)
+        public static LocalAtmosphereEngine.WallLeakPairs Build(Map map, LocalAtmosphereEngine engine, float[] projectedMask = null)
         {
             A.Clear(); B.Clear(); Air.Clear(); Heat.Clear();
             int w = engine.Width, h = engine.Height;
-            float[] obstacle = engine.ObstacleMask;
+            float[] obstacle = projectedMask ?? engine.ObstacleMask;
             Building[] edifices = map.edificeGrid.InnerArray;
             for (int z = 1; z < h - 1; z++)
                 for (int x = 1; x < w - 1; x++)

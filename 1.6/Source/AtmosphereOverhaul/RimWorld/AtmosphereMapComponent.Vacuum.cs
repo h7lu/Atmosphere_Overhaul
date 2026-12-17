@@ -156,6 +156,15 @@ namespace AtmosphereOverhaul.RimWorld
             if (cells == null || cells.Count == 0) return;
             if (air == null) air = new ShipAir();
             if (engine == null) { pendingShipAir.Add(new KeyValuePair<List<IntVec3>, ShipAir>(cells, air)); return; }
+#if RW17
+            // Legacy seeds the hull air after the handoff.
+            if (recovery != null && RecoveryFallbackEligible)
+            {
+                pendingShipAir.Add(new KeyValuePair<List<IntVec3>, ShipAir>(cells, air));
+                NoteRecoveryFallback("gravship hull air");
+                return;
+            }
+#endif
             if (map.regionAndRoomUpdater != null) map.regionAndRoomUpdater.TryRebuildDirtyRegionsAndRooms();
             int seeded = 0;
             lock (engineLock)

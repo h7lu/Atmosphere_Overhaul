@@ -50,7 +50,7 @@ namespace AtmosphereOverhaul.Gases
             if (scheduledGasTask == null) ApplyPendingAirMoverGasTransfers();
         }
 
-        private void ApplyPendingAirMoverGasTransfers()
+        private void ApplyPendingAirMoverGasTransfers(bool allowDuctDrain = true)
         {
             foreach (PendingAirMoverGasTransfer transfer in pendingAirMoverGas)
             {
@@ -98,7 +98,7 @@ namespace AtmosphereOverhaul.Gases
                 WriteGasDensity(state, transfer.Outlet, receiver + amount);
             }
             pendingAirMoverGas.Clear();
-            ApplyPendingDuctGas();
+            if (allowDuctDrain) ApplyPendingDuctGas();
         }
 
         private void ExposeAirMoverGasTransfers()

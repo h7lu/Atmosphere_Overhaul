@@ -97,9 +97,26 @@ namespace AtmosphereOverhaul.RimWorld
         private int[] mixQueue, mixStamp;
         private int mixStampValue;
 
-                internal void MixReleasedGasAt(int index, float cellVolumes, float oxygenPercent, float gasCelsius)
+        internal void SubmitVolumeAtTemperature(int index, float cellVolumes, float oxygenPercent, float gasCelsius)
         {
-            MixReleasedGasCore(index, cellVolumes, oxygenPercent, gasCelsius);
+#if RW17
+            if (recovery != null && simulationTask != null && cellVolumes > 1f)
+            {
+                if (recovery.MainThread != Environment.CurrentManagedThreadId)
+                    throw new InvalidOperationException("Unowned volume release in isolated recovery.");
+                // A large release reads connectivity beyond its origin. Buffer
+                // the whole release together after the worker yields the engine.
+                lock (engineLock) Submit();
+                return;
+            }
+#endif
+            Submit();
+
+            void Submit()
+            {
+                SubmitPointVolume(index, cellVolumes);
+                if (cellVolumes > 0f) MixReleasedGasCore(index, cellVolumes, oxygenPercent, gasCelsius);
+            }
         }
 
                 internal void MixReleasedGas(int index, float cellVolumes, float oxygenPercent, float temperatureOffset)
@@ -112,6 +129,10 @@ namespace AtmosphereOverhaul.RimWorld
 
         private void MixReleasedGasCore(int index, float cellVolumes, float oxygenPercent, float gasCelsius)
         {
+#if RW17
+            if (recovery != null && recovery.MainThread != System.Threading.Thread.CurrentThread.ManagedThreadId)
+                throw new InvalidOperationException("Concurrent release in isolated recovery.");
+#endif
             if (engine == null || cellVolumes <= 0f || (uint)index >= (uint)engine.Size) return;
             int size = engine.Size, width = engine.Width;
             int comp = engine.AirMoverComponentOf(index);
@@ -133,14 +154,34 @@ namespace AtmosphereOverhaul.RimWorld
                 int i = mixQueue[head++];
                 float fraction = Mathf.Min(1f, budget);
                 budget -= fraction;
+#if RW17
+                float delta = 0f;
+#else
                 float delta = (o2 - oxygen[i]) * fraction;
                 if (delta != 0f) EnqueueOxygenExternalDelta(i, delta);
+#endif
                 lock (incomingDeltasLock)
                 {
+#if RW17
+                    QueueOxygenOperationLocked(i, o2, fraction);
+                    if (recovery == null)
+                    {
+                        delta = (o2 - oxygen[i]) * fraction;
+                        if (delta != 0f)
+                        {
+                            EnsureBufferLocked(ref incomingOxygenDeltas, size);
+                            incomingOxygenDeltas[i] += delta;
+                        }
+                    }
+#endif
                     if (incomingMixWeight == null || incomingMixWeight.Length != size) { incomingMixWeight = new float[size]; incomingMixHeat = new float[size]; }
                     incomingMixWeight[i] += fraction;
                     incomingMixHeat[i] += fraction * gasCelsius;
                 }
+#if RW17
+                if (delta != 0f) temporalPatchManager.RecordImpulse(CurrentGameTick, i, oxygen: delta);
+                if (recovery != null && budget <= 1e-5f) break;
+#endif
                 int x = i % width, z = i / width;
                 if (x > 0) MixVisit(i - 1, engine.FaceOpenX[i - 1], ref tail);
                 if (x < width - 1) MixVisit(i + 1, engine.FaceOpenX[i], ref tail);
@@ -158,6 +199,10 @@ namespace AtmosphereOverhaul.RimWorld
 
         internal void SubmitPointVolume(int index, float cellVolumes)
         {
+#if RW17
+            if (recovery != null && recovery.MainThread != Environment.CurrentManagedThreadId)
+                throw new InvalidOperationException("Unowned volume release in isolated recovery.");
+#endif
             if ((uint)index >= (uint)(map.Size.x * map.Size.z) || float.IsNaN(cellVolumes) || cellVolumes == 0f) return;
             float old;
             pendingPointVolumes.TryGetValue(index, out old);
@@ -190,6 +235,11 @@ namespace AtmosphereOverhaul.RimWorld
         private void PrepareAirMovers(int tick)
         {
             PreparePointVolumes();
+#if RW17
+            // A Recovery cut never runs air movers; Legacy captures
+            // their elapsed span after the handoff.
+            if (recovery != null) { preparedAirMovers = new AirMoverStep[0]; return; }
+#endif
             for (int n = airMovers.Count - 1; n >= 0; n--)
             {
                 RegisteredAirMover mover = airMovers[n];

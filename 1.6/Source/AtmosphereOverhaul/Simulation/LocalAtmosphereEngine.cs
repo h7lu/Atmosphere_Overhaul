@@ -191,13 +191,13 @@ namespace AtmosphereOverhaul.Simulation
 
         public void Tick(LocalAtmosphereSettings settings)
         {
-            if (settings == null)
-            {
-                throw new ArgumentNullException("settings");
-            }
+                if (settings == null)
+                {
+                    throw new ArgumentNullException("settings");
+                }
 
-            AdvanceProvisional(settings);
-            ProjectAndFinalize(settings);
+                AdvanceProvisional(settings);
+                ProjectAndFinalize(settings);
         }
 
                 public void AdvanceProvisional(LocalAtmosphereSettings settings)
@@ -234,16 +234,17 @@ namespace AtmosphereOverhaul.Simulation
             EndPhaseChangeCapture();
         }
 
+
         public void ProjectAndFinalize(LocalAtmosphereSettings settings)
         {
             if (settings == null) throw new ArgumentNullException("settings");
-            long projectionStart = Stopwatch.GetTimestamp();
-            RefreshSealedRoomsIfNeeded();
-            AddPressureOdditySources(settings);
-            if (compressibleActive) AddThermalExpansionSources(settings);
-            if (compressibleActive) AddWallLeakSources(settings);
-            Project(settings.PressureIterations, settings.PressureAccelerationScale, settings);
-            Interlocked.Add(ref projectionStopwatchTicks, Stopwatch.GetTimestamp() - projectionStart);
+                long projectionStart = Stopwatch.GetTimestamp();
+                RefreshSealedRoomsIfNeeded();
+                AddPressureOdditySources(settings);
+                if (compressibleActive) AddThermalExpansionSources(settings);
+                if (compressibleActive) AddWallLeakSources(settings);
+                Project(settings.PressureIterations, settings.PressureAccelerationScale, settings);
+                Interlocked.Add(ref projectionStopwatchTicks, Stopwatch.GetTimestamp() - projectionStart);
             DampVelocity(settings.VelocityDamping);
             ApplyOpenBoundarySponge(settings);
             EnforceBoundaries(settings);
@@ -911,11 +912,7 @@ namespace AtmosphereOverhaul.Simulation
             float rate = Mathf.Clamp(diffusion, 0f, 0.24f);
             if (rate <= 0f || iterations <= 0) return;
 
-            if (oxygenResidual == null || oxygenResidual.Length != Size)
-            {
-                oxygenResidual = new float[Size];
-                oxygenResidualWrite = new float[Size];
-            }
+            EnsureOxygenResiduals();
             for (int iteration = 0; iteration < iterations; iteration++)
             {
                 byte[] source = Oxygen.Read;
@@ -991,13 +988,32 @@ namespace AtmosphereOverhaul.Simulation
 
         public void AddOxygenPercent(int index, float deltaPercent)
         {
+            EnsureOxygenResiduals();
+            StoreOxygenPercent(index, Oxygen.Read[index] + oxygenResidual[index] + deltaPercent);
+        }
 
+#if RW17
+        internal void MixOxygenPercent(int index, float concentration, float fraction)
+        {
+            EnsureOxygenResiduals();
+            float current = Oxygen.Read[index] + oxygenResidual[index];
+            StoreOxygenPercent(index, fraction == 1f ? concentration : current + (concentration - current) * fraction);
+        }
+#endif
+
+        internal void EnsureOxygenResiduals()
+        {
             if (oxygenResidual == null || oxygenResidual.Length != Size)
             {
-                oxygenResidual = new float[Size];
+                var live = new float[Size];
                 oxygenResidualWrite = new float[Size];
+                oxygenResidual = live;
             }
-            float value = Mathf.Clamp(Oxygen.Read[index] + oxygenResidual[index] + deltaPercent, 0f, 100f);
+        }
+
+        private void StoreOxygenPercent(int index, float percent)
+        {
+            float value = Mathf.Clamp(percent, 0f, 100f);
             byte whole = QuantizeOxygen(value);
             Oxygen.Read[index] = whole;
             oxygenResidual[index] = value - whole;

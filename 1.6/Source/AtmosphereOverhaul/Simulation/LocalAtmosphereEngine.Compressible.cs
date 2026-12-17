@@ -49,6 +49,14 @@ namespace AtmosphereOverhaul.Simulation
             return sorOmegaMap;
         }
 
+        internal bool ProductionAffineScheduleEligible(LocalAtmosphereSettings s)
+        {
+            return s!=null && s.PressureIterations==24 && !float.IsNaN(s.CompressibleSolver)
+                && !float.IsInfinity(s.CompressibleSolver) && s.CompressibleSolver>=.5f
+                && !float.IsNaN(s.CompressibleAdaptive) && !float.IsInfinity(s.CompressibleAdaptive)
+                && s.CompressibleAdaptive<.5f && UseEnclosureDeflation && ChokeEvery==4 && DeflationEvery==8;
+        }
+
         private float[] sorRowDelta;
         private const float ChokeSettledChange = 0.02f;
                 internal int LastSolveSweeps;
@@ -130,7 +138,9 @@ namespace AtmosphereOverhaul.Simulation
             return SealedPressurePa != null ? SealedPressurePa[i] + PressureOddityPa[i] : 0f;
         }
 
-                private void UpdatePressureMode(LocalAtmosphereSettings settings)
+        // Isolated callers also need this transition before
+        // seeding a neutral field, without advancing a simulation cycle.
+        internal void UpdatePressureMode(LocalAtmosphereSettings settings)
         {
             bool want = settings.CompressiblePressure > 0f;
             if (StoredPressurePa == null) StoredPressurePa = new float[Size];
@@ -184,9 +194,19 @@ namespace AtmosphereOverhaul.Simulation
             { compAlpha = new float[Size]; compBeta = new float[Size]; compPn = new float[Size]; compRhs = new float[Size]; }
             float[] alpha = compAlpha, beta = compBeta, pn = compPn, rhs = compRhs, stored = StoredPressurePa;
 
-            float alphaBase = AirDensity * CellMetres / (dt * dt * h) / standard;
+            float alphaBase = CompressibleStorageCoefficient(dt, h);
             nozzleAmbientPa = AmbientSurfacePressurePa;
             nozzlePaPerUnit = 1f / toSolver;
+            var affineDispatch=RequireAffineDispatch();
+#if RW17
+            bool interiorMic=affineDispatch?.Backend==AffineBackend.BoundedInterior;
+#else
+            const bool interiorMic=false;
+#endif
+            // The affine support reuses A's eligibility predicate with the actual pre-vent faces.
+            bool jointBasis = affineDispatch!=null && affineDispatch.JointBasis;
+            float[] physicalX = jointBasis ? (float[])FaceOpenX.Clone() : null;
+            float[] physicalZ = jointBasis ? (float[])FaceOpenZ.Clone() : null;
             ApplyVentConductance();
             BeginChoke();
             CompressibleSetupPass(VelocityX.Read, VelocityZ.Read, alpha, beta, pn, rhs, stored, alphaBase, sky, toSolver, h);
@@ -198,6 +218,36 @@ namespace AtmosphereOverhaul.Simulation
             for (int z = 0; z < Height; z++) { Pressure.Read[z * Width] = 0f; Pressure.Read[z * Width + Width - 1] = 0f; }
             DuctsBeginSolve(Pressure.Read);
 
+            // Ordinary selection keeps its existing solve-boundary mode sample.
+            // The selected affine route must agree with its launch and setup.
+            var currentAffine=RequireAffineDispatch();
+            PreparationNeed(affineDispatch==null ? currentAffine==null : affineDispatch.Matches(currentAffine),"affine dispatch changed during setup");
+            PreparationNeed(!interiorMic || (iterations==24 &&
+                affineDispatch!=null && affineDispatch.IndependentPassive),"interior mic dispatch unavailable");
+#if RW17
+            if (affineDispatch?.MapOwner==AffineCycleAdmission.MapKind.GeneralDuct &&
+                affineDispatch.GeneralCommands!=null && !affineDispatch.GeneralHasCoupling)
+                SolveGeneralClosedAtmosphere(affineDispatch,()=>{
+                    SolveLegacyCompressibleIterations(iterations,settings,sky,h,dt,toSolver,chokeK,alpha,beta,pn,rhs);
+                    return true; });
+            else
+#endif
+            if (affineDispatch!=null && affineDispatch.IndependentPassive)
+                SolvePreparedPassiveTransaction(affineDispatch,iterations,settings,sky,h,dt,toSolver,chokeK,alpha,beta,pn,rhs,physicalX,physicalZ);
+            else
+                SolveLegacyCompressibleIterations(iterations, settings, sky, h, dt,
+                    toSolver, chokeK, alpha, beta, pn, rhs);
+            if (DiagnoseCompressibleSolve) MeasureSolveResidual(Pressure.Read, alpha, beta, pn, rhs);
+            UpdateVentConductance(h);
+            RecordChokedJets(Pressure.Read, beta, h, dt, 1f / toSolver, chokeK);
+        }
+
+        // Keep the upstream iteration and recording sequence separate from the future
+        // experimental coupled path. Both paths will share the pressure setup and finalization.
+        private void SolveLegacyCompressibleIterations(int iterations,
+            LocalAtmosphereSettings settings, float sky, float h, float dt, float toSolver,
+            float chokeK, float[] alpha, float[] beta, float[] pn, float[] rhs)
+        {
             bool sor = settings.CompressibleSolver >= 0.5f;
             float[] omegaMap = sor ? EnsureSorOmegaMap(sky, settings.CompressibleSorOmega, Mathf.Max(0f, settings.CompressibleSorOmegaScale), iterations) : null;
             if (sor && UseEnclosureDeflation && settings.CompressibleAdaptive >= 0.5f)
@@ -252,9 +302,6 @@ namespace AtmosphereOverhaul.Simulation
             }
             }
             DuctsEndSolve(Pressure.Read);
-            if (DiagnoseCompressibleSolve) MeasureSolveResidual(Pressure.Read, alpha, beta, pn, rhs);
-            UpdateVentConductance(h);
-            RecordChokedJets(Pressure.Read, beta, h, dt, 1f / toSolver, chokeK);
         }
 
                 private void DeflateRegionMeans()
@@ -300,6 +347,9 @@ namespace AtmosphereOverhaul.Simulation
                 for (int n = 0; n < count; n++) p[airMoverComponentCells[start + n]] += shift;
             }
         }
+        private static float CompressibleStorageCoefficient(float dt, float h) =>
+            AirDensity * CellMetres / (dt * dt * h) / AtmosphereColorUtility.StandardPressurePascals;
+
         private double[] deflationResidual, deflationWeight;
 
                 private void StoreCompressiblePressure(float acceleration, LocalAtmosphereSettings settings)

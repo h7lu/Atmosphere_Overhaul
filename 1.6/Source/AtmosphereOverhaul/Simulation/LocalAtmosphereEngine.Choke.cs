@@ -89,13 +89,60 @@ namespace AtmosphereOverhaul.Simulation
             chokeAny = false;
         }
 
-                private float UpdateChoke(float[] p, float[] rhs, float[] beta, float h, float dt, float toPascals, float k)
+        // A cache rebuild discards old factors. Reconcile the *represented*
+        // operator first, including faces no longer in the candidate list.
+        // The RHS already contains the old face contribution from setup or
+        // prior updates. Use the actual stored coefficient delta, not an
+        // assumed exact product; retain the ordinary signed float32 stores.
+        private float RestoreChokeFace(int i, int nb, float[] factors, float[] basis,
+            float[] face, float[] velocity, float[] rhs, float h)
+        {
+            float old = factors[i];
+            if (old >= 1f) return 0f;
+            float df = basis[i] - face[i];
+            face[i] = basis[i];
+            if (df != 0f)
+            {
+                float ubar = 0.5f * (velocity[i] + velocity[nb]);
+                rhs[i] -= df * ubar / h;
+                if (nb % Width < Width - 1 && nb / Width < Height - 1)
+                    rhs[nb] += df * ubar / h;
+            }
+            return (1f - old) / old;
+        }
+
+        private float ReconcileChokeReset(float[] rhs, float[] beta, float h, float[] vx, float[] vz)
+        {
+            if (chokeCandidateStamp == enclosureStamp && enclosureStamp >= 0) return 0f;
+            float changed = 0f;
+            // Every factor can only have been written at an interior owner
+            // cell. Scan all such cells, not the new (or old) candidate list.
+            for (int z = 1; z < Height - 1; z++)
+                for (int x = 1; x < Width - 1; x++)
+                {
+                    int i = z * Width + x;
+                    changed = Mathf.Max(changed, RestoreChokeFace(i, i + 1, chokeX, chokeBaseX, FaceOpenX, vx, rhs, h));
+                    changed = Mathf.Max(changed, RestoreChokeFace(i, i + Width, chokeZ, chokeBaseZ, FaceOpenZ, vz, rhs, h));
+                    float old = chokeSky[i];
+                    if (old < 1f)
+                    {
+                        beta[i] = chokeBaseSky[i];
+                        changed = Mathf.Max(changed, (1f - old) / old);
+                    }
+                }
+            // EnsureChokeCandidates now resets factors/cache together with
+            // the restored representation. A positive change forces repack
+            // even if the subsequent update returns to the prior factor.
+            return changed;
+        }
+
+        private float UpdateChoke(ReadOnlySpan<float> p, float[] rhs, float[] beta, float h, float dt, float toPascals, float k)
         {
             if (!chokeActive || enclosureOf == null) return 0f;
-            float changed = 0f;
+            float[] vx = VelocityX.Read, vz = VelocityZ.Read, t = Temperature.Read;
+            float changed = ReconcileChokeReset(rhs, beta, h, vx, vz);
             EnsureChokeCandidates();
             float ambient = Mathf.Max(0f, AmbientSurfacePressurePa);
-            float[] vx = VelocityX.Read, vz = VelocityZ.Read, t = Temperature.Read;
             bool any = false;
             int[] cand = chokeCandidate;
             for (int n = 0; n < cand.Length; n++)

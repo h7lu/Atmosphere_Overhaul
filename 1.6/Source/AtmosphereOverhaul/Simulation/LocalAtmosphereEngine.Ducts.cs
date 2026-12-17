@@ -19,8 +19,20 @@ namespace AtmosphereOverhaul.Simulation
 
                 internal bool PrepareDucts(DuctNetwork net, LocalAtmosphereSettings settings)
         {
+            var dispatch=RequireAffineDispatch();
+            PreparationNeed(dispatch==null || !dispatch.IndependentPassive || ReferenceEquals(dispatch.Graph,net),
+                "independent preparation graph changed");
+            bool affineBudget=dispatch!=null && dispatch.RequiresPreparation;
+            if (!affineBudget) return PrepareDuctsCore(net, settings);
+            // Begin before the first Native preparation write; publish only on success.
+            return PrepareDynamicDucts(net, () => PrepareDuctsCore(net, settings), affineBudget);
+        }
+
+        private bool PrepareDuctsCore(DuctNetwork net, LocalAtmosphereSettings settings)
+        {
             Ducts = null;
-            if (net == null || !compressibleActive || !net.HasGrilles || StoredPressurePa == null) return false;
+            if (net == null || !compressibleActive || StoredPressurePa == null ||
+                (!net.HasGrilles && RequireAffineDispatch()?.MapOwner!=AffineCycleAdmission.MapKind.GeneralDuct)) return false;
             float dt = Math.Max(1e-4f, settings.TimeStep);
             float acceleration = Math.Max(1e-4f, settings.PressureAccelerationScale);
             double paPerUnit = acceleration * AirDensity * CellMetres / dt;
@@ -41,7 +53,9 @@ namespace AtmosphereOverhaul.Simulation
             return Ducts != null;
         }
 
-        internal void ClearDucts() { Ducts = null; }
+        // Normal completion detaches the engine reference but retains the
+        // exact Record receipt until FinishDucts consumes it.
+        internal void DetachDuctsForFinish() { Ducts = null; }
 
         private void EnsureDuctScratch(int grilles)
         {
@@ -131,6 +145,7 @@ namespace AtmosphereOverhaul.Simulation
                 internal int FinishDucts(DuctNetwork net, LocalAtmosphereSettings settings, System.Collections.Generic.List<int> touched)
         {
             if (net == null) return 0;
+            ConsumeDynamicFinish(net);
             net.FinishStep(AmbientSurfacePressurePa);
             if (!net.Recorded) return 0;
             double dt = net.LastDt;
@@ -161,11 +176,13 @@ namespace AtmosphereOverhaul.Simulation
 
             EnsureEnclosures();
             ductMeanCount = 0;
+
             for (int g = 0; g < m; g++)
             {
                 double q = net.GrilleQ[g];
                 int c = net.Grilles[g].Port;
-                if (q == 0 || (uint)c >= (uint)Size || ObstacleMask[c] <= 0f) continue;
+                if (q == 0 || (uint)c >= (uint)Size || ObstacleMask[c] <= 0f)
+                    continue;
                 double v = Math.Abs(q) * dt;
                 int encl = enclosureOf != null ? enclosureOf[c] : 0;
                 int meanSlot = encl > 0 ? DuctEnclosureMeans(encl) : -1;
@@ -320,7 +337,11 @@ namespace AtmosphereOverhaul.Simulation
                 double a = DuctCellAmount(i), x = DuctField(k, i);
                 double room = a * (target - x);
                 double take = remaining > 0 ? Math.Min(remaining, Math.Max(0, room)) : Math.Max(remaining, Math.Min(0, room));
-                if (take != 0) { DuctSetField(k, i, x + take / a); remaining -= take; }
+                if (take != 0)
+                {
+                    DuctSetField(k, i, x + take / a);
+                    remaining -= take;
+                }
                 if (tail >= DuctSpreadCells) continue;
                 int xx = i % Width, zz = i / Width;
                 if (xx + 1 < Width) DuctSpreadVisit(i + 1, FaceOpenX[i], encl, ref tail);
@@ -335,7 +356,8 @@ namespace AtmosphereOverhaul.Simulation
             for (int n = 0; n < count; n++)
             {
                 int i = enclosureCells[start + n];
-                DuctSetField(k, i, DuctField(k, i) + remaining / w);
+                double before = DuctField(k, i);
+                DuctSetField(k, i, before + remaining / w);
             }
         }
 

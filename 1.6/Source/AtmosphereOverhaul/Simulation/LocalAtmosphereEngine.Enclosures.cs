@@ -48,11 +48,17 @@ namespace AtmosphereOverhaul.Simulation
                 }
         }
 
-                private void EnsureEnclosures()
+        private void EnsureEnclosures()
         {
             EnsureAirMoverConnectivity();
             if (enclosureOf != null && enclosureStamp == airMoverConnectivityStamp) return;
+            BuildEnclosureGeometry();
             enclosureStamp = airMoverConnectivityStamp;
+        }
+
+        private void BuildEnclosureGeometry()
+        {
+            enclosureStamp = -1;
             if (enclosureOf == null || enclosureOf.Length != Size) { enclosureOf = new int[Size]; enclosureCells = new int[Size]; }
             Array.Clear(enclosureOf, 0, Size);
             MarkHoleCells();
@@ -102,6 +108,270 @@ namespace AtmosphereOverhaul.Simulation
             if (enclosureResidual.Length < n) { enclosureResidual = new double[n * 2]; enclosureWeight = new double[n * 2]; }
             BuildAggregates();
         }
+
+#if RW17
+        private void RequireBoundedReceiverCells(DuctNetwork net, bool general = false)
+        {
+            if (ObstacleMask?.Length != Size || net.GrilleKey?.Length != net.Grilles.Length)
+                throw new InvalidOperationException("Missing bounded receiver geometry.");
+            for (int g = 0; g < net.Grilles.Length; g++)
+            {
+                int c = net.Grilles[g].Port;
+                if (!AffineCycleAdmission.PoweredPortInBounds(c, Width, Height))
+                    throw new InvalidOperationException("Invalid bounded grille cell.");
+                // A shut grille can still own a prior delivery at its original cell.
+                if (!float.IsFinite(ObstacleMask[c]) || ObstacleMask[c]<0f || !general && !(ObstacleMask[c]>0f))
+                    throw new InvalidOperationException("Missing or blocked bounded gas receiver cell.");
+                if (!(general && net.GrilleKey[g]==-1) && (uint)net.GrilleKey[g] >= (uint)net.KeyCount)
+                    throw new InvalidOperationException("Invalid bounded grille key.");
+            }
+        }
+
+        // Before the map consumes sources. Settling
+        // dirty air-mover connectivity would redistribute stored pressure.
+        internal void RequireBoundedSupportBudget(DuctNetwork net, AffineCycleAdmission.MapKind kind,
+            LocalAtmosphereSettings settings, AffineCycleAdmission.DeviceCommands generalCommands = null)
+        {
+            if (net == null || net.Width != Width || net.Height != Height || net.Grilles == null)
+                throw new InvalidOperationException("Missing bounded support geometry.");
+            GuardedPortBlock.RequireAffineGridBudget(Width, Height);
+            GuardedPortBlock.RequireFullPortBudget(net.Grilles.Length);
+            bool general = kind == AffineCycleAdmission.MapKind.GeneralDuct;
+            RequireBoundedReceiverCells(net, general);
+            bool[] active = null;
+            if (general)
+            {
+                if (generalCommands == null || !generalCommands.MatchesDevices(
+                    Array.ConvertAll(net.Fans, f => f.Id), Array.ConvertAll(net.Grilles, g => g.Id)))
+                    throw new InvalidOperationException("Missing bounded general support commands.");
+                active = new bool[net.Grilles.Length];
+                for (int g = 0; g < active.Length; g++)
+                    active[g] = GeneralPortSelected(net, generalCommands, g);
+                // Match the preselected atmosphere-only path, even if shut,
+                // blocked or disconnected grilles are installed.
+                if (!Array.Exists(active, v => v)) return;
+            }
+            if (airMoverConnectivityDirty || enclosureOf == null || enclosureStamp != airMoverConnectivityStamp)
+            {
+                BuildEnclosureGeometry();
+                if (!airMoverConnectivityDirty) enclosureStamp = airMoverConnectivityStamp;
+            }
+
+            // All grilles participate in native coarse selection, including shut
+            // ones. An edge-connected component contributes no duct enclosure.
+            int ducts = 0, groups = 0, cells = 0;
+            float dt = Math.Max(1e-4f, settings.TimeStep);
+            float h = Math.Max(1e-3f, Math.Max(0f, settings.PressureAccelerationScale) * 0.5f);
+            float alpha = CompressibleStorageCoefficient(dt, h);
+            float sky = Math.Max(0f, settings.CompressibleSkyCoupling);
+            bool choked = ChokeOn && chokeAny && chokeX?.Length == Size;
+            foreach (var grille in net.Grilles)
+            {
+                int c = grille.Port;
+                // Native coarse selection already skips blocked cells.
+                if (kind==AffineCycleAdmission.MapKind.GeneralDuct && ObstacleMask[c]==0f) continue;
+                if (enclosureOf[c] == 0 && !BoundedReachesEdge(c))
+                    throw new InvalidOperationException("Missing complete bounded duct enclosure.");
+            }
+            for (int e = 1; e < enclosureCount.Count; e++)
+            {
+                int port = -1;
+                foreach (var grille in net.Grilles)
+                    if (enclosureOf[grille.Port] == e &&
+                        (kind!=AffineCycleAdmission.MapKind.GeneralDuct || ObstacleMask[grille.Port]>0f))
+                    { port = grille.Port; break; }
+                int count = enclosureCount[e], start = enclosureStart[e];
+                if (port >= 0)
+                {
+                    if (enclosureBoundaryCount[e] != 0)
+                    {
+                        if (BoundedReachesEdge(port)) continue;
+                        for (int k = 0; k < enclosureBoundaryCount[e]; k++)
+                            if (ObstacleMask[boundaryNeighbour[enclosureBoundaryStart[e] + k]] > 0f)
+                                throw new InvalidOperationException("Partial bounded duct enclosure.");
+                    }
+                    ducts++;
+                }
+                else
+                {
+                    // Bound the atmospheric selector from above. An effective
+                    // face or storage test can still exclude a sealed room.
+                    if (enclosureBoundaryCount[e] != 0 || count > RestrictedAtmosphericSupport.MaxCells) continue;
+                    bool roofed = true;
+                    for (int k = 0; k < count; k++)
+                        if (enclosureHole[enclosureCells[start + k]]) { roofed = false; break; }
+                    if (!roofed) continue;
+                }
+                cells += count;
+                for (int k = 0; k < count; k++)
+                {
+                    int c = enclosureCells[start + k];
+                    if (aggregateCells[aggregateStart[aggregateOf[c]]] == c) groups++;
+                }
+                GuardedPortBlock.RequireCoarseBudget(groups, cells);
+                if (port >= 0 && sky > 0f)
+                    for (int k = 0; k < count; k++)
+                    {
+                        int c = enclosureCells[start + k];
+                        if (enclosureHole[c] && !BoundedInteriorRowCovered(net, c, alpha, sky, choked, active))
+                            throw new InvalidOperationException("Bounded interior group coverage: uncovered cell " + c);
+                    }
+            }
+            if (!(kind==AffineCycleAdmission.MapKind.GeneralDuct
+                ? AffineCycleAdmission.GeneralSupportShape(net.Grilles.Length,ducts)
+                : AffineCycleAdmission.MapSupportShape(kind, net.Grilles.Length, ducts)))
+                throw new InvalidOperationException("Bounded duct support count changed.");
+        }
+
+        private bool BoundedInteriorRowCovered(DuctNetwork net, int cell, float alpha, float sky, bool choked,
+            bool[] active)
+        {
+            bool IsPort(int c)
+            {
+                for (int g = 0; g < net.Grilles.Length; g++)
+                    if ((active == null || active[g]) && net.Grilles[g].Port == c) return true;
+                return false;
+            }
+
+            float Beta(int c) => RoofMask[c] > 0.5f ? 0f : sky * (choked ? chokeSky[c] : 1f);
+
+            float beta = Beta(cell);
+            if (beta == 0f || IsPort(cell)) return true;
+            float diagonal = 0f;
+            double cross = 0d;
+            for (int d = 0; d < 4; d++)
+            {
+                FaceOf(cell, d, out int neighbour, out int face, out bool axisX);
+                float f = (axisX ? FaceOpenX : FaceOpenZ)[face];
+                if (Vents != null && f > 0f)
+                    for (int k = 0; k < Vents.Count; k++)
+                    {
+                        if (Vents.AxisX[k] != axisX) continue;
+                        for (int side = 2 * k; side < 2 * k + 2; side++)
+                            if (Vents.Face[side] == face && f > 0f) f = Vents.Conductance[side];
+                    }
+                if (choked) f *= (axisX ? chokeX : chokeZ)[face];
+                diagonal += f;
+                if (IsPort(neighbour) || (CoupledCoarseInterior(neighbour) && ObstacleMask[neighbour] > 0f && Beta(neighbour) == 0f))
+                    cross += f;
+            }
+            return GuardedPortBlock.InteriorBoundaryCovered(cross, diagonal + alpha + beta);
+        }
+
+        private bool BoundedReachesEdge(int seed)
+        {
+            if (!airMoverConnectivityDirty) return airMoverOpenComponents[airMoverComponents[seed]];
+            var visited = new bool[Size];
+            var queue = new Queue<int>();
+            visited[seed] = true;
+            queue.Enqueue(seed);
+            while (queue.Count != 0)
+            {
+                int c = queue.Dequeue(), x = c % Width, z = c / Width;
+                if (x == 0 || z == 0 || x == Width - 1 || z == Height - 1) return true;
+                for (int d = 0; d < 4; d++)
+                {
+                    FaceOf(c, d, out int nb, out int face, out bool axisX);
+                    if (visited[nb] || ObstacleMask[nb] <= 0f || (axisX ? FaceOpenX[face] : FaceOpenZ[face]) <= 0f)
+                        continue;
+                    visited[nb] = true;
+                    queue.Enqueue(nb);
+                }
+            }
+            return false;
+        }
+
+        // The solver pressure envelope screens only
+        // the duct-coupled domain. That is every enclosure holding an unblocked
+        // grille port (the support budget's duct enclosures), plus the
+        // unenclosed air when a port sits there or a duct enclosure opens onto
+        // it. A sealed room without a port is still solved and finite-checked,
+        // only not screened. Null means the whole map: no current geometry.
+        // The cache is one immutable record swapped whole, and the array is
+        // never mutated, so a concurrent reader or holder keeps a valid view.
+        private sealed class GuardDomainCache
+        {
+            internal int Stamp; internal int[] Ports; internal bool[] Domain;
+        }
+        private GuardDomainCache pressureGuardCache;
+
+        internal bool[] PressureGuardDomain(DuctNetwork net)
+        {
+            if (net?.Grilles == null || airMoverConnectivityDirty || enclosureOf == null || enclosureOf.Length != Size
+                || enclosureStamp < 0 || enclosureStamp != airMoverConnectivityStamp || ObstacleMask?.Length != Size)
+                return null;
+            var ports = new List<int>();
+            foreach (var grille in net.Grilles)
+            {
+                int c = grille.Port;
+                if (c >= 0 && c < Size && ObstacleMask[c] > 0f) ports.Add(c);
+            }
+            if (ports.Count == 0) return null;
+            int[] key = ports.ToArray();
+            var cached = pressureGuardCache;
+            if (cached != null && cached.Stamp == enclosureStamp && ((ReadOnlySpan<int>)cached.Ports).SequenceEqual(key))
+                return cached.Domain;
+            var duct = new bool[enclosureCount.Count];
+            bool outdoor = false;
+            foreach (int c in key)
+            {
+                int e = enclosureOf[c];
+                if (e == 0) outdoor = true; else duct[e] = true;
+            }
+            for (int e = 1; e < duct.Length; e++)
+                if (duct[e] && enclosureBoundaryCount[e] != 0) outdoor = true;
+            var domain = new bool[Size];
+            for (int i = 0; i < Size; i++)
+            {
+                int e = enclosureOf[i];
+                domain[i] = e == 0 ? outdoor : duct[e];
+            }
+            pressureGuardCache = new GuardDomainCache { Stamp = enclosureStamp, Ports = key, Domain = domain };
+            return domain;
+        }
+
+        // The largest stored |p| on a guard domain (null: every cell).
+        // The stored field seeds each cut's solver pressure, so this is what
+        // the cut's envelope screen would see. NaN propagates.
+        internal double DomainPressurePeak(bool[] domain, out int cell)
+        {
+            double peak = 0; cell = -1;
+            for (int i = 0; i < Size; i++)
+            {
+                if (domain != null && !domain[i]) continue;
+                double v = Math.Abs((double)StoredPressureAt(i));
+                if (double.IsNaN(v) || double.IsInfinity(v)) { cell = i; return double.NaN; }
+                if (v > peak) { peak = v; cell = i; }
+            }
+            return peak;
+        }
+
+        private bool[] noPressureGuard;
+        private bool[] NoPressureGuard()
+        {
+            var empty = noPressureGuard;
+            if (empty == null || empty.Length != Size) noPressureGuard = empty = new bool[Size];
+            return empty;
+        }
+
+        // Main thread, at activation or restore, before the first cut. Resets
+        // the session's pressure warm-up and arms it when the duct-coupled
+        // domain is above the envelope. Refreshing the derived enclosure cache
+        // is the only side effect. Returns the entry line, or null.
+        internal string ArmRecoveryPressureWarmup(DuctNetwork net)
+        {
+            RecoveryPressureWarmup.Reset();
+            RecoveryFlowWarmup.Reset();
+            if (net == null) return null;
+            EnsureEnclosures();
+            double peak = DomainPressurePeak(PressureGuardDomain(net), out int cell);
+            if (!(peak > GuardedPortBlock.MaxPa) || cell < 0) return null;
+            string where = "(" + cell % Width + "," + cell / Width + ")";
+            RecoveryPressureWarmup.Arm(peak, where);
+            return string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                "duct-coupled max|p| {0:0} Pa at {1}", peak, where);
+        }
+#endif
 
         private int[] aggregateOf;
         private int[] aggregateCells = new int[0];

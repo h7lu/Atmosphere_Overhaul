@@ -83,6 +83,9 @@ namespace AtmosphereOverhaul
             listing.CheckboxLabeled("AO_Settings_WindOffMap".Translate(), ref Settings.localWindCarriesOffMap);
             listing.CheckboxLabeled("AO_Settings_PlantSway".Translate(), ref Settings.plantSway);
             listing.CheckboxLabeled("AO_Settings_CompactReadout".Translate(), ref Settings.compactReadout);
+#if RW17
+            listing.CheckboxLabeled("AO_Settings_DuctRecovery".Translate(), ref Settings.ductRecovery, "AO_Settings_DuctRecoveryTip".Translate());
+#endif
             listing.NewColumn();
             GUI.color = new Color(0.8f, 0.8f, 0.8f);
             listing.Label("AO_Settings_ScaleHint".Translate());

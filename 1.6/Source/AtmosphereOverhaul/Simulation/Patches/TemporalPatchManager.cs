@@ -6,7 +6,7 @@ using Verse;
 
 namespace AtmosphereOverhaul.Simulation.Patches
 {
-        public sealed class TemporalPatchManager
+        public sealed partial class TemporalPatchManager
     {
         private readonly int width, height, size;
         private BitArray detectionSeeds;
@@ -377,8 +377,10 @@ namespace AtmosphereOverhaul.Simulation.Patches
         }
 
         public bool TryGetMist(int mapIndex, float coarse, out float mist)
+            => TryGetMist(publishedSnapshot, mapIndex, coarse, out mist);
+
+        internal static bool TryGetMist(TemporalPatchSnapshot snapshot, int mapIndex, float coarse, out float mist)
         {
-            TemporalPatchSnapshot snapshot = publishedSnapshot;
             int slot;
             if (snapshot != null && snapshot.Topology.TryGetSlot(mapIndex, out slot))
             {

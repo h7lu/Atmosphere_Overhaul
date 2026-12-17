@@ -128,16 +128,65 @@ namespace AtmosphereOverhaul.RimWorld
             }
         }
 
-        internal void RegisterDuctNode(CompDuctNode node) { if (!ductNodes.Contains(node)) ductNodes.Add(node); ductTopologyDirty = true; ductIndexDirty = true; }
-        internal void DeregisterDuctNode(CompDuctNode node) { ductNodes.Remove(node); ductTopologyDirty = true; ductIndexDirty = true; }
-        internal void RegisterDuctGrille(CompVentGrille grille) { if (!ductGrilles.Contains(grille)) ductGrilles.Add(grille); ductTopologyDirty = true; }
-        internal void DeregisterDuctGrille(CompVentGrille grille) { ductGrilles.Remove(grille); ductTopologyDirty = true; }
-        internal void RegisterDuctFan(CompDuctFan fan) { if (!ductFans.Contains(fan)) ductFans.Add(fan); ductTopologyDirty = true; }
-        internal void DeregisterDuctFan(CompDuctFan fan) { ductFans.Remove(fan); ductTopologyDirty = true; }
+        internal void RegisterDuctNode(CompDuctNode node)
+        {
+            if (ductNodes.Contains(node)) return;
+            ductNodes.Add(node);
+            DuctNodeChanged(node);
+        }
+
+        internal void DeregisterDuctNode(CompDuctNode node)
+        {
+            if (ductNodes.Remove(node)) DuctNodeChanged(node);
+        }
+
+        private void DuctNodeChanged(CompDuctNode node)
+        {
+            ductIndexDirty = true;
+#if RW17
+            if (recovery != null && !boundedLaunchActive && boundedMapKind == AffineCycleAdmission.MapKind.GeneralDuct &&
+                node.Layer == DuctNetwork.LayerDevice && node.parent.Position.InBounds(map))
+            {
+                recoveryDeviceDirty = true;
+                recoveryPipeCells.Add(node.parent.Position.z * map.Size.x + node.parent.Position.x);
+                return;
+            }
+            // An in-flight worker still owns its graph and original grilles.
+            // A plain pipe edit cannot redirect that payment.
+            if (recovery != null && !boundedLaunchActive && node.Layer == DuctNetwork.LayerCommon &&
+                node.parent.Position.InBounds(map) &&
+                (boundedMapKind == AffineCycleAdmission.MapKind.StoppedFan ||
+                 boundedMapKind == AffineCycleAdmission.MapKind.GeneralDuct))
+            {
+                int cell = node.parent.Position.z * map.Size.x + node.parent.Position.x;
+                recoveryPipeCells.Add(cell);
+                return;
+            }
+#endif
+            ductTopologyDirty = true;
+        }
+        private void DuctDeviceChanged()
+        {
+#if RW17
+            if (recovery != null && !boundedLaunchActive && boundedMapKind == AffineCycleAdmission.MapKind.GeneralDuct)
+            {
+                recoveryDeviceDirty = true;
+                return;
+            }
+#endif
+            ductTopologyDirty = true;
+        }
+        internal void RegisterDuctGrille(CompVentGrille grille) { if (!ductGrilles.Contains(grille)) ductGrilles.Add(grille); DuctDeviceChanged(); }
+        internal void DeregisterDuctGrille(CompVentGrille grille) { ductGrilles.Remove(grille); DuctDeviceChanged(); }
+        internal void RegisterDuctFan(CompDuctFan fan) { if (!ductFans.Contains(fan)) ductFans.Add(fan); DuctDeviceChanged(); }
+        internal void DeregisterDuctFan(CompDuctFan fan) { ductFans.Remove(fan); DuctDeviceChanged(); }
         internal void RegisterDuctCowl(CompRoofCowl cowl) { if (!ductCowls.Contains(cowl)) ductCowls.Add(cowl); ductTopologyDirty = true; }
         internal void DeregisterDuctCowl(CompRoofCowl cowl) { ductCowls.Remove(cowl); ductTopologyDirty = true; }
         internal IReadOnlyList<CompRoofCowl> DuctCowls { get { return ductCowls; } }
-        internal void NotifyDuctLayoutChanged() { ductTopologyDirty = true; }
+        // The fan rotation gizmo and grid choice use this notification.
+        // General recovery stages the new registered geometry after collection;
+        // unsupported layer/grid changes still fail that geometry preflight.
+        internal void NotifyDuctLayoutChanged() { DuctDeviceChanged(); }
 
         private void PrepareDuctLaunch()
         {
@@ -145,7 +194,24 @@ namespace AtmosphereOverhaul.RimWorld
             if (engine == null) return;
             if (ductTopologyDirty && !gasManager.HasPendingDuctGas) RebuildDuctNetwork();
             DuctNetwork net = ductNetwork;
-            if (net == null || !net.HasGrilles || settings == null || settings.CompressiblePressure <= 0f) return;
+            if (net == null || settings == null || settings.CompressiblePressure <= 0f) return;
+#if RW17
+            if (!net.HasGrilles && boundedMapKind != AffineCycleAdmission.MapKind.GeneralDuct) return;
+#else
+            if (!net.HasGrilles) return;
+#endif
+#if RW17
+            var sample = LaunchSample;
+            if (sample != null)
+            {
+                if (!BoundedReceiversIntact()) throw new InvalidOperationException("Changed recovery hardware.");
+                sample.Commands.ApplyTo(
+                    Array.ConvertAll(net.Fans, f => f.Id), net.FanSpeed,
+                    Array.ConvertAll(net.Grilles, g => g.Id), net.GrilleOpening);
+                preparedDucts = net;
+                return;
+            }
+#endif
             for (int g = 0; g < ductGrilleComps.Length && g < net.GrilleOpening.Length; g++)
             {
                 CompVentGrille comp = ductGrilleComps[g];
@@ -172,9 +238,9 @@ namespace AtmosphereOverhaul.RimWorld
             preparedDucts = net;
         }
 
-        private void RebuildDuctNetwork()
+        private DuctNetwork BuildRegisteredDuctGraph(out CompVentGrille[] receivers, out CompDuctFan[] fans,
+            out CompRoofCowl[] cowls, bool general = false)
         {
-            ductTopologyDirty = false;
             int width = map.Size.x, height = map.Size.z;
             var cells = new List<int>();
             var layers = new List<byte>();
@@ -215,18 +281,31 @@ namespace AtmosphereOverhaul.RimWorld
                 skySpecs.Add(new DuctNetwork.SkySpec { Duct = c.z * width + c.x, Hidden = cowlGrille != null && cowlGrille.UsesHiddenGrid, Id = cowl.parent.thingIDNumber });
                 cowlComps.Add(cowl);
             }
-            DuctNetwork old = ductNetwork;
-            if (cells.Count == 0)
+            receivers = grilleComps.ToArray(); fans = fanComps.ToArray(); cowls = cowlComps.ToArray();
+#if RW17
+            if (general && (cells.Count > 1024 || receivers.Length > GuardedPortBlock.MaxPorts ||
+                fans.Length > 1024 || cells.Count != ductNodes.Count || receivers.Length != ductGrilles.Count ||
+                fans.Length != ductFans.Count || ductCowls.Count != 0))
+                throw new InvalidOperationException("Unsupported registered general device geometry.");
+#endif
+            return cells.Count == 0 && !general ? null : new DuctNetwork(width, height, cells, grilleSpecs, fanSpecs, layers, skySpecs);
+        }
+
+        private void RebuildDuctNetwork(bool general = false)
+        {
+            ductTopologyDirty = false;
+            var old = ductNetwork;
+            var net = BuildRegisteredDuctGraph(out var receivers, out var fans, out var cowls, general);
+            if (net == null)
             {
                 ductNetwork = null; ductGrilleComps = new CompVentGrille[0]; ductFanComps = new CompDuctFan[0]; ductCowlComps = new CompRoofCowl[0];
                 gasManager.Ducts = null; return;
             }
-            var net = new DuctNetwork(width, height, cells, grilleSpecs, fanSpecs, layers, skySpecs);
             TransferDuctState(old, net);
             ductNetwork = net;
-            ductGrilleComps = grilleComps.ToArray();
-            ductFanComps = fanComps.ToArray();
-            ductCowlComps = cowlComps.ToArray();
+            ductGrilleComps = receivers;
+            ductFanComps = fans;
+            ductCowlComps = cowls;
             gasManager.Ducts = net;
         }
 
@@ -297,14 +376,15 @@ namespace AtmosphereOverhaul.RimWorld
                         if (old.Skies[j].Id == net.Skies[k].Id) { net.SkyQ[k] = old.SkyQ[j]; break; }
         }
 
-                private int OpenSampleCell(int cell)
+                private int OpenSampleCell(int cell, LocalAtmosphereEngine geometry = null)
         {
-            if (engine.ObstacleMask[cell] > 0f) return cell;
-            int width = engine.Width, x = cell % width, z = cell / width;
-            if (x + 1 < width && engine.ObstacleMask[cell + 1] > 0f) return cell + 1;
-            if (x > 0 && engine.ObstacleMask[cell - 1] > 0f) return cell - 1;
-            if (z + 1 < engine.Height && engine.ObstacleMask[cell + width] > 0f) return cell + width;
-            if (z > 0 && engine.ObstacleMask[cell - width] > 0f) return cell - width;
+            geometry = geometry ?? engine;
+            if (geometry.ObstacleMask[cell] > 0f) return cell;
+            int width = geometry.Width, x = cell % width, z = cell / width;
+            if (x + 1 < width && geometry.ObstacleMask[cell + 1] > 0f) return cell + 1;
+            if (x > 0 && geometry.ObstacleMask[cell - 1] > 0f) return cell - 1;
+            if (z + 1 < geometry.Height && geometry.ObstacleMask[cell + width] > 0f) return cell + width;
+            if (z > 0 && geometry.ObstacleMask[cell - width] > 0f) return cell - width;
             return -1;
         }
 
@@ -383,7 +463,7 @@ namespace AtmosphereOverhaul.RimWorld
                 private void CompleteDuctStepUnsafe(LocalAtmosphereSettings stepSettings)
         {
             DuctNetwork net = engine.Ducts;
-            engine.ClearDucts();
+            engine.DetachDuctsForFinish();
             if (net == null) return;
             ductTouchedCells.Clear();
             int substeps = engine.FinishDucts(net, stepSettings, ductTouchedCells);
@@ -402,6 +482,18 @@ namespace AtmosphereOverhaul.RimWorld
                 int c = net.Grilles[g].Port;
                 record.PortAbs[g] = (uint)c < (uint)engine.Size ? Math.Max(1000f, ambient + engine.StoredPressureAt(c)) : DuctNetwork.Pstd;
             }
+            PublishDuctStep(net,record);
+        }
+
+        private void PublishDuctStep(DuctNetwork net,DuctGasStep record)
+        {
+#if RW17
+            if (boundedDuctCycle!=null)
+            {
+                boundedDuctCycle.Enqueue(net,record);
+                return;
+            }
+#endif
             lock (net.GasLock) net.PendingGas.Add(record);
         }
 
@@ -409,11 +501,17 @@ namespace AtmosphereOverhaul.RimWorld
         {
             DuctNetwork net = ductNetwork;
             if (net == null) return;
-            gasManager.ApplyPendingDuctGasIfIdle();
+#if RW17
+            if (boundedMapGraph != null && boundedDuctCycle != null)
+                gasManager.ApplyBoundedDuctGas(net, engine.ObstacleMask,
+                    general:boundedMapKind==AffineCycleAdmission.MapKind.GeneralDuct);
+            else
+#endif
+                gasManager.ApplyPendingDuctGasIfIdle();
             DuctReadout r = net.Readout;
             if (r == null) return;
             for (int f = 0; f < ductFanComps.Length && f < r.FanWatts.Length; f++)
-                if (ductFanComps[f] != null) ductFanComps[f].SetDrawWatts(r.FanWatts[f]);
+                if (ductFanComps[f] != null && ductFanComps[f].parent.Spawned) ductFanComps[f].SetDrawWatts(r.FanWatts[f]);
         }
 
         internal bool TryGetDuctCellReadout(IntVec3 cell, bool hidden, out float celsius, out float pressurePa, out float speed, out float oxygen)

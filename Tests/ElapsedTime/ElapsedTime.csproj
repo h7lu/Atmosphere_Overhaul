@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefineConstants>$(DefineConstants);RW17</DefineConstants>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="BoundedGap.cs" />
+    <Compile Include="../../1.6/Source/AtmosphereOverhaul/Simulation/InteriorFactor.cs" />
+    <Compile Include="../../1.6/Source/AtmosphereOverhaul/Simulation/InteriorKrylov.cs" />
+    <Compile Include="../../1.6/Source/AtmosphereOverhaul/Simulation/GuardedPortBlock.Interior.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../1.6/Source/AtmosphereOverhaul/Simulation/GridOnlyGmres.cs" Link="GridOnlyGmres.cs" />
+    <Compile Include="Trial.cs" />
+    <Compile Include="BoundaryGas.cs" />
+    <Compile Include="../../1.6/Source/AtmosphereOverhaul/Simulation/AffineCycleAdmission.cs" />
+    <Compile Include="../../1.6/Source/AtmosphereOverhaul/Simulation/AffineCycleFence.cs" />
+    <Compile Include="../../1.6/Source/AtmosphereOverhaul/Simulation/DuctNetwork.cs" />
+    <Compile Include="../../1.6/Source/AtmosphereOverhaul/Simulation/Patches/TemporalPatchSubstepSchedule.cs" />
+    <Compile Include="../../1.6/Source/AtmosphereOverhaul/Simulation/DynamicGuardedSolve.cs" Link="Native/DynamicGuardedSolve.cs" />
+    <Compile Include="../../1.6/Source/AtmosphereOverhaul/Simulation/DynamicOperatorEpoch.cs" Link="Native/DynamicOperatorEpoch.cs" />
+    <Compile Include="../../1.6/Source/AtmosphereOverhaul/Simulation/GuardedPortBlock.cs" Link="Native/GuardedPortBlock.cs" />
+  </ItemGroup>
+</Project>

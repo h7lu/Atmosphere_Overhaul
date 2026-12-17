@@ -184,6 +184,9 @@ namespace AtmosphereOverhaul.RimWorld
             AtmosphereMapComponent c = Component(map);
             int index;
             if (!ResolveIndex(c, cell, out index)) return false;
+#if RW17
+            if (cellVolumes > 0f) c.RequireStableReleaseTemperature();
+#endif
             c.SubmitPointVolume(index, cellVolumes);
 
             if (cellVolumes > 0f)
@@ -198,10 +201,8 @@ namespace AtmosphereOverhaul.RimWorld
             AtmosphereMapComponent c = Component(map);
             int index;
             if (!ResolveIndex(c, cell, out index)) return false;
-            c.SubmitPointVolume(index, cellVolumes);
-            if (cellVolumes > 0f)
-                c.MixReleasedGasAt(index, cellVolumes, IsFinite(oxygenPercent) ? oxygenPercent : 21f,
-                    IsFinite(gasCelsius) ? gasCelsius : 20f);
+            c.SubmitVolumeAtTemperature(index, cellVolumes, IsFinite(oxygenPercent) ? oxygenPercent : 21f,
+                IsFinite(gasCelsius) ? gasCelsius : 20f);
             return true;
         }
 
@@ -211,6 +212,9 @@ namespace AtmosphereOverhaul.RimWorld
             AtmosphereMapComponent c = Component(map);
             int index;
             if (!ResolveIndex(c, cell, out index)) return false;
+#if RW17
+            if (!c.CanAcceptRecoveryOffer(index)) return false;
+#endif
             c.EnqueueTemperatureExternalDelta(index, deltaCelsius);
             return true;
         }
@@ -231,6 +235,9 @@ namespace AtmosphereOverhaul.RimWorld
             AtmosphereMapComponent c = Component(map);
             int index;
             if (!ResolveIndex(c, cell, out index)) return false;
+#if RW17
+            if (!c.CanAcceptRecoveryOffer(index)) return false;
+#endif
             c.EnqueueMoistureExternalDelta(index, deltaVapor);
             return true;
         }
@@ -241,6 +248,9 @@ namespace AtmosphereOverhaul.RimWorld
             AtmosphereMapComponent c = Component(map);
             int index;
             if (!ResolveIndex(c, cell, out index)) return false;
+#if RW17
+            if (!c.CanAcceptRecoveryOffer(index)) return false;
+#endif
             c.EnqueueMistExternalDelta(index, deltaMist);
             return true;
         }
@@ -251,6 +261,10 @@ namespace AtmosphereOverhaul.RimWorld
             AtmosphereMapComponent c = Component(map);
             int index;
             if (!ResolveIndex(c, cell, out index)) return false;
+#if RW17
+            // Recovery cuts carry queued velocity; gate it like other impulses.
+            if (!c.CanAcceptRecoveryOffer(index)) return false;
+#endif
             c.EnqueueVelocityExternalDelta(index, deltaWind.x, deltaWind.y);
             return true;
         }
@@ -330,6 +344,9 @@ namespace AtmosphereOverhaul.RimWorld
             AtmosphereMapComponent c = Component(map);
             int index;
             if (!ResolveIndex(c, cell, out index)) return false;
+#if RW17
+            if (!c.CanAcceptRecoveryOffer(index)) return false;
+#endif
             c.EnqueueOxygenExternalDelta(index, deltaPercent);
             return true;
         }
@@ -357,6 +374,9 @@ namespace AtmosphereOverhaul.RimWorld
             AtmosphereMapComponent c = Component(map);
             int index;
             if (!ResolveIndex(c, cell, out index)) return false;
+#if RW17
+            if (!c.CanAcceptRecoveryOffer(index)) return false;
+#endif
             c.EnqueueExternalDeltas(index, deltas, 1f);
             return true;
         }
@@ -389,6 +409,9 @@ namespace AtmosphereOverhaul.RimWorld
                 float dz = z - center.z;
                 float distanceSquared = dx * dx + dz * dz;
                 if (distanceSquared > radiusSquared) continue;
+#if RW17
+                if (!c.CanAcceptRecoveryOffer(index)) continue;
+#endif
                 float scale = linearFalloff && radius > 0f
                     ? Mathf.Clamp01(1f - Mathf.Sqrt(distanceSquared) / radius) : 1f;
                 c.EnqueueExternalDeltas(index, deltas, scale);

@@ -53,6 +53,9 @@ namespace AtmosphereOverhaul.Gases
             this.map = map;
         }
 
+        // Observes the unconsumed scheduled task handle. No wait or collection.
+        internal Task PendingGasTask { get { return scheduledGasTask; } }
+
         public bool HasRunningTask
         {
             get { return scheduledGasTask != null && !scheduledGasTask.IsCompleted; }
@@ -440,14 +443,19 @@ namespace AtmosphereOverhaul.Gases
             }
         }
 
-        public void CompleteScheduledBatchIfReady()
+        public void CompleteScheduledBatchIfReady() => CompleteScheduledBatchIfReady(false);
+
+        internal void CompleteScheduledBatchIfReady(bool rejectFailedWorker, bool allowDuctDrain = true)
         {
             if (scheduledGasTask == null || !scheduledGasTask.IsCompleted)
             {
-                if (scheduledGasTask == null) ApplyPendingAirMoverGasTransfers();
+                if (scheduledGasTask == null) ApplyPendingAirMoverGasTransfers(allowDuctDrain);
                 return;
             }
 
+            // Recheck the settled handle at the actual collection boundary:
+            // it may have completed since the map's earlier preflight.
+            if (rejectFailedWorker) AffineCycleFence.RequireSettledSuccess(scheduledGasTask, scheduledGasException);
             if (scheduledGasException != null)
             {
                 Log.Error("[AtmosphereOverhaul] Scheduled gas transport failed: " + scheduledGasException);
@@ -459,7 +467,7 @@ namespace AtmosphereOverhaul.Gases
 
             scheduledGasTask = null;
             scheduledGasException = null;
-            ApplyPendingAirMoverGasTransfers();
+            ApplyPendingAirMoverGasTransfers(allowDuctDrain);
         }
 
         public void TickGasScheduler(LocalAtmosphereEngine engine, LocalAtmosphereSettings settings, int simulationIntervalTicks, int currentTick, bool isSolverLaunchTick)
@@ -487,7 +495,8 @@ namespace AtmosphereOverhaul.Gases
                 gasCycleCursor = 0;
             }
 
-            if (HasRunningTask || isSolverLaunchTick)
+            // A completed but uncollected batch still owns its result.
+            if (scheduledGasTask != null || isSolverLaunchTick)
             {
                 nextDispatchTick = currentTick + 1;
                 return;

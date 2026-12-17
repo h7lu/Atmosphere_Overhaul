@@ -21,7 +21,7 @@ namespace AtmosphereOverhaul.Simulation
         private float[] wallLeakVolume;
         private bool wallLeakAny;
 
-                private void AddWallLeakSources(LocalAtmosphereSettings settings)
+        private void AddWallLeakSources(LocalAtmosphereSettings settings)
         {
             if (!wallLeakAny || wallLeakVolume == null) return;
             float denominator = settings.TimeStep * settings.PressureAccelerationScale;
@@ -35,9 +35,10 @@ namespace AtmosphereOverhaul.Simulation
             wallLeakAny = false;
         }
 
-        public void ApplyWallLeakage(int elapsedTicks)
+        public void ApplyWallLeakage(int elapsedTicks) => ApplyWallLeakage(elapsedTicks, WallLeak);
+
+        internal void ApplyWallLeakage(int elapsedTicks, WallLeakPairs pairs)
         {
-            WallLeakPairs pairs = WallLeak;
             if (pairs == null || pairs.Count == 0 || elapsedTicks <= 0) return;
             float[] t = Temperature.Read, vapor = Moisture.Read, stored = StoredPressurePa;
             float heatStep = WallLeakHeatPerTick * elapsedTicks;
@@ -75,7 +76,10 @@ namespace AtmosphereOverhaul.Simulation
                 float carried = vapor[from] * share;
                 vapor[from] -= carried; vapor[to] += carried;
                 int dOxygen = Oxygen.Read[from] - Oxygen.Read[to];
-                if (dOxygen != 0) AddOxygenPercent(to, dOxygen * share);
+                if (dOxygen != 0)
+                {
+                    AddOxygenPercent(to, dOxygen * share);
+                }
             }
         }
     }

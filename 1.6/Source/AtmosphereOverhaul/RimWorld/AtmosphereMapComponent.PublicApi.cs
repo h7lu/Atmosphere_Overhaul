@@ -77,10 +77,16 @@ namespace AtmosphereOverhaul.RimWorld
                     int i = indices[k];
                     float d = deltas[k];
                     if ((uint)i >= (uint)size || d == 0f || float.IsNaN(d) || float.IsInfinity(d)) continue;
+#if RW17
+                    if (!CanAcceptRecoveryOffer(i)) continue;
+#endif
                     incomingTemperatureDeltas[i] += d;
                     n++;
                 }
             }
+#if RW17
+            if (recovery != null) return n; // Recovery excludes temporal patches.
+#endif
             int tick = CurrentGameTick;
             for (int k = 0; k < count; k++)
                 if ((uint)indices[k] < (uint)size && deltas[k] != 0f) temporalPatchManager.RecordImpulse(tick, indices[k], temperature: deltas[k]);
@@ -100,10 +106,16 @@ namespace AtmosphereOverhaul.RimWorld
                     int i = indices[k];
                     float d = deltas[k];
                     if ((uint)i >= (uint)size || d == 0f || float.IsNaN(d) || float.IsInfinity(d)) continue;
+#if RW17
+                    if (!CanAcceptRecoveryOffer(i)) continue;
+#endif
                     incomingMoistureDeltas[i] += d;
                     n++;
                 }
             }
+#if RW17
+            if (recovery != null) return n; // Recovery excludes temporal patches.
+#endif
             int tick = CurrentGameTick;
             for (int k = 0; k < count; k++)
                 if ((uint)indices[k] < (uint)size && deltas[k] != 0f) temporalPatchManager.RecordImpulse(tick, indices[k], moisture: deltas[k]);

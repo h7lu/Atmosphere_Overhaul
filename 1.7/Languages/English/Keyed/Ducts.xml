@@ -58,4 +58,7 @@
   <AO_ShaftAssaultSmoke>They are throwing smoke grenades down.</AO_ShaftAssaultSmoke>
   <AO_ShaftAssaultToxic>They are throwing smoke grenades and toxic gas down.</AO_ShaftAssaultToxic>
   <AO_ShaftUnjammed>The ventilation shaft is repaired and works again.</AO_ShaftUnjammed>
+  <AO_RecoveryUnsupportedDevice>{0} is not supported yet while duct Recovery runs on this map.</AO_RecoveryUnsupportedDevice>
+  <AO_RecoveryHandoff>Duct Recovery handed this map back to the standard atmosphere model ({CAUSE}). It resumes after an hour without such events.</AO_RecoveryHandoff>
+  <AO_RecoveryReentry>The map is calm again: duct Recovery resumes at the next boundary.</AO_RecoveryReentry>
 </LanguageData>

@@ -1,5 +1,6 @@
 using AtmosphereOverhaul.RimWorld;
 using AtmosphereOverhaul.RimWorld.Global;
+using AtmosphereOverhaul.Simulation;
 using LudeonTK;
 using RimWorld;
 using System.Collections.Generic;
@@ -19,6 +20,39 @@ namespace AtmosphereOverhaul.Debugging
             IntVec3 cell = UI.MouseCell();
             if (cell.InBounds(Find.CurrentMap)) TornadoGenesis.Spawn(Find.CurrentMap, cell, true);
         }
+
+#if RW17
+        // Disposable isolated maps only. No global solver or settings change.
+        [DebugAction(Category, "Isolated recovery (disposable save) - general ducts", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void RequestGeneralRecovery() =>
+            CurrentComponent()?.RequestMapRecovery(AffineCycleAdmission.MapKind.GeneralDuct);
+
+        [DebugAction(Category, "Isolated recovery (disposable save) - stopped fan", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void RequestStoppedRecovery() =>
+            CurrentComponent()?.RequestMapRecovery(AffineCycleAdmission.MapKind.StoppedFan);
+
+        [DebugAction(Category, "Isolated recovery (disposable save) - staged fan", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void RequestStagedRecovery() =>
+            CurrentComponent()?.RequestMapRecovery(AffineCycleAdmission.MapKind.StagedFan);
+
+        [DebugAction(Category, "Isolated recovery - select closable floor grille", actionType = DebugActionType.ToolMap,
+            allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void RequestEndpointRecovery()
+        {
+            var cell = UI.MouseCell();
+            var map = Find.CurrentMap;
+            if (!cell.InBounds(map)) return;
+            int? id = null;
+            foreach (var thing in cell.GetThingList(map))
+            {
+                if (!thing.Spawned || thing.TryGetComp<Buildings.CompVentGrille>()?.Props.floor != true) continue;
+                if (id.HasValue) { Log.Warning("[AtmosphereOverhaul] Select a single floor grille."); return; }
+                id = thing.thingIDNumber;
+            }
+            if (id.HasValue) CurrentComponent()?.RequestMapRecovery(AffineCycleAdmission.MapKind.EndpointFan, id);
+            else Log.Warning("[AtmosphereOverhaul] No floor grille here.");
+        }
+#endif
 
         [DebugAction(Category, "Local: reset compressible stored pressure", allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void ResetCompressiblePressure()

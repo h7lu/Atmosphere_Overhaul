@@ -92,7 +92,14 @@ namespace AtmosphereOverhaul.Buildings
             { if (float.IsNaN(power) || float.IsInfinity(power)) power = 0f; SetPower(power); lastTick = -1; }
         }
         public override void PostSpawnSetup(bool respawningAfterLoad)
-        { base.PostSpawnSetup(respawningAfterLoad); fuel = parent.GetComp<CompRefuelable>(); lastTick = Find.TickManager.TicksGame; }
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            fuel = parent.GetComp<CompRefuelable>();
+            lastTick = Find.TickManager.TicksGame;
+#if RW17
+            parent.Map.GetComponent<AtmosphereMapComponent>().SetPairedJetInstalled(this, true);
+#endif
+        }
         public override void CompTick() { Run(); }
         public override void CompTickInterval(int delta) { Run(); }
         private void Run()
@@ -236,6 +243,9 @@ namespace AtmosphereOverhaul.Buildings
         }
         public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
         {
+#if RW17
+            map?.GetComponent<AtmosphereMapComponent>()?.SetPairedJetInstalled(this, false);
+#endif
             AtmosphereInterface.UnregisterAirMovers(map, parent);
             base.PostDeSpawn(map, mode);
         }

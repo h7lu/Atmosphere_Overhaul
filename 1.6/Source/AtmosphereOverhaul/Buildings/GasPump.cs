@@ -159,6 +159,7 @@ namespace AtmosphereOverhaul.Buildings
                 if (capture < want * 0.5f) status = "AO_GasPumpOutputFull".Translate();
             }
 
+            float pressureCapture = capture;
             float dx = x - goalOxygen;
             if (Mathf.Abs(dx) > OxygenTolerance)
             {
@@ -179,11 +180,18 @@ namespace AtmosphereOverhaul.Buildings
             float gas = releaseInert + releaseOxygen;
             if (gas > 0f)
             {
-                inertM3 = Mathf.Max(0f, inertM3 - releaseInert);
-                oxygenM3 = Mathf.Max(0f, oxygenM3 - releaseOxygen);
-                AtmosphereInterface.AddVolumeSourceAtTemperature(map, cell,
+                if (AtmosphereInterface.AddVolumeSourceAtTemperature(map, cell,
                     gas * GasTankMath.StandardKPa / Mathf.Max(1f, p) / GasTankMath.CellColumnMetres, 100f * releaseOxygen / gas,
-                    FacilityMath.Celsius(map, cell, parent) - CompGasTank.ReleaseCoolingCelsius);
+                    FacilityMath.Celsius(map, cell, parent) - CompGasTank.ReleaseCoolingCelsius))
+                {
+                    inertM3 = Mathf.Max(0f, inertM3 - releaseInert);
+                    oxygenM3 = Mathf.Max(0f, oxygenM3 - releaseOxygen);
+                }
+                else
+                {
+                    gas = 0f;
+                    capture = pressureCapture;
+                }
             }
             if (capture > 0f) PumpOut(map, cell, capture, p, share);
             if (power != null)
