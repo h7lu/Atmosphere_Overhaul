@@ -15,6 +15,7 @@ using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.Profile;
 
 namespace AtmosphereOverhaul.DBH
 {
@@ -23,12 +24,14 @@ namespace AtmosphereOverhaul.DBH
         public const float ToleranceK = 2f;
         public const float BandK = 1f;
         public const float OutletWind = 15f;
+        private const int DefaultInterval = 250;
+        private const string SlotPrefix = "AO.DBH.TempControl.";
 
         internal sealed class Controller
         {
             public Thing device;
-            public readonly SourceSlots slots = new SourceSlots("AO.DBH.TempControl.");
-            public int lastTick = -1, interval = 250;
+            public readonly SourceSlots slots = new SourceSlots(SlotPrefix);
+            public int lastTick = -1, interval = DefaultInterval;
             public float outlet = float.NaN, aim, u;
                         public float rate;
                         public PlumbingNet net;
@@ -111,9 +114,13 @@ namespace AtmosphereOverhaul.DBH
             {
                 c = new Controller { device = d };
                 controllers[d] = c;
+                // A save restores every slot the device had. This run may write fewer.
+                AtmosphereInterface.ZeroContinuousSourcesWithPrefix(d.Map, d, SlotPrefix);
             }
             int now = Find.TickManager.TicksGame;
-            if (c.lastTick >= 0) c.interval = Mathf.Clamp(now - c.lastTick, 1, GenDate.TicksPerHour);
+            // Time that did not advance says nothing about how long this run has to last.
+            int elapsed = now - c.lastTick;
+            if (c.lastTick >= 0) c.interval = elapsed > 0 ? Mathf.Min(elapsed, GenDate.TicksPerHour) : DefaultInterval;
             c.lastTick = now;
             c.active = true;
             return c;
@@ -287,6 +294,10 @@ namespace AtmosphereOverhaul.DBH
             scratch.Clear();
         }
 
+        // Things compare by id, so a reloaded device would find the controller of its
+        // unloaded self, including a last tick from later in the abandoned game.
+        internal static void ClearAll() { controllers.Clear(); }
+
         internal static void Remove(Thing d, Map map)
         {
             if (d != null && controllers.TryGetValue(d, out Controller c))
@@ -307,6 +318,12 @@ namespace AtmosphereOverhaul.DBH
                 c.outlet.ToStringTemperature("F0"), c.aim.ToStringTemperature("F0"),
                 c.u.ToStringPercent("0"));
         }
+    }
+
+    [HarmonyPatch(typeof(MemoryUtility), nameof(MemoryUtility.ClearAllMapsAndWorld))]
+    internal static class MemoryUtility_ClearAllMapsAndWorld_DbhHeatPatch
+    {
+        public static void Prefix() { DbhHeat.ClearAll(); }
     }
 
         [HarmonyPatch(typeof(ThingWithComps), nameof(ThingWithComps.GetInspectString))]
