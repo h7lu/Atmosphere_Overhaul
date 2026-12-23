@@ -7,13 +7,13 @@ namespace AtmosphereOverhaul.Simulation
     {
                 internal DuctNetwork Ducts;
                 internal static bool DuctJets = true;
-        private bool ductLastWasCoarse;
         private double[] ductEval = new double[0], ductShift = new double[0], ductPort = new double[0];
         private int[] ductAggIndex = new int[0];
         private int[] ductBlockAgg = new int[0];
         private double[] ductBlock = new double[0], ductBlockRhs = new double[0];
         private int[] ductBlockPivot = new int[0];
         private int ductBlockSize;
+        private int[] ductEnclosures = new int[0], ductEnclosureRow = new int[0];
         private bool ductBlockFactored;
         private const int DuctBlockDirectMax = 48;
 
@@ -61,14 +61,12 @@ namespace AtmosphereOverhaul.Simulation
             if (net == null) return;
             EnsureDuctScratch(net.Grilles.Length);
             net.EvaluateFlows(p, net.Fs, null);
-            ductLastWasCoarse = false;
         }
 
                 private void DuctsAfterSweep(float[] p, float[] omegaMap)
         {
             DuctNetwork net = Ducts;
             if (net == null) return;
-            ductLastWasCoarse = false;
             var grilles = net.Grilles;
             double[] f = net.Fs;
 
@@ -114,7 +112,7 @@ namespace AtmosphereOverhaul.Simulation
                 private void DuctsEndSolve(float[] p)
         {
             DuctNetwork net = Ducts;
-            if (net == null || ductLastWasCoarse) return;
+            if (net == null) return;
             EnsureDuctScratch(net.Grilles.Length);
             for (int g = 0; g < net.Grilles.Length; g++) ductPort[g] = p[net.Grilles[g].Port];
             net.Record(net.Fs, ductPort);
@@ -469,7 +467,6 @@ namespace AtmosphereOverhaul.Simulation
                 double s = a > 0 ? aggregateShift[a] : 0d;
                 if (double.IsNaN(s) || double.IsInfinity(s)) s = 0d;
                 ductShift[g] = s;
-                ductPort[g] = p[c] + s;
             }
             net.EvaluateFlows(p, ductEval, ductShift);
             for (int g = 0; g < grilles.Length; g++)
@@ -477,8 +474,62 @@ namespace AtmosphereOverhaul.Simulation
                 int e = enclosureOf[grilles[g].Port];
                 if (e > 0) enclosureResidual[e] -= ductEval[g];
             }
-            net.Record(ductEval, ductPort);
-            ductLastWasCoarse = true;
+            SolveDuctEnclosures(net);
+        }
+
+        // A shift of a whole room changes its grille pressures, so its duct flow
+        // changes with it. Dividing by the storage and faces alone overshoots as
+        // soon as something is left to correct here, as in a room split by an open
+        // vent, and the flow reverses. Solve the duct rooms together with Y.
+        private void SolveDuctEnclosures(DuctNetwork net)
+        {
+            int n = 0;
+            for (int i = 0; i < ductBlockSize; i++)
+            {
+                int e = aggregateEnclosure[ductBlockAgg[i]];
+                bool listed = enclosureWeight[e] <= 0d;
+                for (int k = 0; k < n && !listed; k++) listed = ductEnclosures[k] == e;
+                if (listed) continue;
+                if (ductEnclosures.Length <= n) Array.Resize(ref ductEnclosures, Math.Max(8, n * 2));
+                ductEnclosures[n++] = e;
+            }
+            if (n == 0) return;
+            // The block solve of the groups is finished, and there are at least as many groups as rooms.
+            double[] a = ductBlock, b = ductBlockRhs;
+            Array.Clear(a, 0, n * n);
+            for (int i = 0; i < n; i++) { a[i * n + i] = enclosureWeight[ductEnclosures[i]]; b[i] = enclosureResidual[ductEnclosures[i]]; }
+            for (int comp = 0; comp < net.ComponentCount; comp++)
+            {
+                int m = net.ComponentGrilleCount[comp], first = net.ComponentGrilleStart[comp], off = net.ComponentYOffset[comp];
+                if (ductEnclosureRow.Length < m) Array.Resize(ref ductEnclosureRow, m);
+                for (int g = 0; g < m; g++) ductEnclosureRow[g] = DuctEnclosureIndex(net, first + g, n);
+                for (int ga = 0; ga < m; ga++)
+                {
+                    int i = ductEnclosureRow[ga];
+                    if (i < 0) continue;
+                    for (int gb = 0; gb < m; gb++)
+                    {
+                        double v = net.Ys[off + ga * m + gb];
+                        int j = ductEnclosureRow[gb];
+                        if (j >= 0) a[i * n + j] += v;
+                    }
+                }
+            }
+            if (!FactorDense(a, ductBlockPivot, n)) return;
+            SolveDense(a, ductBlockPivot, b, n);
+            for (int i = 0; i < n; i++)
+            {
+                // The caller divides by the weight.
+                int e = ductEnclosures[i];
+                enclosureResidual[e] = b[i] * enclosureWeight[e];
+            }
+        }
+
+        private int DuctEnclosureIndex(DuctNetwork net, int slot, int n)
+        {
+            int e = enclosureOf[net.Grilles[net.ComponentGrilles[slot]].Port];
+            for (int k = 0; k < n; k++) if (ductEnclosures[k] == e) return k;
+            return -1;
         }
 
                 private void DuctsCoarseEnd(float[] p)
