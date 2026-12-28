@@ -65,7 +65,7 @@
   <AO_WaterDaysInfinite>충분함</AO_WaterDaysInfinite>
   <AO_WaterDaysTip>이곳의 땅에서 얻는 물을 먼저 쓰고 나서, 가져가는 물이 얼마나 오래가는지 나타냅니다. 음식에 든 수분은 계산하지 않습니다.</AO_WaterDaysTip>
   <AO_WaterDaysTipRoute>선택한 경로를 따라 계산한 뒤 목적지에서 이어서 계산합니다.</AO_WaterDaysTipRoute>
-  <AO_WaterForagedPerDay>하루에 조달하는 물</AO_WaterForagedPerDay>
+  <AO_WaterForagedPerDay>일일 물 조달량</AO_WaterForagedPerDay>
   <AO_WaterForagedPerDayValue>{0}개</AO_WaterForagedPerDayValue>
   <AO_WaterForagedPerDayTip>이동 중에 강, 호수, 비, 샘, 이슬에서 매일 얻는 물입니다. 상단은 가지고 있는 물보다 이 물을 먼저 마십니다.</AO_WaterForagedPerDayTip>
   <AO_WaterForage_River>이곳에 강, 호수 또는 연못이 있어 필요한 물을 모두 얻습니다 ({0}).</AO_WaterForage_River>
