@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_WeatherRadarNeeded>날씨 오버레이를 보려면 작동하는 도플러 기상 레이더가 필요합니다. 보유한 지도 중 한 곳의 트인 하늘 아래에 건설하고(연구: 기상 레이더) 전력을 공급하세요. 그러면 바람, 기압, 습도, 온도, 구름, 강수량, 해류, 고도 선택기가 이곳에 나타납니다.</AO_WeatherRadarNeeded>
+  <AO_RadarInactive>바닐라 날씨 도출 방식에서는 관측할 시뮬레이션 날씨가 없어 아무 기능도 하지 않습니다. 전력을 소모하지 않습니다.</AO_RadarInactive>
+</LanguageData>

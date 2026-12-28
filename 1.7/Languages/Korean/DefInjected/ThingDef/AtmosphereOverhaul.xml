@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_OxygenMask.label>산소마스크</AO_OxygenMask.label>
+  <AO_OxygenMask.description>작은 조절기와 가스병이 달린, 입과 코를 덮는 밀폐 마스크입니다. 고지대나 산소가 고갈된 밀폐된 방, 산소가 새는 곳처럼 공기 중의 산소가 너무 적거나 많을 때 착용자에게 알맞은 양의 산소를 공급합니다. 진공처럼 공기 자체가 너무 희박한 곳에서는 도움이 되지 않습니다.\n\n공기통으로 충전합니다.</AO_OxygenMask.description>
+  <AO_IndustrialBlower.label>산업용 송풍기</AO_IndustrialBlower.label>
+  <AO_IndustrialBlower.description>바라보는 방향으로 공기를 순환시키는 소형 전기 팬입니다.</AO_IndustrialBlower.description>
+  <AO_HouseholdFan.label>가정용 선풍기</AO_HouseholdFan.label>
+  <AO_HouseholdFan.description>바라보는 방향으로 공기를 순환시키는 소형 전기 팬입니다. 출력을 조절할 수 있고 손으로 방향을 돌릴 수 있습니다.</AO_HouseholdFan.description>
+  <AO_WallFan.label>벽면 환풍기</AO_WallFan.label>
+  <AO_WallFan.description>벽에 설치하는 배기 팬입니다. 벽으로 취급되며 사람이 지나갈 수 없습니다. 작동하는 동안 바라보는 방향으로 벽 너머까지 공기를 보냅니다. 꺼지면 벽처럼 밀폐됩니다.</AO_WallFan.description>
+  <AO_WindUpFan.label>태엽 선풍기</AO_WindUpFan.label>
+  <AO_WindUpFan.description>태엽으로 돌아가는 소형 팬입니다. 끝까지 감으면 180초 동안 작동합니다. 태엽이 다 풀리면 단순 작업을 맡은 정착민이 자동으로 다시 감을 수 있습니다.</AO_WindUpFan.description>
+  <AO_ArchotechWindProducer.label>초월공학 바람 생성기</AO_ArchotechWindProducer.label>
+  <AO_ArchotechWindProducer.description>연료나 전기 없이 공기를 움직이는 초월공학 장치입니다. 등가 출력을 0에서 100,000와트까지 조절할 수 있으며, 장치가 차지하는 공간 전체에서 최대 초속 90미터의 목표 풍속에 도달합니다.</AO_ArchotechWindProducer.description>
+  <AO_Turbojet.label>터보제트</AO_Turbojet.label>
+  <AO_Turbojet.description>흡입구와 세 칸 너비의 배기구가 분리된 화학연료 제트 엔진입니다. 배기가스는 극도로 뜨겁고 산소가 적습니다. 흡입구와 배기구 앞을 비워 두세요.</AO_Turbojet.description>
+  <AO_DopplerWeatherRadar.label>도플러 기상 레이더</AO_DopplerWeatherRadar.label>
+  <AO_DopplerWeatherRadar.description>비바람을 막는 돔 안에서 회전하는 레이더 접시로, 정착지 너머 먼 곳의 바람과 구름, 비를 추적합니다. 보유한 지도 중 어디서든 하나 이상 작동하면 세계 지도에 행성의 날씨 정보(바람, 기압, 습도, 온도, 구름, 강수량, 해류)와 고도 선택기가 표시됩니다. 트인 하늘 아래에 있어야 합니다. 근처의 복합 분석기와 연결할 수 있습니다.</AO_DopplerWeatherRadar.description>
+  <AO_AirTank.label>공기통</AO_AirTank.label>
+  <AO_AirTank.description>압축 공기가 든 작은 통입니다(표준 기압 기준 2.5 m³). 꼬리표에는 충전한 공기의 산소 비율이 적혀 있습니다. 비율 차이가 5%p 이내인 더미끼리만 합쳐지며, 합치면 평균값이 됩니다. 가스 방출 지점에서 사용됩니다. 열이나 불, 큰 피해를 받으면 더미가 폭발해 안에 든 공기를 한꺼번에 내뿜을 수 있습니다.</AO_AirTank.description>
+  <AO_OxygenTank.label>산소통</AO_OxygenTank.label>
+  <AO_OxygenTank.description>산소가 든 작은 통입니다(표준 기압 기준 2.5 m³). 가스 방출 지점에서 사용됩니다. 열이나 불, 큰 피해를 받으면 더미가 폭발해 안에 든 가스를 한꺼번에 내뿜을 수 있습니다.</AO_OxygenTank.description>
+  <AO_AirCompressor.label>공기 압축기</AO_AirCompressor.label>
+  <AO_AirCompressor.description>주변 공기를 가스통에 채우는 대형 전기 압축기입니다. 옆에 있는 모든 빈 칸에서 고르게 공기를 빨아들이며, 표준 기압에서 시간당 약 33통을 채웁니다. 가스통에는 산소 비율이 자동으로 표시됩니다. 어떤 기압에서도 작동하고 공기가 짙을수록 빠르며, 주변 공기가 설정한 목표 기압으로 낮아질 때까지 계속됩니다.</AO_AirCompressor.description>
+  <AO_PsaSeparationUnit.label>PSA 공기 분리 장치</AO_PsaSeparationUnit.label>
+  <AO_PsaSeparationUnit.description>압력 변동 흡착 장치입니다. 옆에 있는 모든 빈 칸에서 고르게 주변 공기를 빨아들여 분리합니다. 산소는 산소통에, 나머지는 질소가 든 공기통에 담습니다. 표준 공기로는 시간당 산소통 약 7개와 질소통 약 26개를 채웁니다. 어떤 기압에서도 작동하고 공기가 짙을수록 빠르며, 주변 공기가 설정한 목표 기압으로 낮아질 때까지 계속됩니다.</AO_PsaSeparationUnit.description>
+  <AO_GasReleaseSpot.label>가스 방출 지점</AO_GasReleaseSpot.label>
+  <AO_GasReleaseSpot.description>가스통 한 더미를 보관하는 지점입니다. 설정한 속도와 목표 기압에 따라 가스통을 자동으로 사용해 모든 방향으로 가스를 방출합니다.</AO_GasReleaseSpot.description>
+  <AO_Water.label>물</AO_Water.label>
+  <AO_Water.description>깨끗한 물입니다. 1개당 250 g입니다. 제습기로 모으거나 공기 압축기의 응축수로 얻으며, 가습기에 사용합니다.</AO_Water.description>
+  <AO_Humidifier.label>가습기</AO_Humidifier.label>
+  <AO_Humidifier.description>초음파 가습기입니다. 시간당 최대 4개의 물을 고운 안개로 만들어 자신이 있는 칸과 옆에 있는 빈 칸에 뿌립니다. 안개는 공기 중으로 증발하며 공기를 식힙니다. 주변 습도가 설정한 목표에 도달할 때까지 작동합니다.</AO_Humidifier.description>
+  <AO_Humidifier.comps.2.fuelLabel>물</AO_Humidifier.comps.2.fuelLabel>
+  <AO_Humidifier.comps.2.fuelGizmoLabel>물</AO_Humidifier.comps.2.fuelGizmoLabel>
+  <AO_Humidifier.comps.2.outOfFuelMessage>물 필요</AO_Humidifier.comps.2.outOfFuelMessage>
+  <AO_Dehumidifier.label>제습기</AO_Dehumidifier.label>
+  <AO_Dehumidifier.description>냉매식 제습기입니다. 자신이 있는 칸과 옆에 있는 빈 칸의 공기를 빨아들여 설정한 목표 습도를 넘는 수분을 응축합니다. 어떤 온도에서도 작동합니다. 따뜻하고 습한 공기에서 효율이 좋고, 목표에 가까워질수록 느려집니다. 주변 습도가 설정한 목표로 낮아질 때까지 작동합니다.</AO_Dehumidifier.description>
+  <AO_WaterFetchSpot.label>취수 지점</AO_WaterFetchSpot.label>
+  <AO_WaterFetchSpot.description>물 길어오기를 관리하는 지점으로, 민물 위에 지정합니다(강, 호수, 연못. 바다나 오염된 물은 불가). "물 길어오기" 계획서를 추가하면 운반을 맡은 정착민이 이곳으로 걸어가 들 수 있는 만큼 물을 채운 뒤 저장소로 옮깁니다.</AO_WaterFetchSpot.description>
+  <AO_RainCollector.label>빗물받이</AO_RainCollector.label>
+  <AO_RainCollector.description>통 위에 넓은 깔때기를 얹은 장치입니다. 비가 오면 위로 떨어지는 빗물을 받아 저장합니다. 트인 하늘 아래에 있어야 하며, 눈이 오거나 얼어붙는 날씨에는 물을 받지 못합니다. 옆에 이미 물이 많이 쌓여 있으면 넘쳐흐릅니다.</AO_RainCollector.description>
+  <AO_Irrigator.label>살수기</AO_Irrigator.label>
+  <AO_Irrigator.description>전기로 작동하는 스프링클러입니다. 9칸 이내의 재배구역 중 하나라도 설정한 수준보다 건조해지면 닿는 범위 전체에 한꺼번에 물을 뿌립니다. 한 번에 모든 칸에 약 20 mm를 뿌리며, 토양이 계속 건조하면 다시 뿌립니다. 민물(강, 호수, 연못)이 3칸 이내에 있으면 물을 제한 없이 끌어 쓰고, 그렇지 않으면 정착민이 채워 주는 자체 물탱크를 사용합니다.</AO_Irrigator.description>
+  <AO_Irrigator.comps.2.fuelLabel>물</AO_Irrigator.comps.2.fuelLabel>
+  <AO_Irrigator.comps.2.fuelGizmoLabel>물</AO_Irrigator.comps.2.fuelGizmoLabel>
+  <AO_Irrigator.comps.2.outOfFuelMessage>물 필요</AO_Irrigator.comps.2.outOfFuelMessage>
+  <AO_WindBorneThing.label>바람에 날리는 물체</AO_WindBorneThing.label>
+  <AO_SupplementalOxygenCan.label>휴대용 산소캔</AO_SupplementalOxygenCan.label>
+  <AO_SupplementalOxygenCan.description>마우스피스가 달린 작은 일회용 압축 산소캔입니다. 마시고 나면 몇 시간 동안 공기에 산소가 충분한 것과 같은 효과를 내며, 저산소증을 빠르게 완화합니다.</AO_SupplementalOxygenCan.description>
+  <AO_SupplementalOxygenCan.ingestible.ingestCommandString>{0} 마시기</AO_SupplementalOxygenCan.ingestible.ingestCommandString>
+  <AO_SupplementalOxygenCan.ingestible.ingestReportString>{0} 마시는 중</AO_SupplementalOxygenCan.ingestible.ingestReportString>
+  <AO_HeatedFloorMat.label>온열 바닥 매트</AO_HeatedFloorMat.label>
+  <AO_HeatedFloorMat.description>바닥에 까는 전기 난방 매트입니다. 아래쪽 바닥을 설정한 온도로 데우고, 데워진 바닥이 위쪽 공기를 덥힙니다. 위에 무엇이든 건설하거나 놓을 수 있습니다.</AO_HeatedFloorMat.description>
+  <AO_VentDuct.label>환기 덕트</AO_VentDuct.label>
+  <AO_VentDuct.description>얇은 철판으로 만든 환기 덕트입니다. 환기 그릴 사이로 공기를 보내며 벽과 바닥 아래로 지나갈 수 있습니다.</AO_VentDuct.description>
+  <AO_HiddenVentDuct.label>매립 환기 덕트</AO_HiddenVentDuct.label>
+  <AO_HiddenVentDuct.description>보이지 않게 매립한 환기 덕트입니다. 일반 환기 덕트보다 튼튼하지만, 건설하는 데 더 오래 걸리며 비쌉니다. 별도의 덕트망을 이루며 일반 덕트와는 연결되지 않습니다.</AO_HiddenVentDuct.description>
+  <AO_WallVentGrille.label>벽 환기 그릴</AO_WallVentGrille.label>
+  <AO_WallVentGrille.description>벽에 설치하는 그릴입니다. 그 벽을 지나는 환기 덕트로 공기가 드나들게 하며, 열고 닫을 수 있습니다.</AO_WallVentGrille.description>
+  <AO_FloorVentGrille.label>바닥 환기 그릴</AO_FloorVentGrille.label>
+  <AO_FloorVentGrille.description>환기 덕트 위의 바닥에 설치하는 그릴입니다. 아래의 덕트로 공기가 드나들게 하며, 열고 닫을 수 있습니다.</AO_FloorVentGrille.description>
+  <AO_VentilationShaft.description>머리 위 암반을 뚫고 바깥까지 이어지는 수직갱으로, 바닥에 대형 팬이 있습니다. 전력이 공급되면 팬이 각 면의 가운데에서 바깥 공기를 곧게 불어내고, 공기는 모서리를 돌아 순환하며 되돌아옵니다. 전력이 없어도 속도는 느리지만 따뜻한 공기를 내보내고 바깥과 기압을 맞춥니다. 닫을 수도 있으며, 정착민이 올라가 산 위의 출구를 점검할 수 있습니다. 암반 지붕 아래에만 건설할 수 있고, 위로 뚫는 데 오랜 시간이 걸립니다.</AO_VentilationShaft.description>
+  <AO_VentilationShaft.label>산악 환기 수직갱</AO_VentilationShaft.label>
+  <AO_RoofVentCowl.description>건설된 지붕에 설치하는 무동력 환기 장치입니다. 아래 방의 공기를 위로 내보내고 바깥 공기를 들여와 섞습니다. 바람이 불면 버섯 모양의 터빈이 공기를 더 빨리 뽑아냅니다. 아래의 환기 덕트와 연결할 수 있어 덕트의 공기를 지붕으로 배출할 수 있습니다. 열고 닫을 수 있습니다.</AO_RoofVentCowl.description>
+  <AO_RoofVentCowl.label>지붕 벤틸레이터</AO_RoofVentCowl.label>
+  <AO_DuctFan.label>덕트 팬</AO_DuctFan.label>
+  <AO_DuctFan.description>환기 덕트 구간에 설치하는 전기 팬입니다. 바라보는 방향으로 덕트를 따라 공기를 밀어내 환기 성능을 높입니다.</AO_DuctFan.description>
+</LanguageData>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_BlindSmoke.label>자욱한 연기</AO_BlindSmoke.label>
+  <AO_BlindSmoke.description>사격과 시야를 방해하는 연기입니다.</AO_BlindSmoke.description>
+  <AO_ToxGas.label>독소 가스</AO_ToxGas.label>
+  <AO_ToxGas.description>유독한 가스입니다.</AO_ToxGas.description>
+  <AO_RotStink.label>부패 가스</AO_RotStink.label>
+  <AO_RotStink.description>썩은 내가 진동하는 부패 가스입니다.</AO_RotStink.description>
+  <AO_DeadlifeDust.label>모조생명 먼지</AO_DeadlifeDust.label>
+  <AO_DeadlifeDust.description>괴사를 일으키는 모조생명 먼지입니다.</AO_DeadlifeDust.description>
+</LanguageData>

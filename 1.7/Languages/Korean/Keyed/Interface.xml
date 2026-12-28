@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_Settings_Category>Atmosphere Overhaul</AO_Settings_Category>
+  <AO_Settings_Interval>시뮬레이션 간격 {0}틱. 짧을수록 정확하지만 CPU를 더 많이 사용합니다.</AO_Settings_Interval>
+  <AO_Settings_IntervalDefault>시뮬레이션 간격 {0}틱(기본값). 짧을수록 정확하지만 CPU를 더 많이 사용합니다.</AO_Settings_IntervalDefault>
+  <AO_Settings_WindOffMap>바람에 날린 물체가 지도 밖으로 나갈 수 있으며, 이웃 타일에서 발견될 수 있음</AO_Settings_WindOffMap>
+  <AO_Settings_Thirst>갈증 속도 ×{0}</AO_Settings_Thirst>
+  <AO_Settings_CropWater>작물의 물 소비량 ×{0}</AO_Settings_CropWater>
+  <AO_Settings_PlantSway>바람에 흔들리는 식물 애니메이션</AO_Settings_PlantSway>
+  <AO_Settings_DampAir>습한 공기로 인한 물집과 류머티즘 ×{0}</AO_Settings_DampAir>
+  <AO_Settings_CompactReadout>마우스 위치 정보를 두 줄로 간략히 표시</AO_Settings_CompactReadout>
+  <AO_Settings_ScaleHint>아래 슬라이더는 값이 높을수록 어려워지며 0이면 꺼집니다</AO_Settings_ScaleHint>
+  <AO_WeatherBanner>일기예보 계산을 기다리느라 게임이 일시 정지됨. 예보 프레임 {1}개 중 {0}개 준비됨</AO_WeatherBanner>
+  <AO_StructureLoad_Inspect>구조 하중: 한계의 {0}</AO_StructureLoad_Inspect>
+  <AO_Settings_RoofWind>바람에 의한 지붕 피해 ×{0}</AO_Settings_RoofWind>
+  <AO_Settings_RoofPressure>압력 차에 의한 지붕 피해 ×{0}</AO_Settings_RoofPressure>
+  <AO_Settings_WallWind>바람에 의한 벽 피해 ×{0}</AO_Settings_WallWind>
+  <AO_Settings_WallPressure>압력 차에 의한 벽 피해 ×{0}</AO_Settings_WallPressure>
+  <AO_Settings_IntervalWarning>경고: 20틱과 30틱에서는 공기가 극도로 불안정해져 돌풍과 급격한 온도 변화, 피해가 발생할 수 있습니다. 12틱 이하가 더 안전합니다.</AO_Settings_IntervalWarning>
+  <AO_Settings_FurnitureWind>바람에 의한 가구 피해 ×{0}</AO_Settings_FurnitureWind>
+  <AO_Settings_WindThrowsPawns>바람이 사람과 동물을 날리는 정도 ×{0}</AO_Settings_WindThrowsPawns>
+  <AO_Settings_WindCarriesItems>바람이 물건을 날리는 정도 ×{0}</AO_Settings_WindCarriesItems>
+  <AO_Settings_ExplosionWave>폭발 충격파 세기 ×{0}</AO_Settings_ExplosionWave>
+  <AO_Settings_WeatherEngine>날씨 엔진. 게임을 다시 시작하면 적용됩니다</AO_Settings_WeatherEngine>
+  <AO_Settings_WeatherEngineSimulator>시뮬레이터 1.6-WebGPU-SSPRK3-8xf81-v2.12</AO_Settings_WeatherEngineSimulator>
+  <AO_Settings_WeatherEngineSimulatorTip>GPU로 행성 전체의 대기를 시뮬레이션합니다. 일기예보, 날씨 오버레이, 폭풍을 제공합니다.</AO_Settings_WeatherEngineSimulatorTip>
+  <AO_Settings_WeatherEngineVanilla>시뮬레이션 없이 바닐라 날씨에서 도출</AO_Settings_WeatherEngineVanilla>
+  <AO_Settings_WeatherEngineVanillaTip>행성 전체를 시뮬레이션하지 않습니다. 지역의 바람, 온도, 습도를 게임의 기본 날씨와 난수로 정합니다. 일기예보와 날씨 오버레이는 제공되지 않습니다.</AO_Settings_WeatherEngineVanillaTip>
+  <AO_Settings_WeatherEngineRestart>새 날씨 엔진을 적용하려면 게임을 다시 시작하세요.</AO_Settings_WeatherEngineRestart>
+  <AO_Settings_WeatherEngineWarning>날씨 엔진을 바닐라 도출에서 시뮬레이터로 바꾸면, 새 설정으로 저장 파일을 처음 불러올 때 3~5분이 더 걸립니다. 변경 사항은 게임을 다시 시작하면 적용됩니다. 바꾸시겠습니까?</AO_Settings_WeatherEngineWarning>
+  <AO_BurnStarved>산소 부족으로 연소 불가</AO_BurnStarved>
+  <AO_Overlay_Humidity>습도 오버레이 표시</AO_Overlay_Humidity>
+  <AO_Overlay_AirPressure>기압 오버레이 표시</AO_Overlay_AirPressure>
+  <AO_Overlay_Wind>바람 오버레이 표시</AO_Overlay_Wind>
+  <AO_Overlay_Oxygen>산소 오버레이 표시</AO_Overlay_Oxygen>
+  <AO_Overlay_Streamlines>기류선 오버레이 표시</AO_Overlay_Streamlines>
+  <AO_Overlay_GroundTemperature>지면 온도 오버레이 표시</AO_Overlay_GroundTemperature>
+  <AO_Overlay_FeelsLike>체감 온도 오버레이 표시</AO_Overlay_FeelsLike>
+  <AO_Overlay_SoilWater>토양 수분 표시</AO_Overlay_SoilWater>
+  <AO_Overlay_BuildingRisk>건물 파손 위험 표시</AO_Overlay_BuildingRisk>
+  <AO_Overlay_RoofRisk>지붕 파손 위험 표시</AO_Overlay_RoofRisk>
+  <AO_Overlay_Altitude>고도 오버레이 표시</AO_Overlay_Altitude>
+  <AO_Overlay_LatLonGrid>위도/경도 격자 표시</AO_Overlay_LatLonGrid>
+  <AO_Overlay_FlowAt>기류: {0}</AO_Overlay_FlowAt>
+  <AO_Overlay_WindAt>풍속: {0}</AO_Overlay_WindAt>
+  <AO_Overlay_PressureAt>기압: {0}</AO_Overlay_PressureAt>
+  <AO_Overlay_HumidityAt>습도: {0}</AO_Overlay_HumidityAt>
+  <AO_Overlay_TemperatureAt>온도: {0}</AO_Overlay_TemperatureAt>
+  <AO_Overlay_CloudAt>구름: {0}</AO_Overlay_CloudAt>
+  <AO_Overlay_AllClouds>모든 구름 표시</AO_Overlay_AllClouds>
+  <AO_Overlay_Precipitation>강수량 오버레이 표시</AO_Overlay_Precipitation>
+  <AO_Overlay_WeatherSystems>기상계 표시: 전선, 열대 저기압, 뇌우</AO_Overlay_WeatherSystems>
+  <AO_Overlay_OceanCurrent>해류 오버레이 표시</AO_Overlay_OceanCurrent>
+  <AO_Overlay_SurfaceTemperature>지표 온도 오버레이 표시</AO_Overlay_SurfaceTemperature>
+  <AO_Overlay_ForecastSlider>일기예보 슬라이더 표시</AO_Overlay_ForecastSlider>
+  <AO_Compass_N>북</AO_Compass_N>
+  <AO_Compass_NE>북동</AO_Compass_NE>
+  <AO_Compass_E>동</AO_Compass_E>
+  <AO_Compass_SE>남동</AO_Compass_SE>
+  <AO_Compass_S>남</AO_Compass_S>
+  <AO_Compass_SW>남서</AO_Compass_SW>
+  <AO_Compass_W>서</AO_Compass_W>
+  <AO_Compass_NW>북서</AO_Compass_NW>
+  <AO_Readout_Wind>{0} {1}m/s</AO_Readout_Wind>
+  <AO_Readout_WindCalm>고요 {0}m/s</AO_Readout_WindCalm>
+  <AO_Readout_Calm>고요</AO_Readout_Calm>
+  <AO_Readout_Land>육지</AO_Readout_Land>
+  <AO_Readout_Sea>바다</AO_Readout_Sea>
+  <AO_Readout_SeaIce>해빙 {0}% ({1} m)</AO_Readout_SeaIce>
+  <AO_Readout_SeaIceBiomeOpen>바다 (해빙 지역, 얼지 않은 수면)</AO_Readout_SeaIceBiomeOpen>
+  <AO_Readout_NearGround>지표 부근</AO_Readout_NearGround>
+  <AO_Readout_Layer>{0} 층</AO_Readout_Layer>
+  <AO_Readout_Cache>캐시 {0}/{1}</AO_Readout_Cache>
+  <AO_Readout_NextUpdate>다음 갱신: {0}시간 후</AO_Readout_NextUpdate>
+  <AO_Readout_Place>{0}  {1}m  {2}hPa</AO_Readout_Place>
+  <AO_Readout_Temperatures>{0}C | 지표 {1}C</AO_Readout_Temperatures>
+  <AO_Readout_CloudHumid>구름 {0}% 습도 {1}%</AO_Readout_CloudHumid>
+  <AO_Readout_Rain>비 {0}mm/h</AO_Readout_Rain>
+  <AO_WeatherStatus_Initializing>날씨 초기화 중</AO_WeatherStatus_Initializing>
+  <AO_WeatherStatus_Stopped>날씨 계산 중단됨</AO_WeatherStatus_Stopped>
+  <AO_WeatherStatus_Paused>예보 계산 일시 정지됨</AO_WeatherStatus_Paused>
+  <AO_WeatherStatus_Waiting>날씨 캐시 대기 중</AO_WeatherStatus_Waiting>
+  <AO_GpuEngineFailed>Atmosphere Overhaul: GPU 기후 엔진을 실행할 수 없어 행성 날씨가 중단되었습니다.\n\n이유: {0}\n\n플랫폼: {1}\nGPU 장치: {2}\n\n이 메시지와 다음 로그 파일을 보내 주세요:\n{3}</AO_GpuEngineFailed>
+  <AO_GpuEngineNoDevice>생성되지 않음</AO_GpuEngineNoDevice>
+  <AO_SeaIceWhen_Now>지금 당장</AO_SeaIceWhen_Now>
+  <AO_SeaIceWhen_Day>하루 안에</AO_SeaIceWhen_Day>
+  <AO_SeaIceWhen_Days>약 {0}일 후에</AO_SeaIceWhen_Days>
+  <AO_SeaIceWarnLabel>얇아지는 해빙</AO_SeaIceWarnLabel>
+  <AO_SeaIceWarnUrgentLabel>해빙 붕괴 임박</AO_SeaIceWarnUrgentLabel>
+  <AO_SeaIceWarnText>{0} 아래의 해빙이 얇아지고 있습니다.\n\n현재 녹는 속도라면 {1} 무너질 것으로 예상됩니다. 해빙이 무너지면 이 타일은 바다가 됩니다.\n\n사람들을 단단한 땅으로 옮기는 것이 좋습니다.</AO_SeaIceWarnText>
+  <AO_SeaIceWarnUrgentText>{0} 아래의 해빙이 곧 무너집니다.\n\n현재 녹는 속도라면 {1} 무너질 것으로 예상됩니다. 해빙이 무너지면 이 타일은 바다가 됩니다.\n\n사람들을 단단한 땅으로 옮기는 것이 좋습니다.</AO_SeaIceWarnUrgentText>
+  <AO_SeaIceLostLabel>바다에 잠긴 정착지</AO_SeaIceLostLabel>
+  <AO_SeaIceLostText>{0} 아래의 해빙이 무너졌습니다. 정착지 전체가 얼음과 함께 바닷속으로 가라앉았습니다.</AO_SeaIceLostText>
+  <AO_SeaIceLostNobody>당시 그곳에는 아무도 없었습니다.</AO_SeaIceLostNobody>
+  <AO_SeaIceLostMissing>무너진 얼음과 함께 바다에서 실종됨:</AO_SeaIceLostMissing>
+  <AO_SeaIceLostPeople>사람:</AO_SeaIceLostPeople>
+  <AO_SeaIceLostAnimals>동물:</AO_SeaIceLostAnimals>
+  <AO_SeaIceLostMechanoids>메카노이드:</AO_SeaIceLostMechanoids>
+  <AO_SeaIceLostPrisoner>{0} (수감자)</AO_SeaIceLostPrisoner>
+  <AO_SeaIceLostSlave>{0} (노예)</AO_SeaIceLostSlave>
+  <AO_Forecast_ReadoutHeader>예보 +{0}시간: {1}</AO_Forecast_ReadoutHeader>
+  <AO_Forecast_Now>일기예보: 현재 ({0})</AO_Forecast_Now>
+  <AO_Forecast_Ahead>일기예보: +{0}시간 ({1})</AO_Forecast_Ahead>
+  <AO_Forecast_Computed>{0}시간 계산됨</AO_Forecast_Computed>
+  <AO_Forecast_Tip>드래그하면 앞으로 몇 시간 동안의 예보를 세계 지도 오버레이, 기상계, 타일 정보에서 볼 수 있습니다.\n맨 왼쪽이 현재입니다. 회색으로 표시된 시간은 아직 계산되지 않았습니다.</AO_Forecast_Tip>
+</LanguageData>

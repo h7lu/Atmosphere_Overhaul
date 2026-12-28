@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_FeelsLike>체감 온도 {0}</AO_FeelsLike>
+  <AO_StatPart_OxygenDelivery>산소 전달 (호흡 × 혈액 순환) {0}: {1}</AO_StatPart_OxygenDelivery>
+  <AO_StatPart_ExposureShield>보호 장비: {0} ({1})</AO_StatPart_ExposureShield>
+  <AO_Protection_BreathingBarrier>호흡 차단막 (머리나 입에 착용한 장비): {0}</AO_Protection_BreathingBarrier>
+  <AO_Protection_BodyBarrier>신체 차단막 (몸통에 착용한 장비): {0}</AO_Protection_BodyBarrier>
+  <AO_Protection_Intact>{0}: 밀폐됨 ({1})</AO_Protection_Intact>
+  <AO_Protection_Breached>{0}: 내구도 {1}에서 파손됨 - 보호 불가</AO_Protection_Breached>
+  <AO_StatPart_BreathingSupplyFilter>장비 공기로 호흡 중: 100%</AO_StatPart_BreathingSupplyFilter>
+  <AO_StatPart_AddStat>{0}: {1}</AO_StatPart_AddStat>
+  <AO_StatPart_VacuumScale>진공 저항력 {0}: 허용 범위 x{1}</AO_StatPart_VacuumScale>
+  <AO_StatPart_VacuumImmune>진공 저항력 {0}: 제한 없음</AO_StatPart_VacuumImmune>
+  <AO_StatPart_OrbitGasPrice>궤도 가격: 은 {0}개</AO_StatPart_OrbitGasPrice>
+  <AO_StatPart_BodySize>신체 크기 {0}: {1}</AO_StatPart_BodySize>
+  <AO_PressureAdaptation_Tip>{0} hPa에 적응됨 (현재 {1}).\n현재 안전 기압: {2}~{3} hPa. 이보다 낮으면 감압병, 높으면 압력 손상이 발생합니다.\n{4}시간마다 차이의 절반만큼 적응합니다.</AO_PressureAdaptation_Tip>
+  <AO_BreathingMode_Auto>자동</AO_BreathingMode_Auto>
+  <AO_BreathingMode_AlwaysOn>항상 켜짐</AO_BreathingMode_AlwaysOn>
+  <AO_BreathingMode_Off>꺼짐</AO_BreathingMode_Off>
+  <AO_BreathingGizmoAuto>자동 공급</AO_BreathingGizmoAuto>
+  <AO_BreathingGizmoAutoDesc>{0}: 호흡용 가스 {1}통 (이 착용자 기준 약 {2}시간).\n\n활성화된 경우 장비가 스스로 판단합니다. 산소가 한계에 가깝거나, 공기가 희박하거나, 밀폐된 방호복으로 막을 수 있는 기압 강하가 일어나거나, 면역이 없는 독소(독소 가스, 부패 가스, 오염, 유독성 낙진)가 있는 등 공기가 착용자에게 해로울 수 있으면 가스를 공급합니다.\n\n자동 공급을 꺼도 현재 상태는 유지됩니다.</AO_BreathingGizmoAutoDesc>
+  <AO_BreathingGizmoOn>장비 공기 ({0})</AO_BreathingGizmoOn>
+  <AO_BreathingGizmoOnDesc>{0}: 호흡용 가스 {1}통 (이 착용자 기준 약 {2}시간).\n\n켜짐: 장비 안의 공기로 호흡합니다. 독소를 들이마시지 않으며, 밀폐된 방호복은 내부 기압을 유지합니다. 꺼짐: 바깥 공기로 호흡하며 가스를 쓰지 않습니다.\n\n클릭하면 수동으로 설정되고 자동 공급이 꺼집니다.</AO_BreathingGizmoOnDesc>
+  <AO_BreathingInspect>호흡용 가스: {0}통 ({1})</AO_BreathingInspect>
+  <AO_BreathingBreached>파손됨 (내구도 50% 미만): 작동하지 않음</AO_BreathingBreached>
+  <AO_RefillBreathing>{0} 충전 ({1} 사용)</AO_RefillBreathing>
+  <AO_RefillTooLittleOxygen>이 가스통에는 산소가 너무 적음</AO_RefillTooLittleOxygen>
+  <AO_SuitState_On>공급 중</AO_SuitState_On>
+  <AO_SuitState_Standby>대기 중</AO_SuitState_Standby>
+  <AO_SuitState_Empty>비어 있음</AO_SuitState_Empty>
+  <AO_SuitState_Breached>파손됨</AO_SuitState_Breached>
+  <AO_SuitTip_Gear>{0} ({1}): {2}</AO_SuitTip_Gear>
+  <AO_OxygenLevelTip>들이마시는 산소: {0} hPa (표준 공기 {1} hPa)</AO_OxygenLevelTip>
+  <AO_SuitTip_Supply>남은 호흡용 가스: {0} (약 {1}시간)</AO_SuitTip_Supply>
+  <AO_SuitTip_Sealed>밀폐된 방호복: 공급 중 {0} hPa 유지</AO_SuitTip_Sealed>
+  <AO_SuitTip_Unsealed>밀폐되지 않음: 호흡 압력을 바깥 기압보다 조금만 높일 수 있습니다</AO_SuitTip_Unsealed>
+  <AO_SuitTip_Air>외부: {0} hPa, 산소 {1} hPa. 신체: {2} hPa, 호흡 산소 {3} hPa</AO_SuitTip_Air>
+  <AO_SuitStatusTitle>장비 공기</AO_SuitStatusTitle>
+  <AO_SuitStatusGas>가스 {0} · {1}시간</AO_SuitStatusGas>
+  <AO_SuitStatusNoSupply>호흡 장비 없음</AO_SuitStatusNoSupply>
+  <AO_SuitStatusBody>신체 {0} hPa · 산소 {1} hPa</AO_SuitStatusBody>
+  <AO_SuitStatusNoAir>이곳의 공기 정보 없음</AO_SuitStatusNoAir>
+  <AO_SuitStatusSealed>밀폐 {0} hPa</AO_SuitStatusSealed>
+  <AO_SuitStatusUnsealed>밀폐되지 않음</AO_SuitStatusUnsealed>
+  <AO_SuitStatusLimits>이 대상의 허용 범위: 산소 {0}~{1} hPa, 기압 {2}~{3} hPa</AO_SuitStatusLimits>
+  <AO_HydrationTipRate>하루에 약 {0} L를 잃습니다.</AO_HydrationTipRate>
+  <AO_HydrationTipForage>이동 중 조달 (상단): 필요량의 {0}</AO_HydrationTipForage>
+  <AO_NoWater>물 없음</AO_NoWater>
+  <AO_StartingWaterSummary>물 (정착민 1명당 {0}개)</AO_StartingWaterSummary>
+  <AO_DrinkOrder>{0} 마시기 ({1}개)</AO_DrinkOrder>
+  <AO_DrinkRiverOrder>강물 마시기</AO_DrinkRiverOrder>
+  <AO_FetchWaterOrder>물 길어오기 ({0}개)</AO_FetchWaterOrder>
+  <AO_FetchCannotCarry>더 들 수 없음</AO_FetchCannotCarry>
+  <AO_MustPlaceOnFreshWater>민물(강, 호수, 연못) 위에 배치해야 합니다</AO_MustPlaceOnFreshWater>
+  <AO_FetchNoWaterInRange>취수 지점 범위 안에 민물이 없습니다</AO_FetchNoWaterInRange>
+  <AO_FetchSourceEmpty>{0}에 길어올 물이 없습니다.</AO_FetchSourceEmpty>
+  <AO_WaterNot_Salt>바닷물은 마실 수 없음</AO_WaterNot_Salt>
+  <AO_WaterNot_Polluted>오염된 물</AO_WaterNot_Polluted>
+  <AO_WaterNot_Bridge>다리 아래</AO_WaterNot_Bridge>
+  <AO_LowWater>물 부족</AO_LowWater>
+  <AO_LowWaterDesc>지도에 남은 물은 {0}개뿐이며, 정착민과 수감자는 {1}명입니다. 약 {2}일 동안 마실 수 있습니다.\n\n취수 지점을 건설하고 "물 길어오기" 계획서를 추가해 강, 호수, 연못에서 물을 가져오세요. 빗물받이나 제습기를 건설하면 물을 더 모을 수 있습니다.</AO_LowWaterDesc>
+  <AO_MessageCaravanOutOfWater>{0}의 물이 떨어졌습니다. 일행이 탈수 증세를 보이고 있습니다.</AO_MessageCaravanOutOfWater>
+  <AO_CaravanWaterInspect>물: {0}일치 ({1}개), 이동 중 조달: {2}</AO_CaravanWaterInspect>
+  <AO_DaysOfWater>물 소진까지</AO_DaysOfWater>
+  <AO_WaterDaysInfinite>충분함</AO_WaterDaysInfinite>
+  <AO_WaterDaysTip>이곳의 땅에서 얻는 물을 먼저 쓰고 나서, 가져가는 물이 얼마나 오래가는지 나타냅니다. 음식에 든 수분은 계산하지 않습니다.</AO_WaterDaysTip>
+  <AO_WaterDaysTipRoute>선택한 경로를 따라 계산한 뒤 목적지에서 이어서 계산합니다.</AO_WaterDaysTipRoute>
+  <AO_WaterForagedPerDay>일일 물 조달량</AO_WaterForagedPerDay>
+  <AO_WaterForagedPerDayValue>{0}개</AO_WaterForagedPerDayValue>
+  <AO_WaterForagedPerDayTip>이동 중에 강, 호수, 비, 샘, 이슬에서 매일 얻는 물입니다. 상단은 가지고 있는 물보다 이 물을 먼저 마십니다.</AO_WaterForagedPerDayTip>
+  <AO_WaterForage_River>이곳에 강, 호수 또는 연못이 있어 필요한 물을 모두 얻습니다 ({0}).</AO_WaterForage_River>
+  <AO_WaterForage_Rain>비나 눈이 내려 상단이 필요한 물을 모두 받을 수 있습니다 ({0}).</AO_WaterForage_Rain>
+  <AO_WaterForage_Dry>이곳의 샘과 이슬에서 필요한 물의 {0} 정도를 얻습니다.</AO_WaterForage_Dry>
+  <AO_HydrationTipHeat>더위로 흘리는 땀: ×{0}</AO_HydrationTipHeat>
+  <AO_HydrationTipDry>현재 습도에서 호흡과 피부로 잃는 수분: ×{0} (×100% = 완전히 건조한 공기)</AO_HydrationTipDry>
+  <AO_RainCollectorCatching>빗물 받는 중: 시간당 {0}개 ({1} L)</AO_RainCollectorCatching>
+  <AO_RainCollectorIdle>받을 비 없음</AO_RainCollectorIdle>
+  <AO_RainCollectorRoofed>지붕 있음: 비를 받을 수 없음</AO_RainCollectorRoofed>
+  <AO_PlantFactor_DryAir>건조한 공기</AO_PlantFactor_DryAir>
+  <AO_PlantFactor_Oxygen>산소</AO_PlantFactor_Oxygen>
+  <AO_PlantFactor_Base>기본 성장</AO_PlantFactor_Base>
+  <AO_PlantFactor_Pressure>기압</AO_PlantFactor_Pressure>
+  <AO_PlantFactor_SoilWater>토양 수분</AO_PlantFactor_SoilWater>
+  <AO_SoilWaterInspect>토양 수분: {0} mm (최대 {1})</AO_SoilWaterInspect>
+  <AO_CommandAllowWatering>물주기 허용</AO_CommandAllowWatering>
+  <AO_CommandAllowWateringDesc>토양 수분이 부족해지면(최대 보유량의 30% 미만) 재배 담당자가 이곳의 식물에 물을 줍니다. 각 칸을 최대치까지 적시며, 물 1개당 10 mm가 채워집니다.</AO_CommandAllowWateringDesc>
+  <AO_IrrigatorPumping>민물을 끌어올리는 중 (물탱크 불필요)</AO_IrrigatorPumping>
+  <AO_IrrigatorPipes>연결된 수도관의 물로 살수 (물탱크 불필요)</AO_IrrigatorPipes>
+  <AO_IrrigatorTank>3칸 이내에 민물 없음: 자체 물탱크 사용</AO_IrrigatorTank>
+  <AO_IrrigatorSoaking>{0}칸 적시는 중</AO_IrrigatorSoaking>
+  <AO_GrowerTankFuelLabel>물</AO_GrowerTankFuelLabel>
+  <AO_GrowerTankGizmoLabel>물</AO_GrowerTankGizmoLabel>
+  <AO_GrowerTankEmpty>물 필요</AO_GrowerTankEmpty>
+  <AO_ReadoutGround>지면 {0}</AO_ReadoutGround>
+  <AO_ReadoutHumid>습도 {0}%</AO_ReadoutHumid>
+  <AO_ReadoutSoil>토양 {0}/{1}mm</AO_ReadoutSoil>
+</LanguageData>

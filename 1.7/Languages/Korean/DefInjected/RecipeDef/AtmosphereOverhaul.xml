@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_FetchWaterBill.label>물 길어오기</AO_FetchWaterBill.label>
+  <AO_FetchWaterBill.description>이 지점의 범위 안에서 가장 가까운 민물로 걸어가, 들 수 있는 만큼 물을 채워 저장소로 옮깁니다.</AO_FetchWaterBill.description>
+  <AO_FetchWaterBill.jobString>물 길어오는 중</AO_FetchWaterBill.jobString>
+  <AO_Make_ReinforcedBarrel.label>강화 포신 만들기</AO_Make_ReinforcedBarrel.label>
+  <AO_Make_ReinforcedBarrel.description>박격포나 비슷한 무기에 쓰는 강화 포신을 단조하고, 구멍을 뚫고, 담금질합니다. 많은 양의 강철과 우라늄, 그리고 많은 작업이 필요합니다.</AO_Make_ReinforcedBarrel.description>
+  <AO_Make_ReinforcedBarrel.jobString>강화 포신 만드는 중</AO_Make_ReinforcedBarrel.jobString>
+  <AO_Make_SupplementalOxygenCan.label>휴대용 산소캔 만들기</AO_Make_SupplementalOxygenCan.label>
+  <AO_Make_SupplementalOxygenCan.description>산소통 하나를 마우스피스가 달린 일회용 캔 다섯 개에 나눠 담습니다.</AO_Make_SupplementalOxygenCan.description>
+  <AO_Make_SupplementalOxygenCan.jobString>휴대용 산소캔 채우는 중</AO_Make_SupplementalOxygenCan.jobString>
+</LanguageData>

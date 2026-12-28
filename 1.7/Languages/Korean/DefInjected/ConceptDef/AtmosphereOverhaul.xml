@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_Lesson_LocalAir.label>AO: 지역 공기</AO_Lesson_LocalAir.label>
+  <AO_Lesson_LocalAir.helpText>지도의 모든 지점에는 저마다의 온도, 바람, 습도, 기압, 산소를 지닌 공기가 있습니다. 공기는 움직입니다. 바람은 벽을 돌아 문으로 흐르고, 따뜻한 공기는 퍼지며, 연기와 안개, 가스도 함께 떠다닙니다.\n\n행성의 날씨도 시뮬레이션되며, 지도 가장자리에서 무엇이 불어올지를 결정합니다.</AO_Lesson_LocalAir.helpText>
+  <AO_Lesson_AirReadout.label>AO: 공기 정보</AO_Lesson_AirReadout.label>
+  <AO_Lesson_AirReadout.helpText>지도 어디든 마우스를 올려두면 그곳의 공기를 확인할 수 있습니다. 화면 오른쪽의 '공기 정보'에는 실내외 여부, 기압, 온도, 지면 온도, 체감 온도, 바람, 습도, 산소, 토양 수분이 표시됩니다.\n\n해수면의 표준 공기는 기압이 약 1013 hPa이고 산소가 21%입니다. 이와 크게 다른 수치가 보이면 자세히 살펴보세요.</AO_Lesson_AirReadout.helpText>
+  <AO_Lesson_AirOverlays.label>AO: 공기 오버레이</AO_Lesson_AirOverlays.label>
+  <AO_Lesson_AirOverlays.helpText>온도, 습도, 기압, 바람, 산소, 체감 온도, 지면 온도, 토양 수분에 따라 지도 전체를 색으로 표시할 수 있습니다. 화면 오른쪽 아래의 '오버레이 버튼'을 사용하세요.\n\n'기류선'은 지금 공기가 어디로 흐르는지 보여줍니다.\n\n오버레이를 활용해 찬 외풍, 공기가 고인 구석, 공기가 새는 곳, 바람이 위험한 곳을 찾아보세요.</AO_Lesson_AirOverlays.helpText>
+  <AO_Lesson_Wind.label>AO: 바람</AO_Lesson_Wind.label>
+  <AO_Lesson_Wind.helpText>바람은 지도 가장자리에서 불어옵니다. 벽, 건물, 나무, 언덕은 바람을 늦추고 방향을 휘게 하며, 건물 사이의 좁은 틈은 산들바람도 강한 돌풍으로 바꿀 수 있습니다.\n\n강한 바람은 정착민의 체온을 빼앗고, 불과 연기를 밀어내며, 가스를 퍼뜨리고, 풍력 발전기를 돌립니다.</AO_Lesson_Wind.helpText>
+  <AO_Lesson_DangerousWind.label>AO: 위험한 바람</AO_Lesson_DangerousWind.label>
+  <AO_Lesson_DangerousWind.helpText>강풍이 불면 사람이 비틀거리거나 넘어질 수 있고, 고정되지 않은 물건과 식물이 날아갈 수 있습니다. 설정에 따라서는 지도 밖으로 날아가기도 합니다. 그중 일부는 이웃 지도에서 찾을 수 있으며, 지도 밖으로 날아간 사람도 걸을 수 있다면 집으로 돌아옵니다.\n\n무거운 사람과 물건일수록 잘 버티며, 바람이 불어오는 쪽에 벽이 있으면 몸을 피할 수 있습니다.\n\n폭풍이 부는 동안에는 정착민을 실내에 두고, 귀중품은 뚫린 틈에서 떨어진 지붕 아래에 보관하세요.</AO_Lesson_DangerousWind.helpText>
+  <AO_Lesson_WindDamage.label>AO: 바람 피해</AO_Lesson_WindDamage.label>
+  <AO_Lesson_WindDamage.helpText>강풍은 약하거나 손상된 벽, 넓은 지붕, 키 큰 식물을 부술 수 있습니다. 상호작용이 금지되지 않은 일반 문은 부서지기 전에 바람에 밀려 열립니다. 문을 닫아두려면 상호작용을 금지하세요. 그러면 벽처럼 피해를 받습니다. 자동문과 보안문은 바람에 열리지 않습니다.\n\n'건물 파손 위험'과 '지붕 파손 위험' 오버레이로 위험을 확인할 수 있습니다. 초록색은 안전하고, 노란색, 주황색, 빨간색으로 갈수록 한 시간 안에 부서질 확률이 높습니다.\n\n튼튼한 재료, 손상되지 않은 벽, 가까운 벽이 받쳐주는 지붕이 더 잘 버팁니다.</AO_Lesson_WindDamage.helpText>
+  <AO_Lesson_Tornadoes.label>AO: 토네이도</AO_Lesson_Tornadoes.label>
+  <AO_Lesson_Tornadoes.helpText>토네이도는 좁고 격렬하게 회전하며 솟아오르는 바람 기둥입니다. 사방에서 공기를 빨아들이고, 중심부에서는 지붕과 벽, 식물을 뜯어내며 사람과 물건을 날려버립니다.\n\n토네이도는 폭풍이 치는 날씨에, 주로 따뜻한 오후의 육지에서 발생합니다.\n\n경고: 정착민을 토네이도의 경로와 트인 땅에서 대피시키세요.</AO_Lesson_Tornadoes.helpText>
+  <AO_Lesson_RoomAir.label>AO: 방 안의 공기</AO_Lesson_RoomAir.label>
+  <AO_Lesson_RoomAir.helpText>닫힌 방은 자체 공기를 유지합니다. 열과 수분, 산소는 벽과 문, 지붕을 통해 천천히 변할 뿐입니다. 문을 열면 옆방이나 바깥의 공기와 섞입니다.\n\n튼튼한 벽은 얇거나 손상된 벽보다 열을 잘 지키며, 손상된 벽에서는 공기도 샙니다.</AO_Lesson_RoomAir.helpText>
+  <AO_Lesson_HeatersCoolersFans.label>AO: 전열기, 냉방기, 팬</AO_Lesson_HeatersCoolersFans.label>
+  <AO_Lesson_HeatersCoolersFans.helpText>'전열기'는 주변 공기를 데우고, 그 온기가 방 전체로 퍼집니다. '냉방기'는 앞쪽으로 찬 공기를, 뒤쪽으로 뜨거운 공기를 내보냅니다. '팬'은 바라보는 방향으로 공기를 밀어냅니다.\n\n크거나 모양이 복잡한 방은 전열기 근처만 따뜻하고 먼 구석은 추울 수 있습니다. 팬을 한두 개 놓아 온도를 고르게 만드세요.\n\n'자연냉방기'는 물을 증발시켜 온도를 낮추므로 건조한 공기에서 가장 효과적입니다.</AO_Lesson_HeatersCoolersFans.helpText>
+  <AO_Lesson_FeelsLike.label>AO: 체감 온도</AO_Lesson_FeelsLike.label>
+  <AO_Lesson_FeelsLike.helpText>정착민은 온도계의 숫자만이 아니라 몸으로 느끼는 날씨에 반응합니다. 바람이 불면 찬 공기가 더 차갑게, 습하면 더위가 더 뜨겁게 느껴집니다.\n\n따라서 온도가 견딜 만해 보여도 찬 바람 속에서는 저체온증에, 습한 더위에서는 열사병에 걸릴 수 있습니다.\n\n체감 온도는 공기 정보와 '체감 온도' 오버레이에서 볼 수 있습니다.</AO_Lesson_FeelsLike.helpText>
+  <AO_Lesson_Humidity.label>AO: 습도</AO_Lesson_Humidity.label>
+  <AO_Lesson_Humidity.helpText>공기는 수증기를 품고 있으며, 따뜻한 공기는 찬 공기보다 훨씬 많은 수증기를 품을 수 있습니다. 비, 물가, 요리, 사람, 식물이 공기에 수분을 더합니다.\n\n매우 습한 공기에서는 음식이 빨리 상하고, 정착민은 너무 눅눅하거나 건조한 공기를 싫어합니다. 습한 공기에서 오래 지내면 더울 때는 물집이, 추울 때는 류머티즘이 생길 수 있으며 노인은 특히 취약합니다.</AO_Lesson_Humidity.helpText>
+  <AO_Lesson_HumidityDevices.label>AO: 가습기와 제습기</AO_Lesson_HumidityDevices.label>
+  <AO_Lesson_HumidityDevices.helpText>'가습기'는 공기에 수분을 더하고, '제습기'는 수분을 제거해 옆에 물로 내놓습니다. 건물에서 목표 습도를 설정할 수 있습니다.\n\n건조한 공기에서는 음식이 오래 보존되므로 창고나 냉동고에 제습기를 두면 유용합니다. 사막에서는 가습기가 침실을 더 쾌적하게 만듭니다.</AO_Lesson_HumidityDevices.helpText>
+  <AO_Lesson_Mist.label>AO: 안개</AO_Lesson_Mist.label>
+  <AO_Lesson_Mist.helpText>습한 공기가 식으면 공기 중의 수분이 '안개'로 변합니다. 서늘하고 습한 아침에는 안개가 끼고, 간헐천과 온탕에서는 김이 피어오릅니다.\n\n안개는 연기처럼 시야를 가리고 사격을 어렵게 합니다. 바람을 따라 떠다니며, 공기가 따뜻해지거나 건조해지면 걷힙니다.</AO_Lesson_Mist.helpText>
+  <AO_Lesson_AirPressure.label>AO: 기압</AO_Lesson_AirPressure.label>
+  <AO_Lesson_AirPressure.helpText>기압은 공기가 얼마나 빽빽하게 모여 있는지를 나타냅니다. 산에서는 공기가 희박하며, 밀폐된 방의 공기는 바깥보다 많거나 적을 수 있습니다.\n\n밀폐된 방에 공기를 넣으면 기압이 오르고, 공기를 빼내거나 공기가 희박한 쪽으로 구멍을 내면 내려갑니다. 밀폐된 방을 데우면 기압이 조금 오르고, 식히면 내려갑니다.\n\n기압이 다른 방 사이의 문을 열면, 기압이 같아질 때까지 공기가 높은 쪽에서 낮은 쪽으로 세차게 흐릅니다.</AO_Lesson_AirPressure.helpText>
+  <AO_Lesson_PressureOnWalls.label>AO: 벽의 내압 한계</AO_Lesson_PressureOnWalls.label>
+  <AO_Lesson_PressureOnWalls.helpText>압력 차가 크면 양쪽 사이의 벽과 문, 지붕이 밀립니다. 미는 힘이 너무 강하면 부서지고, 공기가 거센 바람이 되어 터져 나옵니다.\n\n튼튼한 재료일수록 더 잘 버티고, 벽을 두세 겹으로 쌓으면 하중을 나눠 받습니다. 손상된 벽은 버티는 힘이 훨씬 약하니 수리하세요.\n\n경고: '건물 파손 위험' 오버레이로 무너지기 직전인 벽과 건물이 있는지 살펴보세요.</AO_Lesson_PressureOnWalls.helpText>
+  <AO_Lesson_AirVents.label>AO: 환풍구</AO_Lesson_AirVents.label>
+  <AO_Lesson_AirVents.helpText>열린 '환풍구'는 제한된 속도로 벽 너머로 공기를 통과시킵니다. 환풍구로 연결된 방들은 위험한 돌풍 없이 기압과 온도가 고르게 맞춰집니다.\n\n슬라이더로 환풍구를 지나는 공기의 속도를 정하거나, 완전히 닫아 벽을 밀폐할 수 있습니다.</AO_Lesson_AirVents.helpText>
+  <AO_Lesson_Oxygen.label>AO: 산소</AO_Lesson_Oxygen.label>
+  <AO_Lesson_Oxygen.helpText>사람이 숨을 쉬려면 산소가 필요합니다. 정착민은 산소를 조금씩 쓰고, 불은 훨씬 빠르게 소모하며, 식물은 빛을 받으면 산소를 만듭니다.\n\n산소는 저절로 다시 생기지 않습니다. 천천히 퍼지거나 신선한 공기와 함께 들어올 뿐이므로, 불이 났거나 사람이 너무 많은 밀폐된 방에서는 산소가 부족해질 수 있습니다.</AO_Lesson_Oxygen.helpText>
+  <AO_Lesson_StaleAir.label>AO: 고인 공기</AO_Lesson_StaleAir.label>
+  <AO_Lesson_StaleAir.helpText>깊은 동굴과 밀폐된 고대 방의 공기는 희박하고 탁하며 산소가 거의 없습니다. 동굴은 깊이 들어갈수록 나빠지지만, 입구 근처의 공기는 괜찮습니다.\n\n주의: 너무 깊이 탐험하는 정착민은 자신도 모르는 사이에 질식할 수 있습니다. 열린 유적도 환기되는 데 오래 걸립니다. '호흡 장비'를 챙기거나 팬으로 신선한 공기를 불어넣으세요.</AO_Lesson_StaleAir.helpText>
+  <AO_Lesson_FireOxygen.label>AO: 불과 산소</AO_Lesson_FireOxygen.label>
+  <AO_Lesson_FireOxygen.helpText>불에는 산소가 필요합니다. 바깥에는 산소가 항상 충분하지만, 밀폐된 방에서는 불이 산소를 태워 없애며 서서히 꺼지고, 그 방에서 숨을 쉬면 목숨이 위험해집니다.\n\n산소가 풍부한 공기에서는 불이 빠르게 커지고 번집니다. 산소통을 불에서 멀리 두세요.</AO_Lesson_FireOxygen.helpText>
+  <AO_Lesson_AtmosphereHealth.label>AO: 대기와 건강</AO_Lesson_AtmosphereHealth.label>
+  <AO_Lesson_AtmosphereHealth.helpText>사람마다 견딜 수 있는 공기의 범위가 있습니다. 그 범위를 벗어나면 저체온증처럼 해로운 영향이 서서히 쌓입니다.\n\n산소가 너무 적으면 '저산소증', 너무 많으면 '산소 중독'이 발생합니다. 기압이 매우 낮으면 몸이 부풀고, 매우 높으면 '고압병'에 걸립니다. 기압이 급격히 떨어지면 '감압병'에 걸릴 수 있고, 급격히 오르면 귀를 다칠 수 있습니다.\n\n정착민을 나쁜 공기에서 벗어나게 하면 회복합니다.</AO_Lesson_AtmosphereHealth.helpText>
+  <AO_Lesson_PressureAdaptation.label>AO: 기압 적응</AO_Lesson_PressureAdaptation.label>
+  <AO_Lesson_PressureAdaptation.helpText>정착민은 생활하는 곳의 기압에 천천히 적응합니다. 공기가 희박한 산이나 가압된 방에서 지낸 사람은 그곳에서 가장 편안합니다.\n\n해로운 것은 갑작스러운 변화입니다. 기압 차가 큰 곳 사이를 오갈 때는 서서히 이동시키거나 밀폐된 방호복을 입히세요.\n\n정착민의 적응 상태와 지금 안전하게 견딜 수 있는 범위는 '건강' 탭에서 볼 수 있습니다.</AO_Lesson_PressureAdaptation.helpText>
+  <AO_Lesson_BlastWaves.label>AO: 폭발 충격파</AO_Lesson_BlastWaves.label>
+  <AO_Lesson_BlastWaves.helpText>폭발은 공기를 타고 퍼지는 급격한 압력 상승인 '충격파'를 일으킵니다. 큰 폭발 가까이에서는 파편에 맞지 않아도 고막이 찢어지고 폐가 손상될 수 있습니다.\n\n작은 방에서는 벽이 충격파를 반사해 더 위험합니다. 정착민과 폭발 사이에 벽이 있으면 보호받을 수 있습니다.</AO_Lesson_BlastWaves.helpText>
+  <AO_Lesson_BreathingGear.label>AO: 호흡 장비</AO_Lesson_BreathingGear.label>
+  <AO_Lesson_BreathingGear.helpText>산소마스크와 밀폐 헬멧에는 자체 공기가 들어 있습니다. 공급이 켜져 있으면 착용자는 주변 공기 대신 이 공기로 호흡하며, 가스와 연기가 들어오지 못합니다.\n\n'자동 공급'이 켜져 있으면 공기가 해로워질 때마다 장비가 스스로 켜집니다. '장비 공기'로 직접 켜고 끌 수도 있습니다.\n\n밀폐 헬멧을 밀폐된 방호복과 함께 착용하면 낮은 기압은 물론 우주에서도 보호받습니다.</AO_Lesson_BreathingGear.helpText>
+  <AO_Lesson_RefillBreathingGear.label>AO: 호흡 장비 충전</AO_Lesson_RefillBreathingGear.label>
+  <AO_Lesson_RefillBreathingGear.helpText>호흡 장비는 공기통이나 산소통으로 작동합니다. 정착민은 보관된 가스통으로 알아서 장비를 충전합니다. 가스통을 우클릭해 충전을 지시할 수도 있습니다.\n\n경고: 새로 만든 장비는 비어 있습니다. 나쁜 공기 속으로 사람을 보내기 전에 충전하세요.\n\n남은 공기의 양은 정착민을 선택하면 나오는 '장비 공기' 창에서 볼 수 있습니다.</AO_Lesson_RefillBreathingGear.helpText>
+  <AO_Lesson_GasTanks.label>AO: 공기 압축기와 가스통</AO_Lesson_GasTanks.label>
+  <AO_Lesson_GasTanks.helpText>'공기 압축기'는 주변 공기를 빨아들여 공기통에 담습니다. 설치된 방의 기압을 낮추므로 방의 공기를 빼내는 데도 쓸 수 있습니다.\n\n'공기 분리 장치'는 공기를 순수한 산소통과 산소가 없는 공기통으로 나눕니다.\n\n'가스 방출 지점'은 가스통의 가스를 다시 내보냅니다. 밀폐된 방에 공기를 채우거나 산소를 더할 때 사용하세요.</AO_Lesson_GasTanks.helpText>
+  <AO_Lesson_Thirst.label>AO: 갈증</AO_Lesson_Thirst.label>
+  <AO_Lesson_Thirst.helpText>사람과 동물은 물을 마셔야 합니다. 갈증은 허기보다 훨씬 빨리 찾아오며, 물이 없으면 하루 만에 심각한 위험에 빠집니다. 더위와 건조한 공기는 갈증을 부추깁니다.\n\n정착민은 강, 호수, 연못 같은 가까운 민물이나 저장된 물을 마십니다. 수분이 많은 음식도 조금 도움이 됩니다.\n\n대부분의 시나리오는 약간의 물을 가지고 시작합니다. 물이 떨어지기 전에 안정적으로 물을 구할 방법을 마련하세요!</AO_Lesson_Thirst.helpText>
+  <AO_Lesson_GettingWater.label>AO: 물 구하기</AO_Lesson_GettingWater.label>
+  <AO_Lesson_GettingWater.helpText>물을 구하려면 민물에 '취수 지점'을 건설하고 계획서를 추가하세요. 정착민이 물을 길어 저장소로 옮깁니다. '빗물받이'는 저절로 빗물을 모으고, 제습기와 압축기도 물을 내놓습니다.\n\n물이나 강을 우클릭하면 정착민에게 물을 마시거나 길어오도록 지시할 수 있습니다.\n\n바닷물과 오염된 물은 마실 수 없습니다. 지도에 민물이 없다면 비와 저장된 물에 의존해야 합니다.</AO_Lesson_GettingWater.helpText>
+  <AO_Lesson_CaravanWater.label>AO: 상단의 물</AO_Lesson_CaravanWater.label>
+  <AO_Lesson_CaravanWater.helpText>상단에도 물이 필요합니다. 상단을 꾸릴 때 물을 충분히 챙기고, '물 소진까지' 며칠이 남는지 확인하세요.\n\n이동 중에는 강과 호수, 비에서 물을 마실 수 있습니다. 비가 오지 않는 메마른 땅에서는 챙겨온 물이 전부입니다.</AO_Lesson_CaravanWater.helpText>
+  <AO_Lesson_SoilWater.label>AO: 토양 수분</AO_Lesson_SoilWater.label>
+  <AO_Lesson_SoilWater.helpText>토양은 스펀지처럼 물을 머금습니다. 비와 눈 녹은 물이 토양을 채우고, 식물이 그 물을 마시며, 햇볕이 토양을 말립니다. 비옥한 토양은 모래보다 물을 많이 머금고, 물가의 땅은 늘 축축합니다.\n\n토양이 머금은 물의 양은 '토양 수분' 오버레이로 볼 수 있습니다.\n\n토양이 마르면 작물이 느리게 자라다가 결국 말라 죽을 수 있습니다. 야생 식물은 더 강인합니다.</AO_Lesson_SoilWater.helpText>
+  <AO_Lesson_Watering.label>AO: 물주기와 관수</AO_Lesson_Watering.label>
+  <AO_Lesson_Watering.helpText>정착민은 재배구역으로 물을 날라 마른 작물에 직접 물을 줄 수 있습니다. 시간이 오래 걸리는 일입니다.\n\n'살수기'는 토양이 너무 건조해질 때마다 주변 원형 범위 전체에 물을 뿌립니다. 민물 옆에 있거나 수도관에 연결되어 있으면 물이 떨어지지 않고, 그렇지 않으면 자체 물탱크를 사용합니다.\n\n수경재배기와 화분에는 정착민이 채우는 물탱크가 있습니다.</AO_Lesson_Watering.helpText>
+  <AO_Lesson_PlantsAir.label>AO: 식물과 공기</AO_Lesson_PlantsAir.label>
+  <AO_Lesson_PlantsAir.helpText>식물도 숨을 쉽니다. 빛을 받으면 산소를 만들고 수분을 내보내며, 어두우면 산소를 조금 소모합니다. 밀폐된 온실은 시간이 지나면 습해질 수 있습니다.\n\n마름병은 곰팡이의 일종으로, 따뜻하고 매우 습한 공기에서 훨씬 빨리 퍼집니다. 온실을 환기하세요.</AO_Lesson_PlantsAir.helpText>
+  <AO_Lesson_WindTurbinesSteam.label>AO: 풍력 발전기와 증기</AO_Lesson_WindTurbinesSteam.label>
+  <AO_Lesson_WindTurbinesSteam.helpText>'풍력 발전기'는 실제로 통과하는 바람으로 전력을 생산합니다. 바람이 불어오는 쪽에 벽과 건물이 있으면 바람이 약해지고, 폭풍이 불면 스스로를 보호하려고 멈출 수 있습니다.\n\n증기 간헐천은 뜨거운 증기를 공기 중으로 내뿜습니다. 닫힌 방에서는 방을 빠르게 데우고 습하게 만들며 기압을 높입니다.</AO_Lesson_WindTurbinesSteam.helpText>
+  <AO_Lesson_Turbojets.label>AO: 터보제트</AO_Lesson_Turbojets.label>
+  <AO_Lesson_Turbojets.helpText>'터보제트'는 앞에서 공기를 빨아들여 뒤로 세차게 내뿜습니다. 배기가스는 극도로 뜨겁고 산소가 적습니다.\n\n경고: 터보제트 뒤쪽의 분사는 건물을 부수고 사람과 물건을 날려버릴 수 있습니다.\n\n엔진이 작동하려면 산소가 필요합니다. 공기가 희박하면 출력이 떨어지고 연소가 멈출 수 있습니다.</AO_Lesson_Turbojets.helpText>
+  <AO_Lesson_Vacuum.label>AO: 진공</AO_Lesson_Vacuum.label>
+  <AO_Lesson_Vacuum.helpText>우주에는 공기가 없습니다. 함선 안의 공기는 선체가 닫혀 있는 동안에만 유지됩니다.\n\n경고: 벽이나 지붕에 구멍이 나면 공기가 세차게 빠져나갑니다. 이 바람은 사람과 물건을 구멍 밖 우주로 날려버릴 만큼 강하며, 날아간 것은 영영 되찾을 수 없습니다.\n\n선체를 온전하게 유지하고, 에어록 문을 사용하고, 밖으로 나가는 사람에게는 밀폐된 방호복과 헬멧을 입히세요.</AO_Lesson_Vacuum.helpText>
+  <AO_Lesson_HullPressure.label>AO: 선체 압력</AO_Lesson_HullPressure.label>
+  <AO_Lesson_HullPressure.helpText>함선 안의 공기는 선체를 밀어냅니다. 중력부양선 외벽은 이를 견디도록 만들어졌지만, 우주와 맞닿은 일반 벽과 지붕은 견디지 못할 수 있습니다.\n\n손상된 선체 부분은 약점이 됩니다. 무너지기 전에 수리하고, '건물 파손 위험'과 '지붕 파손 위험' 오버레이를 살펴보세요.</AO_Lesson_HullPressure.helpText>
+  <AO_Lesson_PlanetWeather.label>AO: 행성 날씨</AO_Lesson_PlanetWeather.label>
+  <AO_Lesson_PlanetWeather.helpText>바람, 구름, 비, 온도, 해류, 해빙, 폭풍 등 행성 전체의 날씨가 시뮬레이션됩니다. 날씨는 세계를 가로질러 이동하며 계절에 따라 변합니다.\n\n지도의 날씨는 해당 타일 위의 날씨에서 옵니다. 세계 지도에 보이는 폭풍은 정착지에도 폭풍으로 찾아옵니다.</AO_Lesson_PlanetWeather.helpText>
+  <AO_Lesson_WaitingForWeather.label>AO: 날씨 계산 대기</AO_Lesson_WaitingForWeather.label>
+  <AO_Lesson_WaitingForWeather.helpText>행성의 날씨는 한 시간 단위로 미리 계산됩니다. 게임 속도가 매우 빠르면 시간이 계산을 따라잡을 수 있습니다. 이때 게임은 다음 한 시간의 날씨가 준비될 때까지 잠시 멈췄다가 저절로 다시 진행됩니다.\n\n그래픽 카드가 빠를수록 날씨도 빨리 준비됩니다.</AO_Lesson_WaitingForWeather.helpText>
+  <AO_Lesson_WeatherRadar.label>AO: 기상 레이더</AO_Lesson_WeatherRadar.label>
+  <AO_Lesson_WeatherRadar.helpText>세계 지도에서 행성의 날씨를 보려면 '도플러 기상 레이더'를 건설하세요. 반드시 트인 하늘 아래에 있어야 합니다.\n\n레이더가 작동하면 세계 지도에서 온도, 바람, 구름, 비, 기압, 기상계를 볼 수 있습니다. 전력이 공급되는 복합 분석기와 연결하면 앞으로 하루 동안의 '일기예보'도 볼 수 있습니다.</AO_Lesson_WeatherRadar.helpText>
+  <AO_Lesson_WeatherSystems.label>AO: 기상계</AO_Lesson_WeatherSystems.label>
+  <AO_Lesson_WeatherSystems.helpText>'기상계' 보기는 주요 기상 현상을 표시합니다. '전선'은 따뜻한 공기와 찬 공기가 만나는 선으로, 지나가면서 비를 내리고 바람을 바꿉니다. '뇌우'는 폭우와 번개를 동반합니다. '토네이도' 표시는 토네이도가 발생하기 쉬운 지역을 나타냅니다.\n\n일기예보 슬라이더로 이들이 어떻게 움직일지 볼 수 있습니다.</AO_Lesson_WeatherSystems.helpText>
+  <AO_Lesson_TropicalCyclones.label>AO: 열대 저기압</AO_Lesson_TropicalCyclones.label>
+  <AO_Lesson_TropicalCyclones.helpText>허리케인이나 태풍으로도 불리는 '열대 저기압'은 따뜻한 열대 바다에서 성장하는 거대한 회전 폭풍입니다. 상륙한 해안에 파괴적인 바람과 폭우, 홍수를 몰고 옵니다.\n\n표시에는 1~5등급의 세기가 나타나고, 점은 지나온 경로를 보여줍니다. 육지나 찬 바다 위에서는 약해집니다.\n\n정착지로 다가오고 있다면 대비하세요. 지붕과 벽을 보강하고, 모두 실내나 산속에 머물게 하세요.</AO_Lesson_TropicalCyclones.helpText>
+  <AO_Lesson_SeaIce.label>AO: 해빙</AO_Lesson_SeaIce.label>
+  <AO_Lesson_SeaIce.helpText>해빙은 겨울에 찬 바다 위에서 얼고 여름에 녹으므로, 세계 지도의 얼음은 계절에 따라 늘고 줄어듭니다.\n\n해빙 위에도 정착할 수 있지만, 날씨가 따뜻해지면 무너질 수 있습니다. 무너지기 며칠 전에 경고를 받습니다.\n\n주의: 해빙이 무너질 때 그 위에 남아 있던 사람은 모두 바다에서 실종됩니다.</AO_Lesson_SeaIce.helpText>
+  <AO_Lesson_DustSmogAsh.label>AO: 먼지, 스모그, 화산재</AO_Lesson_DustSmogAsh.label>
+  <AO_Lesson_DustSmogAsh.helpText>바람은 사막의 먼지를 일으키고, 오염은 스모그를, 화산과 산불은 재를 만들어냅니다. 이 구름들은 바람을 타고 행성을 떠다닙니다.\n\n짙은 구름이 지도에 닿으면, 구름이 머무는 동안 모래폭풍이나 스모그가 발생하거나 재가 내립니다.</AO_Lesson_DustSmogAsh.helpText>
+  <AO_Lesson_ClimateMachines.label>AO: 기후 조작 기계</AO_Lesson_ClimateMachines.label>
+  <AO_Lesson_ClimateMachines.helpText>일부 고대 기계는 주변의 날씨를 바꿔 지역을 덥히거나 식히고, 하늘을 어둡게 합니다.\n\n그 영향은 날씨와 함께 퍼집니다. 먼 곳에는 몇 시간 뒤에 미치며, 기계를 파괴한 뒤에도 천천히 사라집니다.</AO_Lesson_ClimateMachines.helpText>
+</LanguageData>

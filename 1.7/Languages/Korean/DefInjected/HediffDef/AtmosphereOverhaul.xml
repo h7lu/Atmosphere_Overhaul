@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_BlastInjury.label>폭발 충격 부상</AO_BlastInjury.label>
+  <AO_BlastInjury.labelNoun>폭발 충격 부상</AO_BlastInjury.labelNoun>
+  <AO_BlastInjury.description>폭발의 압력파에 찢긴 조직입니다. 고막이 터지거나 폐에 멍이 듭니다.</AO_BlastInjury.description>
+  <AO_BlastInjury.comps.0.labelTendedWell>치료됨</AO_BlastInjury.comps.0.labelTendedWell>
+  <AO_BlastInjury.comps.0.labelTendedWellInner>치료됨</AO_BlastInjury.comps.0.labelTendedWellInner>
+  <AO_BlastInjury.comps.0.labelSolidTendedWell>치료됨</AO_BlastInjury.comps.0.labelSolidTendedWell>
+  <AO_BlastInjury.injuryProps.destroyedLabel>폭발로 찢겨나감</AO_BlastInjury.injuryProps.destroyedLabel>
+  <AO_PressureAdaptation.label>기압 적응</AO_PressureAdaptation.label>
+  <AO_PressureAdaptation.description>이 생명체의 몸이 적응한 기압입니다. 시간이 지나면 주변 기압을 따라갑니다. 적응한 기압보다 크게 떨어지면 감압병이, 크게 오르면 압력 손상이 발생합니다. 기압을 천천히 바꾸거나 몸이 적응할 시간을 주세요.</AO_PressureAdaptation.description>
+  <AO_BreathingGear.label>장비 공기</AO_BreathingGear.label>
+  <AO_BreathingGear.description>이 생명체가 착용한 호흡 장비 안의 공기입니다. 헬멧이나 마스크의 공급 여부, 남은 호흡용 가스, 방호복의 밀폐 여부, 그리고 바깥 공기와 비교해 몸이 실제로 받는 공기를 보여줍니다.</AO_BreathingGear.description>
+  <AO_Hypoxia.label>저산소증</AO_Hypoxia.label>
+  <AO_Hypoxia.description>신체 조직에 도달하는 산소가 너무 적습니다. 뇌가 가장 먼저 영향을 받아 혼란스럽고 둔해지다가 의식을 잃고 죽습니다. 다시 충분한 산소를 마시면 빠르게 회복합니다.</AO_Hypoxia.description>
+  <AO_Hypoxia.stages.0.label>숨참</AO_Hypoxia.stages.0.label>
+  <AO_Hypoxia.stages.1.label>숨참</AO_Hypoxia.stages.1.label>
+  <AO_Hypoxia.stages.2.label>가벼움</AO_Hypoxia.stages.2.label>
+  <AO_Hypoxia.stages.3.label>심각함</AO_Hypoxia.stages.3.label>
+  <AO_Hypoxia.stages.4.label>극심함</AO_Hypoxia.stages.4.label>
+  <AO_OxygenToxicity.label>산소 중독</AO_OxygenToxicity.label>
+  <AO_OxygenToxicity.description>산소를 너무 높은 압력으로 마시면 몸에 독이 됩니다. 몇 시간에 걸쳐 폐에 염증과 흉터가 생기고, 압력이 매우 높으면 시야가 좁아지고 경련과 발작이 일어납니다. 정상적인 공기에서 천천히 낫습니다.</AO_OxygenToxicity.description>
+  <AO_OxygenToxicity.stages.0.label>가슴 답답함</AO_OxygenToxicity.stages.0.label>
+  <AO_OxygenToxicity.stages.1.label>가슴 답답함</AO_OxygenToxicity.stages.1.label>
+  <AO_OxygenToxicity.stages.2.label>가벼움</AO_OxygenToxicity.stages.2.label>
+  <AO_OxygenToxicity.stages.3.label>심각함</AO_OxygenToxicity.stages.3.label>
+  <AO_OxygenToxicity.stages.4.label>극심함</AO_OxygenToxicity.stages.4.label>
+  <AO_Ebullism.label>체액 비등</AO_Ebullism.label>
+  <AO_Ebullism.description>기압이 너무 낮아 체액이 체온에서 끓어오릅니다. 피부와 조직이 증기로 부풀고 침과 눈물이 끓어 사라지며, 기압이 회복되지 않으면 곧 죽습니다.</AO_Ebullism.description>
+  <AO_Ebullism.stages.0.label>부어오름</AO_Ebullism.stages.0.label>
+  <AO_Ebullism.stages.1.label>부어오름</AO_Ebullism.stages.1.label>
+  <AO_Ebullism.stages.2.label>심각함</AO_Ebullism.stages.2.label>
+  <AO_Ebullism.stages.3.label>극심함</AO_Ebullism.stages.3.label>
+  <AO_HighPressureSickness.label>고압병</AO_HighPressureSickness.label>
+  <AO_HighPressureSickness.description>높은 압력으로 들이마신 가스가 마취제처럼 작용합니다(질소 마취). 취한 듯한 느낌이 들다가 혼란스러워지고, 이내 인사불성이 됩니다. 기압이 극도로 높으면 몸을 떨다가 쓰러집니다. 기압이 낮아지면 빠르게 회복됩니다.</AO_HighPressureSickness.description>
+  <AO_HighPressureSickness.stages.0.label>질소 마취</AO_HighPressureSickness.stages.0.label>
+  <AO_HighPressureSickness.stages.1.label>질소 마취</AO_HighPressureSickness.stages.1.label>
+  <AO_HighPressureSickness.stages.2.label>혼란</AO_HighPressureSickness.stages.2.label>
+  <AO_HighPressureSickness.stages.3.label>인사불성</AO_HighPressureSickness.stages.3.label>
+  <AO_HighPressureSickness.stages.4.label>쓰러짐</AO_HighPressureSickness.stages.4.label>
+  <AO_DecompressionSickness.label>감압병</AO_DecompressionSickness.label>
+  <AO_DecompressionSickness.description>몸이 적응하는 것보다 기압이 빨리 떨어져, 조직에 녹아 있던 가스가 기포로 변했습니다(잠수병). 관절통으로 시작해 호흡 곤란과 신경 손상을 일으키며 죽을 수도 있습니다. 더 높은 기압으로 돌아가면 빠르게 낫습니다.</AO_DecompressionSickness.description>
+  <AO_DecompressionSickness.stages.0.label>저림</AO_DecompressionSickness.stages.0.label>
+  <AO_DecompressionSickness.stages.1.label>관절통</AO_DecompressionSickness.stages.1.label>
+  <AO_DecompressionSickness.stages.2.label>극심한 관절통</AO_DecompressionSickness.stages.2.label>
+  <AO_DecompressionSickness.stages.3.label>호흡 곤란</AO_DecompressionSickness.stages.3.label>
+  <AO_DecompressionSickness.stages.4.label>신경 손상</AO_DecompressionSickness.stages.4.label>
+  <AO_Barotrauma.label>압력 손상</AO_Barotrauma.label>
+  <AO_Barotrauma.description>몸이 압력을 맞추는 것보다 기압이 빨리 올랐습니다. 중이와 부비강이 눌려 통증이 생기고 소리가 먹먹하게 들리며, 심하면 고막이 찢어집니다. 몸속 압력이 맞춰지면 낫습니다.</AO_Barotrauma.description>
+  <AO_Barotrauma.stages.0.label>귀 먹먹함</AO_Barotrauma.stages.0.label>
+  <AO_Barotrauma.stages.1.label>귀 압착</AO_Barotrauma.stages.1.label>
+  <AO_Barotrauma.stages.2.label>부비강 압착</AO_Barotrauma.stages.2.label>
+  <AO_Barotrauma.stages.3.label>심각함</AO_Barotrauma.stages.3.label>
+  <AO_Barotrauma.stages.4.label>고막 파열</AO_Barotrauma.stages.4.label>
+  <AO_Blister.label>물집</AO_Blister.label>
+  <AO_Blister.labelNoun>물집</AO_Blister.labelNoun>
+  <AO_Blister.description>습한 공기에 오래 노출되어 물러진 피부에 생긴, 진물이 찬 물집입니다. 따끔거리지만 며칠이면 저절로 낫습니다.</AO_Blister.description>
+  <AO_Rheumatism.label>류머티즘</AO_Rheumatism.label>
+  <AO_Rheumatism.description>춥고 습한 공기에서 생활해 관절이 쑤시고 뻣뻣해졌습니다. 노인이 가장 고생합니다. 습한 곳에서 지낼 때마다 악화될 수 있으며, 건조한 공기에서만 천천히 나아집니다.</AO_Rheumatism.description>
+  <AO_Rheumatism.stages.0.label>가벼움</AO_Rheumatism.stages.0.label>
+  <AO_Rheumatism.stages.1.label>진행됨</AO_Rheumatism.stages.1.label>
+  <AO_Rheumatism.stages.2.label>심각함</AO_Rheumatism.stages.2.label>
+  <AO_Dehydration.label>탈수</AO_Dehydration.label>
+  <AO_Dehydration.description>몸에 물이 부족합니다. 처음에는 목이 마르고, 피가 걸쭉해지고 신장이 망가지면서 두통, 무력감, 혼란이 뒤따릅니다. 몇 시간 안에 쓰러져 죽으며, 더우면 더 빨리 진행됩니다. 다시 물을 마시면 진행된 만큼의 속도로 회복합니다.</AO_Dehydration.description>
+  <AO_Dehydration.stages.0.label>사소함</AO_Dehydration.stages.0.label>
+  <AO_Dehydration.stages.1.label>가벼움</AO_Dehydration.stages.1.label>
+  <AO_Dehydration.stages.2.label>진행됨</AO_Dehydration.stages.2.label>
+  <AO_Dehydration.stages.3.label>심각함</AO_Dehydration.stages.3.label>
+  <AO_Dehydration.stages.4.label>극심함</AO_Dehydration.stages.4.label>
+  <AO_SupplementalOxygen.label>산소 보충</AO_SupplementalOxygen.label>
+  <AO_SupplementalOxygen.description>휴대용 산소캔으로 산소를 마셨습니다. 몇 시간 동안 공기에 산소가 충분한 것처럼 몸이 산소를 받아들여, 저산소증이 생기지 않고 이미 있던 저산소증도 빠르게 사라집니다.</AO_SupplementalOxygen.description>
+  <AO_OxygenDeficit.label>산소 부족</AO_OxygenDeficit.label>
+  <AO_OxygenDeficit.description>공기 중의 산소가 몸에 익숙한 수준보다 적습니다. 공기가 희박할수록 생각이 느려지고 상처도 더디게 낫습니다. 훨씬 더 희박해지면 저산소증이 발생합니다.</AO_OxygenDeficit.description>
+  <AO_OxygenDeficit.stages.0.label>미미함</AO_OxygenDeficit.stages.0.label>
+  <AO_OxygenDeficit.stages.1.label>미미함</AO_OxygenDeficit.stages.1.label>
+  <AO_OxygenDeficit.stages.2.label>가벼움</AO_OxygenDeficit.stages.2.label>
+  <AO_OxygenDeficit.stages.3.label>보통</AO_OxygenDeficit.stages.3.label>
+  <AO_OxygenDeficit.stages.4.label>뚜렷함</AO_OxygenDeficit.stages.4.label>
+  <AO_OxygenSurplus.label>풍부한 산소</AO_OxygenSurplus.label>
+  <AO_OxygenSurplus.description>공기 중의 산소가 몸에 익숙한 수준보다 많습니다. 산소가 풍부할수록 머리가 조금 더 맑아지고 상처도 빨리 낫지만, 지나치게 많아지면 위험합니다.</AO_OxygenSurplus.description>
+  <AO_OxygenSurplus.stages.0.label>미미함</AO_OxygenSurplus.stages.0.label>
+  <AO_OxygenSurplus.stages.1.label>미미함</AO_OxygenSurplus.stages.1.label>
+  <AO_OxygenSurplus.stages.2.label>가벼움</AO_OxygenSurplus.stages.2.label>
+  <AO_OxygenSurplus.stages.3.label>보통</AO_OxygenSurplus.stages.3.label>
+  <AO_OxygenSurplus.stages.4.label>뚜렷함</AO_OxygenSurplus.stages.4.label>
+  <AO_Tinnitus.label>이명</AO_Tinnitus.label>
+  <AO_Tinnitus.description>폭발 충격파를 겪은 뒤 귀에서 소리가 울립니다. 하루 안에 저절로 사라집니다.</AO_Tinnitus.description>
+</LanguageData>

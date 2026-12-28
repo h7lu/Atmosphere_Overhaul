@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_WindTransport_Started>강풍에 물건들이 날아가고 있습니다.</AO_WindTransport_Started>
+  <AO_WindTransport_Found>이웃 지역에서 날아온 물건들이 지도 가장자리 근처에 떨어져 있습니다.</AO_WindTransport_Found>
+  <AO_WindTransport_Readout>{0}: 풍속 {1} m/s 초과 시 움직임 (더미 전체 {2} m/s), 이곳의 돌풍 {3} m/s</AO_WindTransport_Readout>
+  <AO_WindTransport_ReadoutVacuum>{0}: 움직일 공기 없음</AO_WindTransport_ReadoutVacuum>
+  <AO_WindTransport_PawnBlown>{0}(이)가 바람에 날아갔습니다.</AO_WindTransport_PawnBlown>
+  <AO_WindTransport_OffMapLabel>지도 밖으로 날아감</AO_WindTransport_OffMapLabel>
+  <AO_WindTransport_OffMapText>{0}(이)가 바람에 실려 지도 밖으로 날아갔습니다.\n\n아직 걸을 수 있다면 몇 시간 안에 {0}(이)가 돌아올 수도 있습니다.</AO_WindTransport_OffMapText>
+  <AO_WindTransport_SweptLabel>바람에 휩쓸림</AO_WindTransport_SweptLabel>
+  <AO_WindTransport_SweptText>{0}(이)가 아무도 설 수 없는 곳으로 바람에 날려 휩쓸려 갔습니다.\n\n아직 걸을 수 있다면 몇 시간 안에 {0}(이)가 돌아올 수도 있습니다.</AO_WindTransport_SweptText>
+  <AO_WindTransport_VoidLabel>우주로 사라짐</AO_WindTransport_VoidLabel>
+  <AO_WindTransport_VoidText>{0}(이)가 선체에서 우주로 날아갔습니다.</AO_WindTransport_VoidText>
+  <AO_WindTransport_EntityEscaped>{0}(이)가 바람에 날아가 탈출했습니다.</AO_WindTransport_EntityEscaped>
+  <AO_WindTransport_Returned>바람에 날아갔던 {0}(이)가 돌아왔습니다.</AO_WindTransport_Returned>
+  <AO_WindTransport_LostLabel>돌아오지 못함</AO_WindTransport_LostLabel>
+  <AO_WindTransport_LostText>{0}(이)가 바람에 날아간 뒤 돌아오지 못했습니다.</AO_WindTransport_LostText>
+  <AO_WindTransport_PawnIngested>{0}(이)가 바람에 {1}(으)로 빨려 들어갔습니다.</AO_WindTransport_PawnIngested>
+</LanguageData>

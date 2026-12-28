@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_GlobalDust.readoutLabel>먼지</AO_GlobalDust.readoutLabel>
+  <AO_GlobalDust.label>먼지</AO_GlobalDust.label>
+  <AO_GlobalDust.description>강하고 건조한 바람이 일으킨 사막 먼지입니다.</AO_GlobalDust.description>
+  <AO_GlobalToxic.readoutLabel>독성</AO_GlobalToxic.readoutLabel>
+  <AO_GlobalToxic.label>독성 연기</AO_GlobalToxic.label>
+  <AO_GlobalToxic.description>독성 호수와 배출구, 폐허가 된 정제소에서 나온 유독한 연기입니다.</AO_GlobalToxic.description>
+  <AO_GlobalSmog.readoutLabel>스모그</AO_GlobalSmog.readoutLabel>
+  <AO_GlobalSmog.label>스모그</AO_GlobalSmog.label>
+  <AO_GlobalSmog.description>오염된 땅에서 발생한 산성 스모그입니다.</AO_GlobalSmog.description>
+  <AO_GlobalAsh.readoutLabel>화산재</AO_GlobalAsh.readoutLabel>
+  <AO_GlobalAsh.label>화산재</AO_GlobalAsh.label>
+  <AO_GlobalAsh.description>분출하는 용암지대에서 나온 재입니다.</AO_GlobalAsh.description>
+</LanguageData>

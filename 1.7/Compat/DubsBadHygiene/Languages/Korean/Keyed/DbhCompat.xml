@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_DBH_WaterQuality>수질: {0}</AO_DBH_WaterQuality>
+  <AO_DBH_TankQuality>물탱크 수질: {0}</AO_DBH_TankQuality>
+  <AO_DBH_Treated>정수됨</AO_DBH_Treated>
+  <AO_DBH_Untreated>정수되지 않음</AO_DBH_Untreated>
+  <AO_DBH_Contaminated>오염됨</AO_DBH_Contaminated>
+  <AO_DBH_SourceDry>물 없음</AO_DBH_SourceDry>
+  <AO_DBH_SourceContaminated>물이 오염됨</AO_DBH_SourceContaminated>
+  <AO_DBH_Outlet>배출구: {0} (목표 {1}), 출력 {2}</AO_DBH_Outlet>
+</LanguageData>

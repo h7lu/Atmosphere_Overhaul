@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_WeatherRadar.label>기상 레이더</AO_WeatherRadar.label>
+  <AO_WeatherRadar.description>행성의 기후를 추적하는 도플러 기상 레이더를 만들 수 있습니다. 레이더가 작동하면 세계 지도에 모든 고도의 바람, 기압, 습도, 온도, 구름, 강수량, 해류가 표시됩니다.</AO_WeatherRadar.description>
+  <AO_PressurizedContainer.label>압력 용기</AO_PressurizedContainer.label>
+  <AO_PressurizedContainer.description>공기를 강철 가스통에 담는 공기 압축기를 만들고 압축가스를 안전하게 다룰 수 있습니다. 밀폐된 압력 용기는 가스압 작동식 총기, 호흡 장비, 활강포, 가압 선실의 기반이 됩니다.</AO_PressurizedContainer.description>
+  <AO_GasSeparation.label>기체 분리</AO_GasSeparation.label>
+  <AO_GasSeparation.description>공기를 순수한 산소와 질소로 나눠 산소통과 질소통에 채우는 압력 변동 흡착 장치를 만들 수 있습니다.</AO_GasSeparation.description>
+  <AO_JetEngine.label>제트 엔진</AO_JetEngine.label>
+  <AO_JetEngine.description>압축기, 연소기, 터빈으로 뜨거운 가스를 고속으로 분사하는 터보제트를 만들 수 있습니다. 고온 고압의 공기를 대량으로 밀어낼 때 사용합니다.</AO_JetEngine.description>
+</LanguageData>
