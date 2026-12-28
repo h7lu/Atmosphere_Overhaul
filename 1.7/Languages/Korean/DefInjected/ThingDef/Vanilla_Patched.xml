@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PassiveCooler.description>물의 증발로 작동하는 전통적인 무전력 냉방 도구입니다. 주변 공기를 식히고 습하게 만듭니다. 덥고 건조한 공기에서 가장 효과적이며, 공기가 수분으로 포화되면 멈춥니다. 주기적으로 물을 보충해야 합니다. 음식을 냉장할 만큼 효율적이지는 않습니다.</PassiveCooler.description>
+  <WindTurbine.description>바람으로 전기를 생산합니다. 출력은 회전축 방향으로 통과하는 바람과 공기의 밀도에 따라 달라집니다. 옆에서 부는 바람으로는 전기를 만들지 못합니다. 약 30 m/s가 넘는 폭풍에는 부서질 수 있습니다.</WindTurbine.description>
+  <MoisturePump.description>매우 천천히 근처 지형의 습도를 균일하게 조정하여 습지나 얕은 물을 마른 땅으로 바꾸고, 고운 모래를 일반 모래로 바꿉니다. 깊은 물에는 영향을 주지 않습니다.\n\n작동 범위 안에서는 지하수위도 낮게 유지하며, 물에 잠긴 토양의 수분을 최대 보유량의 절반까지 퍼냅니다. 토양과 말린 땅에서 퍼낸 물은 모두 옆에 물로 내놓습니다.</MoisturePump.description>
+  <Vent.description>두 방 사이의 환풍구입니다. 사람은 지나갈 수 없지만 공기는 통과합니다. 열려 있으면 설정한 풍속(0~20 m/s) 이하로 공기가 흘러, 문을 열었을 때처럼 몰아치지 않고 기압과 온도가 완만하게 맞춰집니다. 닫으면 벽처럼 공기를 막습니다.</Vent.description>
+</LanguageData>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_CycloneEye.label>태풍의 눈</AO_CycloneEye.label>
+  <AO_CycloneEye.description>열대 저기압의 눈이 정착지 위를 지나고 있습니다. 바람이 잦아들고 하늘이 맑습니다.\n\n밖에서 이 광경을 보는 사람은 잠깐의 고요함 덕분에 기분이 좋아집니다. 눈이 지나가면 바람이 다시 불어닥칩니다.</AO_CycloneEye.description>
+  <AO_CycloneEye.endMessage>태풍의 눈이 지나갔습니다.</AO_CycloneEye.endMessage>
+</LanguageData>

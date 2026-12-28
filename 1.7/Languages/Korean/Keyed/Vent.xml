@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_VentSpeedTitle>풍속 제한</AO_VentSpeedTitle>
+  <AO_VentSpeedTip>이 환풍구를 통과할 수 있는 최대 풍속입니다. 0(닫힘)에서 {0} m/s까지 설정할 수 있습니다. 압력 차가 작으면 공기가 자유롭게 통과하고, 크면 이 속도로 제한되어 방 사이의 기압이 완만하게 맞춰집니다.</AO_VentSpeedTip>
+  <AO_VentSpeedBar>최대 {0} m/s</AO_VentSpeedBar>
+  <AO_VentSpeedClosed>닫힘</AO_VentSpeedClosed>
+  <AO_VentAirOpen>공기 흐름: {0} m/s (제한 {1} m/s)</AO_VentAirOpen>
+  <AO_VentAirClosed>공기 흐름: 닫힘</AO_VentAirClosed>
+</LanguageData>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_RewindFan.label>팬 태엽 감기</AO_RewindFan.label>
+  <AO_RewindFan.verb>태엽 감기</AO_RewindFan.verb>
+  <AO_RewindFan.gerund> 태엽 감기</AO_RewindFan.gerund>
+  <AO_RefillGasPump.label>가스 펌프 채우기와 비우기</AO_RefillGasPump.label>
+  <AO_RefillGasPump.verb>관리</AO_RefillGasPump.verb>
+  <AO_RefillGasPump.gerund> 관리</AO_RefillGasPump.gerund>
+  <AO_GiveWaterToPatient.label>환자에게 물 먹여주기</AO_GiveWaterToPatient.label>
+  <AO_GiveWaterToPatient.verb>물 먹여주기</AO_GiveWaterToPatient.verb>
+  <AO_GiveWaterToPatient.gerund>에게 물 먹여주기</AO_GiveWaterToPatient.gerund>
+  <AO_GiveWaterToPrisoner.label>수감자에게 물 먹여주기</AO_GiveWaterToPrisoner.label>
+  <AO_GiveWaterToPrisoner.verb>물 먹여주기</AO_GiveWaterToPrisoner.verb>
+  <AO_GiveWaterToPrisoner.gerund>에게 물 먹여주기</AO_GiveWaterToPrisoner.gerund>
+  <AO_DeliverWaterToPrisoner.label>수감자에게 물 전달</AO_DeliverWaterToPrisoner.label>
+  <AO_DeliverWaterToPrisoner.verb>물 전달</AO_DeliverWaterToPrisoner.verb>
+  <AO_DeliverWaterToPrisoner.gerund>에게 물 전달</AO_DeliverWaterToPrisoner.gerund>
+  <AO_DoFetchWaterBills.label>물 길어오기</AO_DoFetchWaterBills.label>
+  <AO_DoFetchWaterBills.verb>물 길어오기</AO_DoFetchWaterBills.verb>
+  <AO_DoFetchWaterBills.gerund>에서 물 길어오기</AO_DoFetchWaterBills.gerund>
+  <AO_WaterPlants.label>식물에 물 주기</AO_WaterPlants.label>
+  <AO_WaterPlants.verb>물 주기</AO_WaterPlants.verb>
+  <AO_WaterPlants.gerund>에 물 주기</AO_WaterPlants.gerund>
+  <AO_DoFetchWaterBillsMech.label>물 길어오기</AO_DoFetchWaterBillsMech.label>
+  <AO_DoFetchWaterBillsMech.verb>물 길어오기</AO_DoFetchWaterBillsMech.verb>
+  <AO_DoFetchWaterBillsMech.gerund>에서 물 길어오기</AO_DoFetchWaterBillsMech.gerund>
+  <AO_WaterPlantsMech.label>식물에 물 주기</AO_WaterPlantsMech.label>
+  <AO_WaterPlantsMech.verb>물 주기</AO_WaterPlantsMech.verb>
+  <AO_WaterPlantsMech.gerund>에 물 주기</AO_WaterPlantsMech.gerund>
+</LanguageData>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_MuggyAir.stages.0.label>후텁지근한 공기</AO_MuggyAir.stages.0.label>
+  <AO_MuggyAir.stages.0.description>이곳 공기는 덥고 축축해. 온몸에 끈적끈적 달라붙어.</AO_MuggyAir.stages.0.description>
+  <AO_DryAir.stages.0.label>건조한 공기</AO_DryAir.stages.0.label>
+  <AO_DryAir.stages.0.description>이곳 공기가 너무 건조해서 목과 눈이 따가워.</AO_DryAir.stages.0.description>
+  <AO_NeedWater.stages.0.label>목마름</AO_NeedWater.stages.0.label>
+  <AO_NeedWater.stages.0.description>정말 목말라.</AO_NeedWater.stages.0.description>
+  <AO_NeedWater.stages.1.label>심한 목마름</AO_NeedWater.stages.1.label>
+  <AO_NeedWater.stages.1.description>입이 바싹 마르고 머리가 지끈거려. 물이 필요해.</AO_NeedWater.stages.1.description>
+  <AO_NeedWater.stages.2.label>탈수</AO_NeedWater.stages.2.label>
+  <AO_NeedWater.stages.2.description>물을 마신 지 너무 오래됐어. 머리가 아프고 모든 게 느리게 느껴져.</AO_NeedWater.stages.2.description>
+  <AO_NeedWater.stages.3.label>심한 탈수</AO_NeedWater.stages.3.label>
+  <AO_NeedWater.stages.3.description>혀가 붓고 피부가 말랐어. 물 말고는 아무 생각도 안 나.</AO_NeedWater.stages.3.description>
+  <AO_NeedWater.stages.4.label>극심한 탈수</AO_NeedWater.stages.4.label>
+  <AO_NeedWater.stages.4.description>서 있기도 힘들어. 심장이 마구 뛰어. 물... 제발...</AO_NeedWater.stages.4.description>
+  <AO_NeedWater.stages.5.label>목말라 죽어감</AO_NeedWater.stages.5.label>
+  <AO_NeedWater.stages.5.description>모든 게 희미해져 가. 물이 없으면 난 죽을 거야.</AO_NeedWater.stages.5.description>
+  <AO_CycloneEye.stages.0.label>태풍의 눈</AO_CycloneEye.stages.0.label>
+  <AO_CycloneEye.stages.0.description>고요하고 맑은데 사방은 폭풍의 벽이야. 시간이 영원히 이어질 것만 같아.</AO_CycloneEye.stages.0.description>
+</LanguageData>

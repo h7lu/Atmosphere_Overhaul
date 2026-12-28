@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_CycloneApproachLabel>열대 저기압 접근</AO_CycloneApproachLabel>
+  <AO_CycloneApproachText>{0}에 {1}등급 열대 저기압이 다가오고 있습니다. 약 {2}시간 후에 강풍이 정착지에 닿을 것으로 예상됩니다.\n\n강풍은 지붕과 벽을 손상시키고 사람과 물건을 공중으로 날려버립니다. 정착지를 보강하고 모두 실내에 머물게 하세요.</AO_CycloneApproachText>
+  <AO_CycloneWindsLabel>몰아치는 강풍</AO_CycloneWindsLabel>
+  <AO_CycloneWindsText>{1}등급 열대 저기압의 강풍이 {0}에 도달했습니다.\n\n지붕과 벽에 큰 하중이 걸리고 있으며, 밖에 있는 사람은 공중으로 날아갈 수 있습니다. 모두 실내에 머물게 하세요.</AO_CycloneWindsText>
+  <AO_CycloneEyeLabel>태풍의 눈</AO_CycloneEyeLabel>
+  <AO_CycloneEyeText>만물이 아직 떨고 있는데, 햇살이 기적처럼 쏟아져 내립니다.\n\n지금 정착민들은 바람이 잦아드는 것을 느낍니다. 밖에 있는 이들이 고개를 듭니다. 경외심을 자아내며 높이 솟은 짙은 구름 벽 위로, 자비를 베풀듯 맑은 하늘 한 자락이 모습을 드러냅니다.\n이 순간을 만끽하세요! 평생 이런 광경을 보지 못하는 사람도 많습니다.\n\n태풍의 눈은 머물지 않으며, 곧 파괴적인 바람이 돌아올 것입니다.</AO_CycloneEyeText>
+</LanguageData>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_RefillBreathingSupply.reportString>TargetB에서 호흡 장비 충전 중</AO_RefillBreathingSupply.reportString>
+  <AO_RewindFan.reportString>TargetA 태엽 감는 중</AO_RewindFan.reportString>
+  <AO_RefillGasPump.reportString>TargetB 채우는 중</AO_RefillGasPump.reportString>
+  <AO_EmptyGasPump.reportString>TargetA 비우는 중</AO_EmptyGasPump.reportString>
+  <AO_WindKnockedDown.reportString>바람에 넘어짐</AO_WindKnockedDown.reportString>
+  <AO_GiveWater.reportString>TargetB에게 물 먹여주는 중</AO_GiveWater.reportString>
+  <AO_GiveWaterFromSource.reportString>TargetC에게 줄 물 길어오는 중</AO_GiveWaterFromSource.reportString>
+  <AO_DeliverWater.reportString>TargetB에게 물 전달 중</AO_DeliverWater.reportString>
+  <AO_DrinkWater.reportString>물 마시는 중</AO_DrinkWater.reportString>
+  <AO_FetchWater.reportString>물 길어오는 중</AO_FetchWater.reportString>
+  <AO_WaterPlants.reportString>식물에 물 주는 중</AO_WaterPlants.reportString>
+  <AO_InspectShaft.reportString>TargetA 안으로 올라가는 중</AO_InspectShaft.reportString>
+</LanguageData>

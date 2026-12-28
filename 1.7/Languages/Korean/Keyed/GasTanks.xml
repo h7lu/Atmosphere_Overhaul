@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_GasTankOxygenTag>산소 {0}%</AO_GasTankOxygenTag>
+  <AO_GasTankInspect>내용물: 산소 {0}%, 표준 기압 기준 가스 {1} m³.</AO_GasTankInspect>
+  <AO_CompressorFilling>공기통 충전 중: 시간당 약 {0}개 (흡입 기압 {1} hPa, 목표 {2} hPa).</AO_CompressorFilling>
+  <AO_CompressorGoalReached>대기 중: 흡입 기압 {0} hPa가 목표({1} hPa)에 도달했습니다.</AO_CompressorGoalReached>
+  <AO_CompressorGoalTitle>감압 목표</AO_CompressorGoalTitle>
+  <AO_CompressorGoalTip>주변 공기가 이 기압으로 낮아질 때까지 계속 작동합니다. 실외 기압은 약 1013 hPa로 유지되므로 목표가 그보다 낮으면 멈추지 않습니다. 흡입 기압이 높을수록 가스통이 빨리 찹니다.</AO_CompressorGoalTip>
+  <AO_CompressorNoPower>대기 중: 전력 없음.</AO_CompressorNoPower>
+  <AO_CompressorIntakeBlocked>대기 중: 공기를 빨아들일 빈 칸이 옆에 없습니다.</AO_CompressorIntakeBlocked>
+  <AO_CompressorOutputFull>대기 중: 주변에 가스통을 더 놓을 자리가 없습니다.</AO_CompressorOutputFull>
+  <AO_CompressorPool>충전 중인 가스통: {0}</AO_CompressorPool>
+  <AO_PsaFilling>공기 분리 중: 시간당 산소통 약 {0}개, 질소통 약 {1}개 (흡입 기압 {2} hPa, 산소 {3}%, 목표 {4} hPa).</AO_PsaFilling>
+  <AO_PsaPools>충전 중인 산소통: {0}, 질소통: {1}</AO_PsaPools>
+  <AO_ReleaseSpotInspect>시간당 {0}통 방출. {1}통 저장됨{2}</AO_ReleaseSpotInspect>
+  <AO_ReleaseSpotPaused> (일시 정지됨)</AO_ReleaseSpotPaused>
+  <AO_ReleaseSpotGoalReached> (기압 {0} hPa가 목표 {1} hPa에 도달함)</AO_ReleaseSpotGoalReached>
+  <AO_ReleaseGoalTitle>가압 목표</AO_ReleaseGoalTitle>
+  <AO_ReleaseGoalTip>이곳의 기압이 이 값보다 낮을 때만 가스를 방출합니다. 실외 기압은 약 1013 hPa로 유지됩니다.</AO_ReleaseGoalTip>
+  <AO_PressureGoalBar>{0} hPa</AO_PressureGoalBar>
+  <AO_GoalStepDesc>목표: {0}.\n\n{1}</AO_GoalStepDesc>
+  <AO_GoalMote>목표 {0}</AO_GoalMote>
+  <AO_GoalReset>초기화 ({0})</AO_GoalReset>
+  <AO_PressureGoalInspect>목표 기압: {0} hPa</AO_PressureGoalInspect>
+  <AO_ReleaseSpotRelease>방출</AO_ReleaseSpotRelease>
+  <AO_ReleaseSpotReleaseDesc>밸브를 열거나 닫습니다. 닫혀 있으면 가스통을 사용하지 않습니다.</AO_ReleaseSpotReleaseDesc>
+  <AO_ReleaseRateTitle>방출 속도</AO_ReleaseRateTitle>
+  <AO_ReleaseRateBar>시간당 {0}통</AO_ReleaseRateBar>
+  <AO_ReleaseRateTip>이 지점에서 시간당 사용할 가스통 수입니다. 0에서 100까지 설정할 수 있습니다(0 = 닫힘). 먼저 더미에서 가스통을 하나 꺼낸 뒤, 그 시간에 걸쳐 가스를 방출합니다.</AO_ReleaseRateTip>
+</LanguageData>

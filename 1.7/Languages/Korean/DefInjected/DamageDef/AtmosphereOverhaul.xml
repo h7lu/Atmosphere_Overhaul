@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_BlastOverpressure.label>폭발 과압</AO_BlastOverpressure.label>
+  <AO_BlastOverpressure.deathMessage>{0}(이)가 폭발 충격파에 죽었습니다.</AO_BlastOverpressure.deathMessage>
+  <AO_WindLoad.label>풍하중</AO_WindLoad.label>
+  <AO_GasBurst.label>가스 폭발</AO_GasBurst.label>
+  <AO_GasBurst.deathMessage>{0}(이)가 가스통 폭발에 휘말려 죽었습니다.</AO_GasBurst.deathMessage>
+</LanguageData>

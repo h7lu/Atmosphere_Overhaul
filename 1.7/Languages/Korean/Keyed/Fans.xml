@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_FanAdjustPower>출력 조절</AO_FanAdjustPower>
+  <AO_FanPowerTip>팬의 소비 전력을 설정합니다. 0이면 꺼집니다. 전력이 높을수록 바람이 강해집니다.</AO_FanPowerTip>
+  <AO_FanRotate>팬 회전</AO_FanRotate>
+  <AO_FanRotateCW>시계 방향으로 90도 회전</AO_FanRotateCW>
+  <AO_FanRotateCCW>시계 반대 방향으로 90도 회전</AO_FanRotateCCW>
+  <AO_FanRotationBlocked>팬을 회전할 수 없습니다. 회전한 자리가 막혀 있거나 지반이 팬을 지탱할 수 없습니다.</AO_FanRotationBlocked>
+  <AO_FanOutputReadout>팬 출력: {0} / {1} W</AO_FanOutputReadout>
+  <AO_FanWindReadout>목표 풍속: {0} m/s</AO_FanWindReadout>
+  <AO_FanStopped>팬 정지됨</AO_FanStopped>
+  <AO_FanEnergyReadout>저장된 에너지: {0} / {1} J</AO_FanEnergyReadout>
+  <AO_Mainspring>태엽</AO_Mainspring>
+  <AO_MainspringTip>저장된 에너지: {0} / {1} J. 자동 태엽 감기를 켜거나 끕니다. 켜져 있으면 태엽이 다 풀렸을 때 단순 작업을 맡은 정착민이 끝까지 감습니다. 꺼도 이미 감긴 팬은 멈추지 않습니다.</AO_MainspringTip>
+  <AO_MainspringStatus>자동 태엽 감기: {0}</AO_MainspringStatus>
+  <AO_FanStoredEnergy>저장된 에너지</AO_FanStoredEnergy>
+  <AO_FanAutoRewindTip>태엽이 다 풀리면 자동으로 감도록 요청합니다.</AO_FanAutoRewindTip>
+  <AO_FanDevRefill>DEV: 에너지 채우기</AO_FanDevRefill>
+  <AO_FanDevRefillTip>이 팬에 저장된 에너지를 즉시 최대로 채웁니다.</AO_FanDevRefillTip>
+  <AO_FanUnlimitedPowerTip>등가 출력을 설정합니다. 이 장치는 전기나 저장된 에너지를 소모하지 않습니다. 0이면 바람과 작동등이 꺼집니다.</AO_FanUnlimitedPowerTip>
+  <AO_JetPower>터보제트 출력</AO_JetPower>
+  <AO_JetFlamedOut>연소 정지: 흡입 공기의 산소가 너무 적습니다 (산소 {0} kPa, {1} kPa를 넘으면 재점화).</AO_JetFlamedOut>
+  <AO_JetIntakeOxygen>흡입 산소: {0} kPa</AO_JetIntakeOxygen>
+</LanguageData>

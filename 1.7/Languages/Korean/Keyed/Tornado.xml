@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_TornadoLetterLabel>토네이도</AO_TornadoLetterLabel>
+  <AO_TornadoLetterText>슈퍼셀 폭풍이 근처에 토네이도를 만들어냈습니다. 중심부의 풍속은 80 m/s에 달해, 어떤 벽과 지붕도 뜯어내고 사람과 물건을 공중으로 날려버릴 수 있습니다.\n\n모두 튼튼한 곳으로 대피시키거나 상단을 꾸려 지도를 떠나세요! 토네이도의 경로에서 벗어난 두꺼운 암반 아래가 가장 좋습니다.</AO_TornadoLetterText>
+  <AO_TornadoWarningLabel>토네이도 경보</AO_TornadoWarningLabel>
+  <AO_TornadoWarningText>{0} 주변에 토네이도가 발생하기 쉬운 조건이 갖춰졌습니다. 약 {1}시간 후에 지상에 닿을 것으로 예상됩니다.\n\n지붕과 벽을 뜯어내고 사람과 물건을 공중으로 날려버릴 것입니다. 모두 튼튼한 곳으로 대피시키세요. 두꺼운 암반 아래가 가장 좋습니다.</AO_TornadoWarningText>
+</LanguageData>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_FacilityOutlet>배출구: {0} (목표 {1}), 효율 {2}</AO_FacilityOutlet>
+  <AO_EvaporativeCoolerInspect>증발 중: 건조력 {0}, 물 사용량 하루 {1}개</AO_EvaporativeCoolerInspect>
+  <AO_GasPumpStores>무산소 공기: {0} / {1}개 (목표 {2}). 산소: {3} / {1}개 (목표 {4})</AO_GasPumpStores>
+  <AO_GasPumpGoals>목표: {0} hPa, 산소 {1}%. 현재: {2} hPa, 산소 {3}%. 조절량 시간당 최대 {4}개</AO_GasPumpGoals>
+  <AO_GasPumpNoPower>전력 없음.</AO_GasPumpNoPower>
+  <AO_GasPumpStoresEmpty>기압을 높일 수 없음: 필요한 저장고가 비어 있습니다.</AO_GasPumpStoresEmpty>
+  <AO_GasPumpCannotDilute>산소를 낮출 수 없음: 무산소 공기 저장고가 비었거나 저장고가 가득 찼습니다.</AO_GasPumpCannotDilute>
+  <AO_GasPumpCannotEnrich>산소를 높일 수 없음: 산소 저장고가 비었거나 저장고가 가득 찼습니다.</AO_GasPumpCannotEnrich>
+  <AO_GasPumpOutputFull>기압을 낮출 수 없음: 저장고가 가득 찼습니다. 운반 담당자가 비워야 합니다.</AO_GasPumpOutputFull>
+  <AO_GasPumpAutoRefill>자동 운반</AO_GasPumpAutoRefill>
+  <AO_GasPumpAutoRefillDesc>활성화된 경우 운반 담당자가 각 저장고를 목표량 근처로 유지합니다. 목표보다 25% 적으면 가스통으로 채우고, 25% 많으면 가스통에 옮겨 담아 비웁니다.</AO_GasPumpAutoRefillDesc>
+  <AO_GasPumpPressureGoalTip>기압이 이 값보다 낮으면 가스를 천천히 방출하고, 높으면 공기를 압축해 저장고에 넣습니다(±10 hPa).</AO_GasPumpPressureGoalTip>
+  <AO_GasPumpOxygenGoalTip>공기를 천천히 교환해 산소 농도를 이 수준에 맞춰 낮추거나 높입니다(±0.5%p).</AO_GasPumpOxygenGoalTip>
+  <AO_GasPumpInertTargetTitle>무산소 공기 저장 목표</AO_GasPumpInertTargetTitle>
+  <AO_GasPumpOxygenTargetTitle>산소 저장 목표</AO_GasPumpOxygenTargetTitle>
+  <AO_GasPumpTargetTip>운반 담당자가 이 저장고를 목표량의 ±25% 이내로 유지합니다. 부족하면 가스통으로 채우고, 넘치면 가스통에 옮겨 담습니다. 저장고가 가득 차면 펌프가 공기를 압축하지 못하고, 비어 있으면 방출하지 못합니다.</AO_GasPumpTargetTip>
+  <AO_GasPumpTargetBar>목표 {0} (현재 {1})</AO_GasPumpTargetBar>
+  <AO_RainCollectorStore>저장된 물: {0} / {1}개</AO_RainCollectorStore>
+  <AO_RainCollectorFull>가득 참: 비워야 계속 모을 수 있습니다.</AO_RainCollectorFull>
+  <AO_RainCollectorBar>물</AO_RainCollectorBar>
+  <AO_RainCollectorEmpty>비우기</AO_RainCollectorEmpty>
+  <AO_RainCollectorEmptyDesc>저장된 물을 빗물받이 옆에 꺼내 놓습니다.</AO_RainCollectorEmptyDesc>
+  <AO_RainCollectorEmptyNone>저장된 물이 1개 미만입니다.</AO_RainCollectorEmptyNone>
+  <AO_RainCollectorNoRoom>빗물받이 옆에 물을 꺼내 놓을 자리가 없습니다.</AO_RainCollectorNoRoom>
+  <AO_MoisturePumpWater>퍼 올린 물: {0}개 배출됨 (추가로 {1}개 대기 중)</AO_MoisturePumpWater>
+  <AO_IrrigatorThresholdTitle>관수 시작 기준</AO_IrrigatorThresholdTitle>
+  <AO_IrrigatorThresholdTip>살수 범위 안에 있는 재배구역 중 한 곳이라도 토양 수분이 최대 보유량 대비 이 비율보다 낮아지면, 살수기가 원형 범위 전체에 물을 뿌립니다. 한 번에 모든 칸에 약 20 mm를 뿌리며, 토양이 계속 건조하면 다시 뿌립니다. 식물은 토양 수분이 20% 미만이면 시들고, 50% 이상이면 최대 속도로 자랍니다.</AO_IrrigatorThresholdTip>
+  <AO_IrrigatorThresholdBar>최대 보유량의 {0}</AO_IrrigatorThresholdBar>
+  <AO_IrrigatorThresholdInspect>최대 보유량의 {0} 미만일 때 관수 (범위 내 가장 건조한 재배 토양: {1})</AO_IrrigatorThresholdInspect>
+  <AO_IrrigatorSpraying>살수 중.</AO_IrrigatorSpraying>
+  <AO_IrrigatorTankEmpty>물탱크 비어 있음: 관수할 수 없습니다.</AO_IrrigatorTankEmpty>
+  <AO_IrrigatorNoZone>살수 범위 안에 물주기가 허용된 재배구역이 없습니다.</AO_IrrigatorNoZone>
+  <AO_HeatedMat_Floor>바닥 온도: {0}°C</AO_HeatedMat_Floor>
+</LanguageData>

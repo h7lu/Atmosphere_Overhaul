@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_HumidityNoPower>대기 중: 전력 없음.</AO_HumidityNoPower>
+  <AO_HumidityGoalReached>대기 중: 습도 {0}%가 목표({1}%)에 도달했습니다.</AO_HumidityGoalReached>
+  <AO_HumidityGoalBar>습도 {0}%</AO_HumidityGoalBar>
+  <AO_HumidifierNoWater>대기 중: 물 없음.</AO_HumidifierNoWater>
+  <AO_HumidifierRunning>시간당 물 최대 {0}개 분무 중 (습도 {1}%, 목표 {2}%).</AO_HumidifierRunning>
+  <AO_HumidifierGoalTitle>가습 목표</AO_HumidifierGoalTitle>
+  <AO_HumidifierGoalTip>가습기가 있는 칸과 옆에 있는 빈 칸들의 평균 상대 습도가 이 목표(0~100%)보다 낮으면 작동합니다.</AO_HumidifierGoalTip>
+  <AO_DehumidifierRunning>시간당 물 약 {0}개 응축 중 (습도 {1}%, 목표 {2}%).</AO_DehumidifierRunning>
+  <AO_DehumidifierPool>모으는 중인 물: {0}</AO_DehumidifierPool>
+  <AO_DehumidifierOutputFull>대기 중: 주변에 물을 놓을 자리가 없습니다. 물을 다른 곳으로 옮기세요.</AO_DehumidifierOutputFull>
+  <AO_DehumidifierGoalTitle>제습 목표</AO_DehumidifierGoalTitle>
+  <AO_DehumidifierGoalTip>제습기가 있는 칸과 옆에 있는 빈 칸들의 평균 상대 습도가 이 목표(0~100%)보다 높으면 작동합니다. 어떤 온도에서도 작동하며 습도가 목표에 가까워질수록 느려집니다.</AO_DehumidifierGoalTip>
+  <AO_RotHumid>습한 공기 (습도 {0}%): 부패 속도 {1}.</AO_RotHumid>
+  <AO_RotDry>건조한 공기 (습도 {0}%): 부패 속도 {1}.</AO_RotDry>
+</LanguageData>

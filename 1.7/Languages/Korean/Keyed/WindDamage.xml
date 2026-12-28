@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AO_WindDamage_Message>강풍이 구조물을 손상시키고 있습니다.</AO_WindDamage_Message>
+  <AO_WindDamage_MessageWind>{0}: 강풍에 손상되었습니다.</AO_WindDamage_MessageWind>
+  <AO_WindDamage_MessagePressure>{0}: 양쪽의 압력 차 약 {1} hPa 때문에 손상되었습니다.</AO_WindDamage_MessagePressure>
+  <AO_WindDamage_Furniture>강풍이 가구를 흩어놓고 있습니다.</AO_WindDamage_Furniture>
+  <AO_WindDamage_Trees>강풍이 나무를 쓰러뜨리고 있습니다.</AO_WindDamage_Trees>
+  <AO_WindDamage_Crops>강풍이 작물을 쓰러뜨리고 있습니다.</AO_WindDamage_Crops>
+  <AO_WindDamage_Roofs>강풍이 지붕을 뜯어내고 있습니다.</AO_WindDamage_Roofs>
+</LanguageData>
